@@ -21,7 +21,7 @@
 
     <meta name="description" content="对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 Hask：  对象 (Objects)：Haskell 中的数据类型（如 Int, String, Bool）。 态射 (Morphisms)：Haskell 中的纯函数（如 f :: Int -&gt; Bool）。 组合：函数的复合 $f \circ g$ 满足结合律，且存在单位元（id）。  在纯粹的数学世界里，函数是静">
 <meta property="og:type" content="article">
-<meta property="og:title" content="[WTF] Why Transparent Functional (3): 范畴论与 Monad">
+<meta property="og:title" content="Why Transparent Functional (3): 范畴论与 Monad">
 <meta property="og:url" content="https://zeromath.github.io/2026/04/21/wtf-3/index.html">
 <meta property="og:site_name" content="ZeroMath">
 <meta property="og:description" content="对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 Hask：  对象 (Objects)：Haskell 中的数据类型（如 Int, String, Bool）。 态射 (Morphisms)：Haskell 中的纯函数（如 f :: Int -&gt; Bool）。 组合：函数的复合 $f \circ g$ 满足结合律，且存在单位元（id）。  在纯粹的数学世界里，函数是静">
@@ -32,17 +32,17 @@
 <meta property="article:tag" content="Category Theory">
 <meta property="article:tag" content="Functional Programming">
 <meta property="article:tag" content="Haskell">
-<meta property="article:tag" content="Math">
+<meta property="article:tag" content="Monad">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://zeromath.github.io/2026/04/21/wtf-3/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/21/wtf-3/","path":"2026/04/21/wtf-3/","title":"[WTF] Why Transparent Functional (3): 范畴论与 Monad"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/21/wtf-3/","path":"2026/04/21/wtf-3/","title":"Why Transparent Functional (3): 范畴论与 Monad"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>[WTF] Why Transparent Functional (3): 范畴论与 Monad | ZeroMath</title>
+<title>Why Transparent Functional (3): 范畴论与 Monad | ZeroMath</title>
   
 
 
@@ -179,12 +179,12 @@
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-count">2</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">8</span>
+        <span class="site-state-item-count">10</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -224,12 +224,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="[WTF] Why Transparent Functional (3): 范畴论与 Monad | ZeroMath">
+      <meta itemprop="name" content="Why Transparent Functional (3): 范畴论与 Monad | ZeroMath">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          [WTF] Why Transparent Functional (3): 范畴论与 Monad
+          Why Transparent Functional (3): 范畴论与 Monad
         </h1>
 
         <div class="post-meta-container">
@@ -248,7 +248,7 @@
       </span>
       <span class="post-meta-item-text">In</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Math/" itemprop="url" rel="index"><span itemprop="name">Math</span></a>
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
         </span>
     </span>
 
@@ -324,18 +324,18 @@ $$<br>好吧，还是挺麻烦的。</p>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Math/" rel="tag"># Math</a>
               <a href="/tags/Haskell/" rel="tag"># Haskell</a>
               <a href="/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
               <a href="/tags/Category-Theory/" rel="tag"># Category Theory</a>
+              <a href="/tags/Monad/" rel="tag"># Monad</a>
           </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2026/04/08/wtf-2/" rel="prev" title="[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
-                  <i class="fa fa-angle-left"></i> [WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构
+                <a href="/2026/04/08/wtf-2/" rel="prev" title="Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
+                  <i class="fa fa-angle-left"></i> Why Transparent Functional (2): 类型系统与柯里-霍华德同构
                 </a>
             </div>
             <div class="post-nav-item">

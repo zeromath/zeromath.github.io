@@ -21,7 +21,7 @@
 
     <meta name="description" content="这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。 上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
+<meta property="og:title" content="Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
 <meta property="og:url" content="https://zeromath.github.io/2026/04/08/wtf-2/index.html">
 <meta property="og:site_name" content="ZeroMath">
 <meta property="og:description" content="这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。 上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。">
@@ -33,16 +33,17 @@
 <meta property="article:tag" content="Functional Programming">
 <meta property="article:tag" content="Haskell">
 <meta property="article:tag" content="Logic">
+<meta property="article:tag" content="Type Theory">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://zeromath.github.io/2026/04/08/wtf-2/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/08/wtf-2/","path":"2026/04/08/wtf-2/","title":"[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/08/wtf-2/","path":"2026/04/08/wtf-2/","title":"Why Transparent Functional (2): 类型系统与柯里-霍华德同构"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构 | ZeroMath</title>
+<title>Why Transparent Functional (2): 类型系统与柯里-霍华德同构 | ZeroMath</title>
   
 
 
@@ -179,12 +180,12 @@
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-count">2</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">8</span>
+        <span class="site-state-item-count">10</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -224,12 +225,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构 | ZeroMath">
+      <meta itemprop="name" content="Why Transparent Functional (2): 类型系统与柯里-霍华德同构 | ZeroMath">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          [WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构
+          Why Transparent Functional (2): 类型系统与柯里-霍华德同构
         </h1>
 
         <div class="post-meta-container">
@@ -248,7 +249,7 @@
       </span>
       <span class="post-meta-item-text">In</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Math/" itemprop="url" rel="index"><span itemprop="name">Math</span></a>
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
         </span>
     </span>
 
@@ -406,9 +407,10 @@
 
     <footer class="post-footer">
           <div class="post-tags">
+              <a href="/tags/Logic/" rel="tag"># Logic</a>
               <a href="/tags/Haskell/" rel="tag"># Haskell</a>
               <a href="/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
-              <a href="/tags/Logic/" rel="tag"># Logic</a>
+              <a href="/tags/Type-Theory/" rel="tag"># Type Theory</a>
               <a href="/tags/Category-Theory/" rel="tag"># Category Theory</a>
           </div>
 
@@ -416,13 +418,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2026/03/30/wtf-1/" rel="prev" title="[WTF] Why Transparent Functional (1): Lambda 演算">
-                  <i class="fa fa-angle-left"></i> [WTF] Why Transparent Functional (1): Lambda 演算
+                <a href="/2026/03/30/wtf-1/" rel="prev" title="Why Transparent Functional (1): Lambda 演算">
+                  <i class="fa fa-angle-left"></i> Why Transparent Functional (1): Lambda 演算
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/04/21/wtf-3/" rel="next" title="[WTF] Why Transparent Functional (3): 范畴论与 Monad">
-                  [WTF] Why Transparent Functional (3): 范畴论与 Monad <i class="fa fa-angle-right"></i>
+                <a href="/2026/04/21/wtf-3/" rel="next" title="Why Transparent Functional (3): 范畴论与 Monad">
+                  Why Transparent Functional (3): 范畴论与 Monad <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

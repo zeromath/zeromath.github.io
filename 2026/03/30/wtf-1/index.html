@@ -21,7 +21,7 @@
 
     <meta name="description" content="不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的">
 <meta property="og:type" content="article">
-<meta property="og:title" content="[WTF] Why Transparent Functional (1): Lambda 演算">
+<meta property="og:title" content="Why Transparent Functional (1): Lambda 演算">
 <meta property="og:url" content="https://zeromath.github.io/2026/03/30/wtf-1/index.html">
 <meta property="og:site_name" content="ZeroMath">
 <meta property="og:description" content="不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的">
@@ -32,17 +32,17 @@
 <meta property="article:tag" content="Functional Programming">
 <meta property="article:tag" content="Haskell">
 <meta property="article:tag" content="Lambda Calculus">
-<meta property="article:tag" content="Math">
+<meta property="article:tag" content="Logic">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://zeromath.github.io/2026/03/30/wtf-1/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/03/30/wtf-1/","path":"2026/03/30/wtf-1/","title":"[WTF] Why Transparent Functional (1): Lambda 演算"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/03/30/wtf-1/","path":"2026/03/30/wtf-1/","title":"Why Transparent Functional (1): Lambda 演算"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>[WTF] Why Transparent Functional (1): Lambda 演算 | ZeroMath</title>
+<title>Why Transparent Functional (1): Lambda 演算 | ZeroMath</title>
   
 
 
@@ -179,12 +179,12 @@
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-count">2</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">8</span>
+        <span class="site-state-item-count">10</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -224,12 +224,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="[WTF] Why Transparent Functional (1): Lambda 演算 | ZeroMath">
+      <meta itemprop="name" content="Why Transparent Functional (1): Lambda 演算 | ZeroMath">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          [WTF] Why Transparent Functional (1): Lambda 演算
+          Why Transparent Functional (1): Lambda 演算
         </h1>
 
         <div class="post-meta-container">
@@ -255,7 +255,7 @@
       </span>
       <span class="post-meta-item-text">In</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Math/" itemprop="url" rel="index"><span itemprop="name">Math</span></a>
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
         </span>
     </span>
 
@@ -453,7 +453,7 @@ $$<br>这就是 $m+n$ 的定义。同样地，很无聊的读者可以验证 $\m
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Math/" rel="tag"># Math</a>
+              <a href="/tags/Logic/" rel="tag"># Logic</a>
               <a href="/tags/Haskell/" rel="tag"># Haskell</a>
               <a href="/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
               <a href="/tags/Lambda-Calculus/" rel="tag"># Lambda Calculus</a>
@@ -468,8 +468,8 @@ $$<br>这就是 $m+n$ 的定义。同样地，很无聊的读者可以验证 $\m
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/04/08/wtf-2/" rel="next" title="[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
-                  [WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构 <i class="fa fa-angle-right"></i>
+                <a href="/2026/04/08/wtf-2/" rel="next" title="Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
+                  Why Transparent Functional (2): 类型系统与柯里-霍华德同构 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
