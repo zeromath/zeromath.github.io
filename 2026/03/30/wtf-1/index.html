@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[WTF] Why Transparent Functional (1): Lambda 演算">
+<meta property="og:url" content="https://zeromath.github.io/2026/03/30/wtf-1/index.html">
+<meta property="og:site_name" content="ZeroMath">
+<meta property="og:description" content="不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-03-30T05:56:16.000Z">
+<meta property="article:modified_time" content="2026-04-05T07:04:41.000Z">
+<meta property="article:author" content="ZERO">
+<meta property="article:tag" content="Functional Programming">
+<meta property="article:tag" content="Haskell">
+<meta property="article:tag" content="Lambda Calculus">
+<meta property="article:tag" content="Math">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zeromath.github.io/2026/03/30/wtf-1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/03/30/wtf-1/","path":"2026/03/30/wtf-1/","title":"[WTF] Why Transparent Functional (1): Lambda 演算"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[WTF] Why Transparent Functional (1): Lambda 演算 | ZeroMath</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","display_overflow":"scroll","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js","integrity":"sha256-ihPtDDm7pTmSF9ViEsItlvsrBTsNkz0MOXMchzOwCQw="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="Search" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ZeroMath</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="Toggle navigation bar" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BE%AA%E7%8E%AF%E7%9A%84%E2%80%9C%E6%94%AF%E9%85%8D%E6%81%90%E6%83%A7%E2%80%9D"><span class="nav-number">1.</span> <span class="nav-text">循环的“支配恐惧”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#FP-What-IP-How"><span class="nav-number">2.</span> <span class="nav-text">FP &#x3D; What, IP &#x3D; How</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%90%9E%E5%AE%9A%E8%87%AA%E7%84%B6%E6%95%B0-Church-Numbers"><span class="nav-number">3.</span> <span class="nav-text">搞定自然数 Church Numbers</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%91%E6%83%B3%E8%AF%B4%E7%9A%84%E6%98%AF%E3%80%82%E3%80%82%E3%80%82"><span class="nav-number">4.</span> <span class="nav-text">我想说的是。。。</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%99%84%E5%BD%951%EF%BC%9A-%E9%80%92%E5%BD%92-%E5%92%8C-Y%E7%BB%84%E5%90%88%E5%AD%90"><span class="nav-number">5.</span> <span class="nav-text">附录1： 递归 和 Y组合子</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%99%84%E5%BD%952%EF%BC%9A%E7%BB%84%E5%90%88%E5%AD%90%E9%80%BB%E8%BE%91-Combinatory-Logic"><span class="nav-number">6.</span> <span class="nav-text">附录2：组合子逻辑 Combinatory Logic</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%99%84%E5%BD%952%E7%9A%84%E9%99%84%E5%BD%95%EF%BC%9A"><span class="nav-number">7.</span> <span class="nav-text">附录2的附录：</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">ZERO</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">8</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/2026/03/30/wtf-1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="ZERO">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[WTF] Why Transparent Functional (1): Lambda 演算 | ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [WTF] Why Transparent Functional (1): Lambda 演算
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-03-29 22:56:16" itemprop="dateCreated datePublished" datetime="2026-03-29T22:56:16-07:00">2026-03-29</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-04-05 00:04:41" itemprop="dateModified" datetime="2026-04-05T00:04:41-07:00">2026-04-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Math/" itemprop="url" rel="index"><span itemprop="name">Math</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的理解是 trivial 的，但这数学是如何影响 Haskell 本身的，才是我更想要知道的。</p>
+<p>同时这一路上也听说了不少东西：单子（Monad）、Y 组合子（Y Combinator）、$\lambda$ 演算（$\lambda$ Calculus）…. 等等等等，他们到底在干啥，他们之间又是什么关系？我一度非常困惑。现在 AI 来了，一下子我有了一个可以讨论的老师。终于是把我之前没搞明白的东西搞明白了，于是就想记录一下这些思考。我也没有什么特别的目标，这也不是一个教程，更像是一个笔记，或者说是一个碎碎念的日记。硬要说的话，希望可以把一些概念归属的层次，以及它们背后的直觉说清楚。</p>
+<p>这是我们 WTF 系列的第一期，我们先从 Lambda 演算说起。</p>
+<p>Code is cheap, let’s think.</p>
+<span id="more"></span>
+
+
+<h3 id="循环的“支配恐惧”"><a href="#循环的“支配恐惧”" class="headerlink" title="循环的“支配恐惧”"></a>循环的“支配恐惧”</h3><p>在大多数命令式语言（如 C++、Java）中，我们习惯了通过控制结构来指挥计算机。<strong>顺序、条件、循环、跳转</strong>，这是编程的基石。但最容易出错的往往也是这些，尤其是循环——谁没被下标 <code>i+1</code> 或 <code>i-1</code> 的边界问题支配过呢？</p>
+<p>想象一下，如果你想把一个数组里的每个元素都加 10，在 C++ 中你可能得这么写：</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">std::vector&lt;<span class="type">int</span>&gt; numbers = &#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>&#125;;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; numbers.<span class="built_in">size</span>(); ++i) &#123;</span><br><span class="line">  numbers[i] += <span class="number">10</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这段代码写起来相当繁琐。为了实现一个简单的意图，你需要事无巨细地翻译给机器听：初始化变量 <code>i</code>、规定每次加 1、设置终止条件 <code>i &lt; size</code>…… 这种感觉就像是为了一句简洁的指令，套上了一百层冗长的前缀。</p>
+<p>而在 Haskell 里，同样的逻辑只需要一行：</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">map</span> (+<span class="number">10</span>) [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]</span><br></pre></td></tr></table></figure>
+
+<p>即便是没学过 Haskell 的人，也能一眼看懂这是在干什么：<strong>“将 <code>+10</code> 这个函数，应用（Map）到后面列表的每一个元素上。”</strong> 这就是从“怎么做”（How）到“做什么”（What）的思想转变。</p>
+<h3 id="FP-What-IP-How"><a href="#FP-What-IP-How" class="headerlink" title="FP &#x3D; What, IP &#x3D; How"></a>FP &#x3D; What, IP &#x3D; How</h3><p>从“怎么做”到“做什么”的转变，其实也是从命令式编程（Imperative Programming）到函数式编程（Functional Programming）的范式转换。之所以这两个编程范式有这样的区别，可能要从他们各自背后的原理说起。</p>
+<p>命令式编程背后的数学是图灵机。它的定义是如此的直观，以至于我觉得不需要再去解释什么了。实在不明白，你永远可以让 AI 给你 ELI5 一下。</p>
+<p>函数式编程背后的数学是 $\lambda$-演算，简单来说呢，它其实很简单（😂）这个名字很唬人，还带着一个希腊字母，但其实用人话讲就是”函数就是一切，一切为了存在（脑补阎锡山口音）“</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Haskell 的 Logo</div><p>Haskell 这门语言的 logo 就是一个 $\lambda$.</p></div>
+<p>在这个世界里，没有变量，只有函数，和函数的应用。</p>
+<p>它的定义就三条</p>
+<ol>
+<li>变量 （<del>Mute the quantity</del> Variables）: $x$ <em>（等等，刚刚谁说没有变量的？？？）</em></li>
+<li>抽象（<del>Whip the elephant</del> Abstraction）: $\lambda x.M$ 就是定义函数，输入为 $x$，输出是 $M$（所代表的表达式）。比如 $\lambda x.x$ 就是恒等函数 $\mathrm{id}$.</li>
+<li>应用（<del>Should be used</del> Application）：$(\lambda x.M)N$ 就是把函数 $\lambda x.M$ 应用在 $N$ 上。比如 $(\lambda x.x)y$ 就是应用恒等函数到 $y$ 这个变量上（自然结果就是 $y$）</li>
+</ol>
+<p>这里需要解释一下，这里说的 变量 variable 其实更像 parameter，也就是说，我们为了能够书写函数，所以”被迫“写下了变量 $x$，但其实呢，完全也可以抛开变量，详见 附录2 Combinatory Logic</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">历史小知识</div><p>关于阿隆佐·丘奇（Alonzo Church）为什么选择希腊字母 $\lambda$。在 20 世纪初，逻辑学家怀特海和罗素在《数学原理》（<em>Principia Mathematica</em>）中使用了一个符号来表示“函数抽象”：他们在变量上面加一个“帽子”，比如用 $\hat{x}$ 来表示一个以 $x$ 为参数的函数。当丘奇开始撰写关于 Lambda 演算的论文时，他也想区分“变量本身”和“绑定变量的函数”。最初，他模仿罗素，准备在变量前加上这个帽子：$\hat{x} . B$。但是，在当时的排版和印刷条件下，把帽子精准地盖在 $x$ 头上非常困难且容易出错。为了方便排版工操作，丘奇决定把这个帽子移到变量的左边，变成了这样：$\wedge x . B$。这个大写的 $\wedge$（Lambda 的大写形式 $\Lambda$ 的变体，或者是逻辑与符号）在手写或快速排版过程中，被很自然地写成了小写的希腊字母 <strong>$\lambda$</strong>。</p></div>
+<p>它的运算法则更简单，就两条</p>
+<ol>
+<li>（改个名字不能叫偷）在函数里面，变量的名字只要保持一致，是哪个符号不重要。比如刚刚说的恒等函数 $\lambda x.x$ ， $\lambda 中.中$ ， $\lambda 똠.똠$ 和 $\lambda む.む$ 都是同一个函数。我们给这条规则起个高大上的名字，叫做 $\alpha$-等价（Alpha Conversion）。</li>
+<li>（函数应用就是改名字）当我们应用函数 $\lambda x.M$ 到比如 $N$ 上的时候，就是把 $M$ 表达式里的所有 $x$ 都替换成 $N$ 。我们也给这个规则起个 高大上的名字，叫 $\beta$-归约（Beta Reduction）。</li>
+</ol>
+<div class="note info"><p>聪明的读者已经注意到了，这个定义好像不包括多元函数呀，每个 $\lambda$ 函数只能有一个参数？是也不是。熟悉 Haskell 的同学就会对 Haskell 比较熟悉。这里其实用了一个很有意思的技巧：一个二元函数（比如加法），假如你给了它一个参数（比如1），那其实就变成了一个一元函数（比如 $+1$）。所以 $n$元函数在 $\lambda$演算里，就是一个返回 $n-1$元函数的函数。也就是 $f(x_1,\cdots,x_n)&#x3D;\lambda x_1.\lambda x_2.\cdots\lambda x_n.f(x_1,\cdots,x_n)$.<br>也不知道为什么就是这么巧，Haskell 里面就是这么看待函数的。具体来说，Haskell 允许 部分应用（Partial Application），而部分应用之后就是一个新的函数。这个叫做 柯里化（currying）。为了纪念 Haskell Curry。</p></div>
+<div class="note info"><p>更聪明的读者也注意到了，这个定义里，函数没名字啊？<br>是的，请拿小本本记下来，待会儿要考</p></div>
+<p>神奇的事情在于，只需要有了函数和刚刚说到的两条法则，你就可以做到一切图灵机能做到的事情。而这件事情来源于如下的公式： 图灵机 &#x3D; 自然数 + 递归。直观地理解一下：图灵机的所有状态包括操作，都可以被编码成自然数。而能够表示出自然数并且能够在上面做运算，我们就能模拟出图灵机的操作。但是这样的模拟（想象定义一个 $\lambda$ 函数）只能够做有限步（你要怎么在 $\lambda$ 函数里做无限步操作呢？）。而递归给了我们无限步操作的可能性。所以就能模拟出图灵机的所有操作了。</p>
+<h3 id="搞定自然数-Church-Numbers"><a href="#搞定自然数-Church-Numbers" class="headerlink" title="搞定自然数 Church Numbers"></a>搞定自然数 Church Numbers</h3><p>丘奇就发现，我们能用 $\lambda$-演算，也就是用函数，定义出自然数。为此，我们只需要一个函数 $f$，一个初始值 $x$。那自然数 $n$ 就可以很自然地定义为 $f$ 作用在 $x$ 上 $n$  次</p>
+<table>
+<thead>
+<tr>
+<th><strong>自然数</strong></th>
+<th><strong>含义 (语义)</strong></th>
+<th><strong>Lambda 表达式</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>0</strong></td>
+<td>函数 $f$ 作用于 $x$ <strong>零</strong>次</td>
+<td>$\lambda f. \lambda x. x$</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>函数 $f$ 作用于 $x$ <strong>一</strong>次</td>
+<td>$\lambda f. \lambda x. f x$</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>函数 $f$ 作用于 $x$ <strong>二</strong>次</td>
+<td>$\lambda f. \lambda x. f (f x)$</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>函数 $f$ 作用于 $x$ <strong>三</strong>次</td>
+<td>$\lambda f. \lambda x. f (f (f x))$</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td><strong>n</strong></td>
+<td>函数 $f$ 作用于 $x$ <strong>n</strong> 次</td>
+<td>$\lambda f. \lambda x. f^n x$</td>
+</tr>
+</tbody></table>
+<p>初看的时候，我脑子里就是：WTF? 这里面 $f$ 是啥？$x$ 又是啥？怎么就作用好几遍了？合法吗？合理吗？</p>
+<p>其实这个表示背后的思想是，自然数不再是一个个实体，而是一个个过程（i.e., $n$ 就是应用 $n$ 次 这个动作）。我们用例子来说明一下</p>
+<p>比如说，我们把上面的函数应用到</p>
+<ul>
+<li>$a&#x3D;$张三</li>
+<li>$g&#x3D;\lambda y.(y\text{的父亲})$<br>那么我们有<br>$$
+\begin{align*}
+0ga&amp;&#x3D;(\lambda f.\lambda x.x)ga \\
+&amp;&#x3D;(\lambda x.x)a \qquad \beta-\text{reduction for }f \\
+&amp; &#x3D; a &#x3D;\text{张三} \qquad \beta-\text{reduction for }x\\
+1ga&amp;&#x3D;(\lambda f.\lambda x.fx)ga \\
+&amp;&#x3D;(\lambda x.gx)a \qquad \beta-\text{reduction for }f\\
+&amp;&#x3D;(\lambda x.x\text{的父亲})a \qquad \beta-\text{reduction for }y \text{ in }g\\
+&amp;&#x3D;\text{张三的父亲} \qquad \beta-\text{reduction for }x\\
+2ga&amp;&#x3D;(\lambda f.\lambda x.f(fx))ga&#x3D;(\lambda x.x\text{的父亲的父亲})a&#x3D;\text{张三的父亲的父亲} \quad \text{a.k.a 张三爷爷}
+\end{align*}
+$$<br>于是我们有了一个从 自然数 到 张三极其祖宗 之间的对应。</li>
+</ul>
+<p>同样的，假如我们应用到</p>
+<ul>
+<li>$a&#x3D;$愚公</li>
+<li>$g&#x3D;\lambda y.(y\text{的后代})$<br>那我们就有了 自然数 到 愚公搬山小队 之间的对应</li>
+</ul>
+<p>假设在某个地方，我们真的有一套自然数 0, 1, 2, … 而在自然数上定义一个后继函数 <code>succ</code>，也就是 <code>succ n = n + 1</code>，那么我们应用刚刚的计算到</p>
+<ul>
+<li>$a&#x3D;0$</li>
+<li>$g&#x3D;\mathrm{succ}$<br>就能得到<br>$$
+\begin{align*}
+0ga&amp;&#x3D;(\lambda f.\lambda x.x)ga&#x3D;a&#x3D;0 \\
+1ga&amp;&#x3D;(\lambda f.\lambda x.fx)ga&#x3D; \mathrm{succ}(0) \\
+2ga&amp;&#x3D;(\lambda f.\lambda x.f(fx))ga&#x3D; \mathrm{succ}(\mathrm{succ}(0))
+\end{align*}
+$$<br>也就是我们熟悉的自然数</li>
+</ul>
+<div class="note info"><p>上过小学的朋友们都知道，这就是 皮亚诺公理 （Peano Axioms）定义的自然数的函数版本</p></div>
+<p>也就是说，Church 提取了 自然数 的”从一个开始，一个接一个地往后”这样的有序结构，用函数“模拟”了这个特征，从而定义了丘奇自然数（Church Number）。本质上来说，丘奇数证明了，我们不需要任何“实体”来代表数字。只要我们能模拟出“起点”和“有序的演进规则”，整个算术体系就能自发生产出来。</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Interesting Facts</div><p>加法和乘法如何实现呢？<br>$$
+\begin{align*}
+\mathrm{PLUS} &amp;&#x3D; \lambda m. \lambda n. \lambda f. \lambda x. m f (n f x)\\
+\mathrm{MULT} &amp;&#x3D; \lambda m. \lambda n. \lambda f. m (n f)
+\end{align*}
+$$<br>我们来验证一下，刚刚我们写下了 $m&#x3D;\lambda f.\lambda x.f^mx$ 和 $n&#x3D;\lambda f.\lambda x.f^nx$。为了不要满屏幕的 $f$ 和 $x$，根据 $\alpha$-conversion，我们先写成 $m&#x3D;\lambda g.\lambda y.g^my$ 和 $n&#x3D;\lambda h.\lambda z.h^nz$，然后我们带入计算<br>$$
+\begin{align*}
+&amp;((\mathrm{PLUS})(\lambda g.\lambda y.g^my))(\lambda h.\lambda z.h^nz) \\
+&amp;&#x3D;\left(\left( \lambda m. \lambda n. \lambda f. \lambda x. m f (n f x)\right) (\lambda g.\lambda y.g^my)\right)(\lambda h.\lambda z.h^nz) \\
+&amp;&#x3D;\left( \lambda n. \lambda f. \lambda x. ( \lambda g.\lambda y.g^my ) f (n f x)\right) (\lambda h.\lambda z.h^nz) \qquad \beta-\text{reduction for }m\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda g.\lambda y.g^my ) f ((  \lambda h.\lambda z.h^nz ) f x)  \qquad \beta-\text{reduction for }n\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda y.f^my )  ((  \lambda h.\lambda z.h^nz ) f x)  \qquad \beta-\text{reduction for }g\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda y.f^my )  ((  \lambda z.f^nz )  x)  \qquad \beta-\text{reduction for }h\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda y.f^my )  (  f^nx )  \qquad \beta-\text{reduction for }z\\
+&amp;&#x3D; \lambda f. \lambda x.   f^m   (  f^nx )  \qquad \beta-\text{reduction for }y\\
+&amp;&#x3D; \lambda f. \lambda x.   f^{m+n}   x  
+\end{align*}
+$$<br>这就是 $m+n$ 的定义。同样地，很无聊的读者可以验证 $\mathrm{MULT}$ 可以产生 $mn$.</p></div>
+<h3 id="我想说的是。。。"><a href="#我想说的是。。。" class="headerlink" title="我想说的是。。。"></a>我想说的是。。。</h3><p>从这里我们就能看出 FP 和 IP 的一个重要区别了：在 IP，或者说，图灵机的世界里，变量之间是没有关系的，或者说只有纯粹的集合关系。但是 FP，或者说，$\lambda$ 演算的世界里，数据（自然数）从出现的那一刻起，就已经自带序关系了。这里还有一个更有意思的巧合：丘奇同时还定义了 <code>True/False</code>。定义动机也很简单，在命令式语言里，这两个值一般都是用来做分支选择的，也就是 <code>if-else-then</code>。如果把 <code>else</code> 和 <code>then</code> 后面的计算分别看作两个函数（分别记作 $p,q$），那么 <code>True</code> 就是这么一个计算 “你告诉我后续两条路分别是 $p$ 和 $q$，我告诉你应该走 $p$ 而不是 $q$。” 也就是一个 接受 $p,q$ 两个参数并且返回 $p$ 的函数。用 Lambda 符号记下来就是 $\lambda p.\lambda q.p$。同样的 <code>False</code> 就是 $\lambda p.\lambda q.q$。神奇的事情来了，根据“改名不算偷”原则（$\alpha$ 等价），我们做如下变换 $p\mapsto f, q\mapsto x$。这个 <code>False</code> 其实等价于 $\lambda f.\lambda x.x$。 大家往上翻一翻看 Church number $0$ 的定义，是不是一模一样？所以用 $0$ 来代表 <code>False</code> 是天经地义的，老祖宗之法呀。</p>
+<p>其实说到这里，我这次想说的也差不多了。我想表达的印象就是：脱胎于 $\lambda$ 演算的函数式编程，天然就认为数据（比如自然数）有内在的联系。所以为什么说 函数式编程 bug 少，因为它从基因里就限制了你的自由度（比如 $1$ 只能是 $0$ 的后继，而不能是张三的父亲）。学过小学数学的我们都知道，当你做的事情是 canonical 的时候（甚至是唯一合法的做法的时候），你知道都不需要验证，这个做法自动就是对的 （I mean, what else can you do?）</p>
+<p>又有聪明的读者注意到了，不对啊，递归还没讲呢？</p>
+<p>这一部分反倒和我上面想说的直觉关系小很多，但是也很有意思，所以我就附在最后，for completeness。</p>
+<h3 id="附录1：-递归-和-Y组合子"><a href="#附录1：-递归-和-Y组合子" class="headerlink" title="附录1： 递归 和 Y组合子"></a>附录1： 递归 和 Y组合子</h3><p>你可能没接触过函数式编程也听说过 Y 组合子 (Y Combinator)（当然我说的不是那个孵化公司）。其实这个 Y 组合子，就是用来解决如何给匿名函数写递归用的。我们先从可以命名函数的例子出发</p>
+<p>如果你在 Python 里写递归，你会这么写：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">fact</span>(<span class="params">n</span>):</span><br><span class="line">  <span class="keyword">if</span> n == <span class="number">0</span>: <span class="keyword">return</span> <span class="number">1</span></span><br><span class="line">  <span class="keyword">return</span> n * fact(n-<span class="number">1</span>)  <span class="comment"># 这里通过名字 &quot;fact&quot; 找到了自己</span></span><br></pre></td></tr></table></figure>
+
+<p>但在 Lambda 演算里，所有函数都是匿名函数。<strong>一个没有名字的函数，怎么在自己的身体里调用自己？</strong> 仔细想想，我们希望找到这样一种计算（也就是一个函数）$Y$ 使得我们把一个函数 $F$ 喂给它的时候，它能够执行 $F$，也就是 $F(...)$，且还能产生出自己（也就是 $YF$）。这样在执行的时候又可以产生新的 $F(...)$ ，就可以无穷嵌套下去了。用公式总结一下， 我们希望有 $YF&#x3D;F(YF)$.</p>
+<p>为此，我们需要一种结构，能够让一个函数在运行的时候，自动产生一个自己的副本。这就是 $\Omega$ 组合子 $(\lambda x. x x) (\lambda x. x x)$。当你运行它时，左边的 $x$ 被替换成右边的 $(\lambda x. x x)$，结果又变回了 $(\lambda x. x x) (\lambda x. x x)$。它会不断复制自己。到这里，相信经历过小学数学历练的我们都能很快地写出这个构造了 $Y &#x3D; \lambda f. (\lambda x. f (x x)) (\lambda x. f (x x))$。</p>
+<p>它是怎么运作的？当我们把 $F$ 传给 $Y$ 时：</p>
+<ol>
+<li>$Y F &#x3D; (\lambda x. F (x x)) (\lambda x. F (x x))$</li>
+<li>进行一步化简（把右边的括号填入左边的 $x$）：</li>
+<li>结果变成：$F ( (\lambda x. F (x x)) (\lambda x. F (x x)) )$</li>
+<li>注意看！这个括号叫小帅。。（大雾）这个括号里那一坨东西，不正是我们刚刚开始运行的 $Y F$ 吗？</li>
+<li>所以：$Y F &#x3D; F (Y F)$，which is what we want.</li>
+</ol>
+<h3 id="附录2：组合子逻辑-Combinatory-Logic"><a href="#附录2：组合子逻辑-Combinatory-Logic" class="headerlink" title="附录2：组合子逻辑 Combinatory Logic"></a>附录2：组合子逻辑 Combinatory Logic</h3><p>还记得我们之前说到，为什么要有变量 $x$，明明说好的都是函数的世界呢？说好的没有变量呢？Haskell Curry 发现，真的可以没有变量。但是代价是我们必须要命名函数，好消息是，这样的命名函数，我们只需要三个：</p>
+<div class="note info"><p>熟悉 Haskell 的朋友们可能都熟悉 Haskell。Haskell 里有一套很帅但是很反人类的写法，叫做 point-free。其实就是尽量不写变量。比如 <code>add1 x = x + 1</code> 就可以直接写成 <code>add1 = (+1)</code>.</p></div>
+<p>我们预先定义好如下三个函数 </p>
+<ol>
+<li>$Ix&#x3D;\lambda x.x$ (Identity)</li>
+<li>$Kxy&#x3D;\lambda x.\lambda y.x$ (Constant)</li>
+<li>$Sfgx&#x3D;\lambda f.\lambda g.\lambda x.fx(gx)$ (Substitution)</li>
+</ol>
+<p>注意，这里我们用了变量是为了表述方便。对于极度”变量洁癖“的人来说，也可以这么定义</p>
+<ol>
+<li>$I$ (Identity)：接受一个参数，原样返回（恒等函数）。</li>
+<li>$K$ (Constant)：接受两个参数，丢弃第二个，保留第一个。</li>
+<li>$S$ (Substitution)：（分配与结合）接受三个参数，它把第三个参数送给前两个，再让它们结合。</li>
+</ol>
+<p>Haskell Curry 发现（或者说，证明了）只用 $S$ 和 $K$ 这两个组合子，就能表达出所有的 Lambda 演算的所有功能。</p>
+<div class="note info"><p>而 $\lambda$ 演算显然可以表达出这三个函数，Left as an exercise to bored-enough readers</p></div>
+<h3 id="附录2的附录："><a href="#附录2的附录：" class="headerlink" title="附录2的附录："></a>附录2的附录：</h3><ol>
+<li>如何用 $S$ 和 $K$ 表达 $I$？这是一个经典的入门练习。答案是 $I &#x3D; SKK$。</li>
+<li>如何表达 $\Omega$（无限循环）？$\Omega &#x3D; DD &#x3D; (S I I)(S I I)$。</li>
+<li>如何表达 $Y$ 组合子？$Y &#x3D; S (K (S I I)) (S (S (K S) K) (K (S I I)))$</li>
+</ol>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">为什么我们要折腾这个？</div><p>你可能会觉得 $S(K(SII))...$ 这种东西根本不是给人看的。确实如此，但它的意义在于：</p>
+<ul>
+<li><strong>去变量化</strong>：它证明了“变量名”只是为了让人类好理解。计算的本质是<strong>结构的重组</strong>。</li>
+<li><strong>编译器优化</strong>：在函数式语言（如 Haskell）的底层实现中，编译器有时会把你的代码转换成类似组合子的“超组合子”（Supercombinators），因为这样处理起来不需要维护复杂的变量作用域（Scope），速度极快。</li>
+</ul>
+<p>这一串串 $S$ 和 $K$，其实就是函数式编程最底层的“逻辑乐高”。</p></div>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Math/" rel="tag"># Math</a>
+              <a href="/tags/Haskell/" rel="tag"># Haskell</a>
+              <a href="/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
+              <a href="/tags/Lambda-Calculus/" rel="tag"># Lambda Calculus</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2019/03/05/bezout-theorem-and-pascal-theorem/" rel="prev" title="贝祖定理和帕斯卡定理">
+                  <i class="fa fa-angle-left"></i> 贝祖定理和帕斯卡定理
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/04/08/wtf-2/" rel="next" title="[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
+                  [WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ZERO</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>
