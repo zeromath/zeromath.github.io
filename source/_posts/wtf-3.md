@@ -1,13 +1,13 @@
 ---
-title: "[WTF] Why Transparent Functional (3): 范畴论与 Monad"
+title: "Why Transparent Functional (3): 范畴论与 Monad"
 date: 2026-04-20 21:45:46
 updated: 2026-04-20 21:45:46
-categories: Math
+categories: Computer Science
 tags:
   - Haskell
   - Functional Programming
   - Category Theory
-  - Math
+  - Monad
 mathjax: true
 ---
 

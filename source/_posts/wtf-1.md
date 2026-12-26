@@ -1,13 +1,13 @@
 ---
-title: "[WTF] Why Transparent Functional (1): Lambda 演算"
+title: "Why Transparent Functional (1): Lambda 演算"
 date: 2026-03-29 22:56:16
 updated: 2026-04-05 00:04:41
-categories: Math
+categories: Computer Science
 tags:
   - Haskell
   - Functional Programming
   - Lambda Calculus
-  - Math
+  - Logic
 mathjax: true
 ---
 

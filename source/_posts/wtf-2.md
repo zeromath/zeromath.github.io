@@ -1,11 +1,12 @@
 ---
-title: "[WTF] Why Transparent Functional (2): 类型系统与柯里-霍华德同构"
+title: "Why Transparent Functional (2): 类型系统与柯里-霍华德同构"
 date: 2026-04-07 22:02:37
 updated: 2026-04-07 22:02:37
-categories: Math
+categories: Computer Science
 tags:
   - Haskell
   - Functional Programming
+  - Type Theory
   - Logic
   - Category Theory
 mathjax: true
