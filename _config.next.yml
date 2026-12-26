@@ -89,25 +89,26 @@ motion:
   enable: true
   async: false
 
-# Comments Settings (ready to enable when chosen)
-# Options: Giscus (via hexo-next-giscus), Utterances, Gitalk, Waline, Disqus
+# Comments Settings — Giscus (GitHub Discussions)
+# Docs: https://giscus.app/ & https://github.com/next-theme/hexo-next-giscus
 comments:
   style: tabs
-  active:
+  active: giscus
   storage: true
   lazyload: false
 
-utterances:
-  enable: false
+giscus:
+  enable: true
   repo: zeromath/zeromath.github.io
-  issue_term: pathname
-  theme: github-light
-
-gitalk:
-  enable: false
-  github_id: zeromath
-  repo: zeromath.github.io
-  client_id:
-  client_secret:
-  admin_user: zeromath
-  distraction_free_mode: true
+  repo_id: MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==
+  category: Announcements
+  category_id: REPLACE_WITH_CATEGORY_ID
+  mapping: pathname
+  strict: 0
+  reactions_enabled: 1
+  emit_metadata: 0
+  theme: light
+  lang: en
+  crossorigin: anonymous
+  input_position: top
+  loading: lazy
