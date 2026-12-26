@@ -1,0 +1,113 @@
+# ===============================================================
+# NexT Theme Configuration (_config.next.yml)
+# Docs: https://theme-next.js.org/docs/getting-started/configuration
+# ===============================================================
+
+# Custom Stylus file (for .theorem and .proof blocks)
+custom_file_path:
+  style: source/_data/styles.styl
+
+# Scheme Settings (keep existing NexT.Muse theme)
+scheme: Muse
+darkmode: false
+
+# Menu Settings
+menu:
+  home: / || fa fa-home
+  archives: /archives/ || fa fa-archive
+  categories: /categories/ || fa fa-th
+  tags: /tags/ || fa fa-tags
+
+menu_settings:
+  icons: true
+  badges: false
+
+# Sidebar Settings
+sidebar:
+  position: left
+  display: post
+  padding: 18
+  offset: 12
+
+site_state: true
+
+toc:
+  enable: true
+  number: true
+  wrap: false
+  expand_all: false
+  max_depth: 6
+
+# Footer Settings
+footer:
+  icon:
+    name: fa fa-heart
+    animated: false
+    color: "#808080"
+  powered: true
+
+# Post Settings
+read_more_btn: true
+
+post_meta:
+  item_text: true
+  created_at: true
+  updated_at:
+    enable: true
+    another_day: true
+  categories: true
+
+# Codeblock Settings
+codeblock:
+  copy_button:
+    enable: true
+    style: flat
+
+back2top:
+  enable: true
+  sidebar: false
+  scrollpercent: false
+
+# Math Formulas Render Support (MathJax 3)
+math:
+  every_page: false
+  mathjax:
+    enable: true
+    tags: ams
+  katex:
+    enable: false
+
+# Local Search (hexo-generator-searchdb)
+local_search:
+  enable: true
+  top_n_per_article: 1
+  unescape: false
+  preload: false
+
+# Animation Settings
+motion:
+  enable: true
+  async: false
+
+# Comments Settings (ready to enable when chosen)
+# Options: Giscus (via hexo-next-giscus), Utterances, Gitalk, Waline, Disqus
+comments:
+  style: tabs
+  active:
+  storage: true
+  lazyload: false
+
+utterances:
+  enable: false
+  repo: zeromath/zeromath.github.io
+  issue_term: pathname
+  theme: github-light
+
+gitalk:
+  enable: false
+  github_id: zeromath
+  repo: zeromath.github.io
+  client_id:
+  client_secret:
+  admin_user: zeromath
+  distraction_free_mode: true
