@@ -11,6 +11,8 @@ author: ZERO
 language:
   - en
   - zh-CN
+  - ja
+  - fr
 timezone: 'America/Los_Angeles'
 
 # URL
