@@ -1,8 +1,471 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>贝祖定理和帕斯卡定理</title>
+    <title>Bézout&#39;s Theorem and Pascal&#39;s Theorem</title>
     <url>/2019/03/05/bezout-theorem-and-pascal-theorem/</url>
+    <content><![CDATA[<p>In this post, I’d like to introduce a classic theorem in algebraic geometry—Bézout’s theorem—along with one of its delightful corollaries: Pascal’s theorem. Let’s appreciate the power of abstraction together: proving a plane geometry theorem without needing to draw auxiliary lines!</p>
+<span id="more"></span>
+
+<h2 id="Pascal’s-Theorem"><a href="#Pascal’s-Theorem" class="headerlink" title="Pascal’s Theorem"></a>Pascal’s Theorem</h2><p>Pascal’s theorem states that if a hexagon is inscribed in a conic section, then the three intersection points of its three pairs of opposite sides are collinear. When the conic is a circle, it looks like the (painfully ugly) diagram below:</p>
+<p><img src="/2019/03/05/bezout-theorem-and-pascal-theorem/pascal.png" alt="Pascal&#39;s theorem"></p>
+<p>There are many proofs of this theorem. For instance, one can prove the circle case using Menelaus’s theorem (see <a href="https://en.wikipedia.org/wiki/Pascal%27s_theorem">Pascal’s theorem</a>). Folks who did math competitions might have even proved it themselves. Since any non-degenerate conic can be projectively transformed into a circle, the statement holds for arbitrary conics.</p>
+<p>When the conic degenerates into a pair of intersecting lines, Pascal’s theorem specializes to Pappus’s hexagon theorem:</p>
+<p><img src="/2019/03/05/bezout-theorem-and-pascal-theorem/pappus.png" alt="Pappus&#39;s theorem"></p>
+<p>This theorem also boasts numerous classic proofs. In the combinatorics courses I took during my PhD alone, I saw several different ones—most recently a proof via Grassmann–Cayley algebra (another great topic to chat about someday). The picture above is a screenshot directly from my own lecture notes for that course.</p>
+<p>What I want to explore today, however, is not any of these “brute-force calculation” proofs. Instead, I’ll present a proof using abstract mathematical machinery. Once again, we will witness the power of abstraction in mathematics!</p>
+<h2 id="Algebraic-Geometry"><a href="#Algebraic-Geometry" class="headerlink" title="Algebraic Geometry"></a>Algebraic Geometry</h2><p>You’ve probably heard that algebraic geometry is a major area of modern mathematical research. But what <em>is</em> algebraic geometry, really? And how does it differ from the undergraduate “Algebra and Geometry” course we took in college?</p>
+<p><img src="/2019/03/05/bezout-theorem-and-pascal-theorem/middle-AG.JPG" alt="middle-AG"></p>
+<p>Broadly speaking, algebraic geometry studies the zeros of polynomials. The set of all zeros of a polynomial (or family of polynomials) is called an <em>algebraic variety</em>. As a simple example, any single point on the real number line $\mathbb{R}$ is an algebraic variety—for instance, $x&#x3D;1$ is the zero locus of $x-1&#x3D;0$. Similarly, any finite set of points is an algebraic variety: the 5 points $0,1,2,3,4$ form the zero locus of the polynomial $x(x-1)(x-2)(x-3)(x-4)$. The circle mentioned earlier is also an algebraic variety: recall that the unit circle in $\mathbb{R}^2$ is given by $x^2+y^2&#x3D;1$, which is the zero locus of $x^2+y^2-1$. Naturally, any line in the plane is an algebraic variety too. In fact, analogous to finite sets of points in 1D, the union of any finite collection of lines is also an algebraic variety—it is cut out by the product of the linear polynomials defining each line! Of course, taking a finite union feels a bit silly: you’re just placing several separate pieces next to each other. Indeed, it differs fundamentally from a single line or a single circle. Mathematicians capture this distinction with the notion of <em>(ir)reducibility</em>. Roughly speaking, a variety like a single line or circle that forms one coherent piece and cannot be decomposed into a finite union of smaller proper subvarieties is called an <em>irreducible</em> algebraic variety; a union of several irreducible pieces is called a <em>reducible</em> algebraic variety.</p>
+<p>Another crucial invariant is the <em>degree</em> of an algebraic variety. Roughly speaking, if a hypersurface is cut out by a (square-free) polynomial, its degree is the degree of that polynomial. Why does degree matter? In 1D, the degree of a polynomial essentially tells you how many points the variety has. There is one catch: what about repeated roots? For example, $(x-1)^2$ is a quadratic polynomial, yet it has only “one” zero, $x&#x3D;1$. That’s where <em>multiplicity</em> comes in: although $x&#x3D;1$ is the unique root, it appears <em>twice</em>! Counted with multiplicity, the degree equals the number of points. In 2D things look different—whether a polynomial has degree $1$, $2$, or $100$, its zero locus typically has infinitely many points. Still, degree controls the geometry: in 2D, a degree-1 polynomial can only cut out a line; if you want a genuinely curved conic, you need degree at least $2$.</p>
+<p>The final piece of the puzzle 🧩 is the choice of ambient space. Notice that $x-1&#x3D;0$ defines a <em>point</em> in 1D space $\mathbb{R}$, whereas the exact same polynomial $x-1&#x3D;0$ defines a <em>line</em> in 2D space $\mathbb{R}^2$! So which ambient space we work in matters enormously. In fact, we will work in neither $\mathbb{R}$ nor $\mathbb{R}^2$! Skipping $\mathbb{R}$ is obvious—we want to prove a theorem of plane geometry (readers interested in 1D plane geometry are welcome to pursue it on their own 😂). Why not $\mathbb{R}^2$, though? You may have heard of <em>projective space</em>. The idea is simple: in the Euclidean plane, any two distinct lines either intersect or are parallel 🍌. Wouldn’t life be nicer if <em>every</em> pair of distinct lines in the plane intersected? What about parallel lines? No problem—we simply adjoin “points at infinity” where parallel lines meet! The projective plane $\mathbb{P}^2$ is obtained from $\mathbb{R}^2$ (or $\mathbb{C}^2$, technically, so we don’t miss complex roots!) by adding all points at infinity. Both Pascal’s theorem and Pappus’s theorem naturally live in projective space—in particular, parallel opposite sides simply meet at a point at infinity!</p>
+<h2 id="Bezout’s-Theorem"><a href="#Bezout’s-Theorem" class="headerlink" title="Bézout’s Theorem"></a>Bézout’s Theorem</h2><p>We are finally ready to state a (wildly simplified) version of Bézout’s theorem.</p>
+<div class="theorem">Theorem
+Let $X$ be an algebraic curve in the projective plane (a projective variety of dimension $1$), with degree $\deg(X)$. Let $Y$ be another projective curve defined by a homogeneous polynomial $f$, so $\deg(Y)=\deg(f)$. Assume further that no irreducible component of $X$ (for instance, a line contained in $X$) is completely contained in $Y$. Then Bézout's theorem says (counting intersection points with multiplicity, over an algebraically closed field):
+$$
+\deg(X\cap Y) = \deg(X)\cdot \deg(Y) = \deg(X)\cdot \deg(f)
+$$
+</div>
+
+<div class="proof">Proof:
+Proving this is impossible—impossible in this blog post, anyway. I don't know how to explain the full proof concisely here, so I can only explain its corollaries to get by. Doing math alone gets lonely, and everyone reading these ramblings is so talented and supportive—I just love writing random math posts! 😂
+</div>
+
+<p>All jokes aside, a rigorous proof uses foundational algebraic geometry: projective varieties (beyond my cartoon sketch above), coordinate rings &#x2F; homogeneous coordinate rings, Hilbert polynomials, exact sequences… So let’s jump straight to the corollary promised in the title 🍪: Pascal’s theorem!</p>
+<div class="theorem">Corollary
+Let $X\subset \mathbb{P}^2$ be a conic (circle, ellipse, hyperbola, pair of lines...), so $\deg(X)=2$. Choose six distinct points $A,B,C,D,E,F$ in order along $X$ forming an inscribed hexagon $ABCDEF$ (such that no three vertices lie on a component of $X$ in the degenerate case). Let the three pairs of opposite sides meet at $P=\overline{AB}\cap \overline{DE}$, $Q=\overline{BC}\cap \overline{EF}$, and $R=\overline{CD}\cap \overline{FA}$ (parallel sides meet at points at infinity in $\mathbb{P}^2$). Then $P, Q, R$ are collinear.
+</div>
+
+<p><img src="/2019/03/05/bezout-theorem-and-pascal-theorem/pascal-proof.png" alt="the proof of Pascal&#39;s theorem"></p>
+<div class="proof">Proof:
+This time it's a real proof! Consider two "cubic curves": $X_1=\overline{AB}\cup\overline{CD}\cup \overline{EF}$ and $X_2=\overline{BC}\cup\overline{DE}\cup \overline{FA}$. Quick-eyed readers will immediately notice: aren't those just two triples of lines?! Recall that the union of three lines is cut out by the product of their three linear defining equations—and a product of three linear polynomials is a cubic homogeneous polynomial. So $X_1$ and $X_2$ really are cubic curves! Let $f_1$ be the cubic polynomial defining $X_1$, and $f_2$ the cubic polynomial defining $X_2$.
+
+<p>First, none of these six lines coincides with another, so we may apply Bézout’s theorem to $X_1$ and $X_2$: their intersection has degree $\deg(X_1)\cdot\deg(X_2)&#x3D;3\times 3&#x3D;9$. Since no two of the lines coincide, their intersection consists of isolated points, giving $9$ intersection points! Better yet, we already know all $9$ of them: they are precisely $A,B,C,D,E,F,P,Q,R$. Thus both $f_1$ and $f_2$ vanish at all nine points.</p>
+<p>Next, pick any point $S \in X$ distinct from the six vertices $A,B,C,D,E,F$. We claim there exist scalars $a,b$, not both $0$, such that $a\cdot f_1(S)+b\cdot f_2(S)&#x3D; 0$. Indeed, if $f_1(S)&#x3D;f_2(S)&#x3D;0$, we can just take $a&#x3D;b&#x3D;1$. Otherwise at least one of $f_1(S)$ or $f_2(S)$ is nonzero, so setting $a&#x3D;f_2(S)$ and $b&#x3D;-f_1(S)$ gives $a\cdot f_1(S)+b\cdot f_2(S) &#x3D; f_2(S)f_1(S)-f_1(S)f_2(S) &#x3D; 0$.</p>
+<p>Now let $X&#39;$ be the zero locus of the cubic polynomial $af_1+bf_2$. Since $A,B,C,D,E,F$ are zeros of both $f_1$ and $f_2$, they are automatically zeros of $af_1+bf_2$, and by construction $S$ is a zero as well! Hence $X&#39;\cap X$ contains at least the $7$ distinct points $\{A,B,C,D,E,F,S\}$! Yet $\deg(X&#39;)&#x3D;\deg(af_1+bf_2)&#x3D;3$ and $\deg(X)&#x3D;2$, so Bézout’s theorem predicts $\deg(X&#39;\cap X)&#x3D;3\times 2&#x3D;6$. Seven points in an intersection of degree six—Bézout’s theorem is broken! The edifice of mathematics has collapsed! (Just kidding 😂)</p>
+<p>Hold on—to contradict Bézout’s theorem, the hypotheses of Bézout’s theorem would have to hold! The failure of the conclusion tells us that one of its hypotheses <em>must</em> be violated. Looking back, what could possibly fail? Precisely our <em>extra assumption that no irreducible component of $X$ is completely contained in $X&#39;$</em>! Therefore, $X$ must have an irreducible component contained in $X&#39;$. (In the non-degenerate case $X$ itself is irreducible, and even when $X$ is a pair of lines in Pappus’s theorem, each line already has $3$ of the vertices plus $S$ on one of them, forcing the whole conic $X$ into $X&#39;$.) Thus $X$ is entirely contained in $X&#39;$! That means $af_1+bf_2$ factors, and geometrically $X&#39;&#x3D;X\cup L$ for some remaining curve $L$.</p>
+<p>Since degrees add across unions of components, $\deg(X&#39;)&#x3D;3$ and $\deg(X)&#x3D;2$ give, by elementary-school arithmetic, $\deg(L)&#x3D;3-2&#x3D;1$. And as we noted earlier, a degree-$1$ curve in $\mathbb{P}^2$ can only be a line! Thus $L$ is a straight line.</p>
+<p>Finally, notice that $P,Q,R$ are also common zeros of $f_1$ and $f_2$, hence zeros of $af_1+bf_2$, so $P,Q,R \in X&#39;&#x3D;X\cup L$. Since $P,Q,R$ do not lie on the conic $X$ (in general position; a continuity&#x2F;multiplicity check handles tangencies), they have nowhere else to go—all three must lie on the line $L$! In other words, $P,Q,R$ are collinear! 🎉🎉🎉 $\blacksquare$</p>
+</div>
+
+<h2 id="Afterword"><a href="#Afterword" class="headerlink" title="Afterword"></a>Afterword</h2><p>The proof above comes from Theorem 6.2.5 of <a href="https://www.mathematik.uni-kl.de/en/agag/people/head/prof-dr-andreas-gathmann/">Andreas Gathmann</a>‘s <a href="https://www.mathematik.uni-kl.de/~gathmann/class/alggeom-2002/alggeom-2002.pdf">Algebraic Geometry lecture notes</a>. The first time I learned it, I was genuinely blown away—I never imagined that abstract algebraic geometry could deliver such an effortlessly clean proof of a concrete, classical theorem of plane geometry! Ever since then, I’ve wanted to write it up and share it. Today that wish is finally fulfilled. Thank you for reading all the way to the end 🙏.</p>
+<h2 id="References"><a href="#References" class="headerlink" title="References"></a>References</h2><ol>
+<li><a href="https://en.wikipedia.org/wiki/Pascal%27s_theorem">Pascal’s theorem</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pappus%27s_hexagon_theorem">Pappus’s hexagon theorem</a></li>
+<li><a href="https://en.wikipedia.org/wiki/B%C3%A9zout%27s_theorem">Bézout’s theorem</a></li>
+<li><a href="https://www.mathematik.uni-kl.de/~gathmann/class/alggeom-2002/alggeom-2002.pdf">Andreas Gathmann’s Algebraic Geometry Notes</a></li>
+</ol>
+]]></content>
+      <categories>
+        <category>Math</category>
+      </categories>
+      <tags>
+        <tag>Math</tag>
+        <tag>Algebraic Geometry</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>[4068] Chatting About the Hardest Logic Puzzle Ever</title>
+    <url>/2019/03/05/hardest-logic-puzzle-ever/</url>
+    <content><![CDATA[<p>First off, this isn’t clickbait—“The Hardest Logic Puzzle Ever” isn’t my title, it’s <a href="https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever">Wikipedia’s</a>! The story began one evening when a bunch of exhausted PhD students were grinding through homework together, until <a href="https://www.zhihu.com/people/SFLiana/activities">SFLiana</a> suddenly pulled out this puzzle—at which point everyone’s eyes lit up and homework was immediately abandoned… Most of the heavy lifting was done by <a href="https://www.zhihu.com/people/y-huang-97/activities">Y. Huang</a> and <a href="https://www.zhihu.com/people/SFLiana/activities">SFLiana</a>; I mainly followed along and digested their solution, which turned out to be so elegant that I had to write it down.</p>
+<span id="more"></span>
+
+<h2 id="The-Puzzle"><a href="#The-Puzzle" class="headerlink" title="The Puzzle"></a>The Puzzle</h2><p>Three gods sit before you: <strong>True</strong>, <strong>False</strong>, and <strong>Random</strong>.</p>
+<ul>
+<li><strong>True</strong> always speaks truly.</li>
+<li><strong>False</strong> always speaks falsely.</li>
+<li><strong>Random</strong> flips a fair coin after hearing each question to decide whether to speak truly or falsely on that turn.</li>
+</ul>
+<p>You don’t know which god is which. You are allowed <strong>three yes&#x2F;no questions</strong>; each time, you state a proposition and pick one god to judge whether it is True or False (<code>T</code>&#x2F;<code>F</code>). The gods understand your language perfectly and answer according to their nature, <em>except</em> they reply in their own divine language using the words <strong><code>X</code></strong> and <strong><code>Y</code></strong>—one means <code>T</code> and the other means <code>F</code>, and you have no idea which is which!</p>
+<p><strong>Question: Can you determine the identities of all three gods in just three questions?</strong></p>
+<h2 id="The-Solution"><a href="#The-Solution" class="headerlink" title="The Solution"></a>The Solution</h2><p>The answer is: <strong>Yes.</strong></p>
+<p>In fact, we can prove a surprisingly strong tool first:</p>
+<div class="theorem">Theorem
+For any statement $Q$, there exists a wrapped statement $\mathrm{P}(Q)$ such that *any* non-random god (or Random on any given coin flip!) answering $\mathrm{P}(Q)$ will—under a fixed dictionary chosen by us—give the exact truth value of $Q$ (Wait: for True and False specifically, *both* give the exact truth value of $Q$!).
+</div>
+
+<p>We actually reverse-engineered $\mathrm{P}(Q)$ algebraically! At the time, <a href="https://www.zhihu.com/people/y-huang-97/activities">Y. Huang</a> somehow recalled that such a wrapper existed, so “we” (i.e. mostly Y. Huang solo) derived $\mathrm{P}(Q)$ from scratch. Consider the pipeline<br>$$Q\longrightarrow \mathrm{P}(Q)\overset{\text{God}}{\longrightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\longrightarrow} \{\text{T,F}\}$$<br>Here <code>God</code> maps a truth value to the god’s spoken reply in $\{\text{X,Y}\}$, and $\mathrm{I}$ is <em>our own</em> chosen interpretation of the divine words. We want the composite map on truth values<br>$$\{\text{T,F}\}\overset{\mathrm{P}}{\longrightarrow} \{\text{T,F}\}\overset{\text{God}}{\longrightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\longrightarrow} \{\text{T,F}\}$$<br>to be the identity map $\mathrm{id}$! In symbols, $\mathrm{I}\circ \text{God}\circ \mathrm{P} &#x3D;\mathrm{id}$. The one thing we know about <code>God</code> (for True, False, or Random once the coin has landed!) is that it is a <strong>bijection</strong> between $\{\text{T,F}\}$ and $\{\text{X,Y}\}$: it sends <code>T</code> to one of <code>X,Y</code> and <code>F</code> to the other. Solving for $\mathrm{P}$ formally gives:<br>$$\mathrm{P}&#x3D;\text{God}^{-1}\circ \mathrm{I}^{-1}$$</p>
+<p>It feels like we’re simultaneously done (we have an explicit formula!) and nowhere ($\text{God}^{-1}$?! How do we talk about $\text{God}^{-1}$ when we don’t know which god it is or what <code>X</code>&#x2F;<code>Y</code> mean?!).</p>
+<p>Make two simple observations:</p>
+<ol>
+<li>$\mathrm{I}$ is <strong>our own choice</strong> of dictionary, so let’s just fix one once and for all: $\mathrm{I}(\text{X})&#x3D;\text{F}$ and $\mathrm{I}(\text{Y})&#x3D;\text{T}$. In plain English: whenever a god says <code>Y</code>, we interpret that as <code>T</code>; whenever a god says <code>X</code>, we interpret that as <code>F</code>.</li>
+<li>Since every map in $\mathrm{I}\circ \text{God}\circ \mathrm{P}$ is a bijection between two 2-element sets, if it sends <code>T</code> to <code>T</code>, it <em>automatically</em> sends <code>F</code> to <code>F</code>!</li>
+</ol>
+<p>So we only need $\text{God}(\mathrm{P}(\text{T}))&#x3D;\mathrm{I}^{-1}(\text{T})&#x3D;\text{Y}$. Now watch closely:</p>
+<p>Saying that the proposition $\mathrm{P}(\text{T})$ is true ($\mathrm{P}(\text{T})&#x3D;\text{T}$) is equivalent—because $\text{God}$ is a bijection!—to saying:<br>$$\mathrm{P}(\text{T})\iff \mathrm{P}(\text{T})&#x3D;\text{T} \iff \text{God}(\mathrm{P}(\text{T}))&#x3D;\text{God}(\text{T}) \iff \text{God}(\text{T})&#x3D;\text{Y}$$<br>Aha!! So for $Q &#x3D; \text{T}$, the statement $\mathrm{P}(\text{T})$ simply says $\text{God}(\text{T})&#x3D;\text{Y}$—in plain English: <strong>“Your response to a true statement would be <code>Y</code>.”</strong></p>
+<p>Let’s sanity-check this with a truth table—suppose in the divine language <code>X</code> actually means <code>T</code> and <code>Y</code> means <code>F</code>:</p>
+<ul>
+<li><strong>If we ask True:</strong> True’s response to truth is <code>X</code>, so our statement (“your response to truth is <code>Y</code>“) is <em>false</em>. Being honest, True answers “false” in divine—which is <code>Y</code>! Applying our dictionary $\mathrm{I}(\text{Y})&#x3D;\text{T}$, we recover <code>T</code>!</li>
+<li><strong>If we ask False:</strong> False lies about truth, so False’s response to truth really <em>is</em> <code>Y</code>! Thus our statement is <em>true</em>. Being a liar, False answers “false” in divine—which is <code>Y</code>! Applying $\mathrm{I}(\text{Y})&#x3D;\text{T}$, we again recover <code>T</code>!</li>
+</ul>
+<p>Now replace <code>T</code> with <em>any</em> proposition $Q$: the wrapped statement $\mathrm{P}(Q)$ is <strong>“Your response to the question ‘$Q$?’ would be <code>Y</code>“</strong> (equivalently, “$Q \leftrightarrow (\text{God}(\text{T}) &#x3D; \text{Y})$“). For example, let $Q$ &#x3D; “You are the True god,” still assuming <code>X</code> &#x3D; <code>T</code> and <code>Y</code> &#x3D; <code>F</code> in divine:</p>
+<ul>
+<li><strong>Ask True:</strong> $Q&#x3D;\text{T}$, and by the algebra above True replies <code>Y</code>, which $\mathrm{I}$ decodes as <code>T</code>.</li>
+<li><strong>Ask False:</strong> $Q&#x3D;\text{F}$. False would normally lie about $Q$ and say <code>X</code> (“true”), so our statement (“you would say <code>Y</code> to $Q$“) is <em>false</em>; False lies about our false statement and says <code>X</code> (“true”), which our dictionary $\mathrm{I}(\text{X})&#x3D;\text{F}$ decodes as <code>F</code>!</li>
+<li><strong>Ask Random:</strong> Once Random flips its coin for this turn, Random temporarily acts either like True or like False—and notice <em>both</em> True and False decode to <code>F</code> on $Q$ &#x3D; “You are the True god” when they aren’t True! Wait: if Random acts like True, $Q&#x3D;\text{F}$ gives <code>X</code> ($\mathrm{I}(\text{X})&#x3D;\text{F}$); if Random acts like False, $Q&#x3D;\text{F}$ <em>also</em> gives <code>X</code> ($\mathrm{I}(\text{X})&#x3D;\text{F}$)!<br>(In this coin-before-answering model, <em>only</em> True ever yields <code>T</code>, regardless of Random’s coin!)</li>
+</ul>
+<div class="theorem">Remark
+Notice how powerful $\mathrm{P}(Q)$ is: not only does it neutralize whether the god tells the truth or lies, it completely eliminates the unknown vocabulary `X`/`Y`! Even if each god used a *different* private assignment of `X` and `Y`, our single fixed decoder $\mathrm{I}$ would still extract the exact truth value of $Q$!
+</div>
+
+<h2 id="The-Generalized-Standard-Version"><a href="#The-Generalized-Standard-Version" class="headerlink" title="The Generalized (Standard) Version"></a>The Generalized (Standard) Version</h2><p>In the warmup model above, Random flipped a coin to choose <em>which persona</em> (True or False) to adopt before evaluating our question—which accidentally allowed our double-negation trick $\mathrm{P}(Q)$ to cancel Random’s randomness too! Naturally, Random felt left out and demanded an upgrade: <strong>what if Random simply flips a coin to output <code>X</code> or <code>Y</code> directly, completely ignoring what you asked?</strong> Now Random conveys zero bits of information. With three questions, can you still identify all three gods?</p>
+<h2 id="Cracking-It"><a href="#Cracking-It" class="headerlink" title="Cracking It"></a>Cracking It</h2><p>Once Random outputs pure noise, we can no longer extract information <em>from</em> Random—we have to route around Random! (From now on, every question “$Q$?” below implicitly means asking its wrapped version $\mathrm{P}(Q)$ and decoding via $\mathrm{I}$.)</p>
+<p>Label the three gods A, B, and C. Ask <strong>God A</strong> the wrapped question: <strong>“Is B the Random god?”</strong></p>
+<ul>
+<li>If A is True or False, and B is <em>not</em> Random, A’s decoded answer is <code>F</code>.</li>
+<li>If A is True or False, and B <em>is</em> Random, A’s decoded answer is <code>T</code>.</li>
+<li>If A is Random, A’s decoded answer is <code>T</code> or <code>F</code> at random.</li>
+</ul>
+<p>“Wait—both <code>T</code> and <code>F</code> can happen, what did we learn?!” Look closer!</p>
+<ul>
+<li><strong>Suppose the decoded answer is <code>T</code>:</strong> Then either (i) A is Random, or (ii) A is True&#x2F;False and B is Random. <strong>In both cases, C is guaranteed NOT to be Random!</strong></li>
+<li><strong>Suppose the decoded answer is <code>F</code>:</strong> Then either (i) A is Random (in which case B isn’t!), or (ii) A is True&#x2F;False and B is not Random. <strong>In both cases, B is guaranteed NOT to be Random!</strong></li>
+</ul>
+<p>Either way, Question 1 <strong>identifies a specific god (either B or C) who is 100% NOT Random!</strong> Now spend your remaining two wrapped questions on that non-Random god:</p>
+<ol>
+<li>Ask them who Random is (e.g., “Is A Random?”).</li>
+<li>Ask them whether <em>they</em> are the True god (“Are you True?”).</li>
+</ol>
+<p>Since they are guaranteed to be True or False, $\mathrm{P}(\cdot)$ extracts honest answers to both, uniquely pinning down all three gods!</p>
+<h2 id="An-Even-Meaner-Variant"><a href="#An-Even-Meaner-Variant" class="headerlink" title="An Even Meaner Variant"></a>An Even Meaner Variant</h2><p>Notice that the strategy above relies on two freedoms:</p>
+<ul>
+<li>We don’t ask all three questions to the same god.</li>
+<li>We are allowed to ask the <em>same</em> (non-Random) god two questions.</li>
+</ul>
+<p>What if we add stricter rules?</p>
+<p>First: <em>Could you solve it by asking only one god all three questions?</em> Obviously impossible—if you happen to pick Random, all three answers are coin flips, giving zero information.</p>
+<p>Second: <em>What if you are forced to ask the three gods <strong>one question each</strong> (say A first, then B, then C, or choosing the order dynamically without repeats)?</em> Our naive intuition was: <strong>No</strong>, because Question 1 only yields “$0.5$ gods’ worth” of identity (pinpointing <em>one</em> non-Random god). If you are prohibited from asking that known non-Random god twice, consider what happens after asking A first and B second:</p>
+<ol>
+<li>You got lucky and hit Random on Question 1 (or 2), leaving two non-Random gods for the remaining questions—great!</li>
+<li>You happened to ask True and False on Questions 1 and 2, leaving <strong>Random</strong> for Question 3!</li>
+</ol>
+<p>For example, suppose A &#x3D; True, B &#x3D; False, C &#x3D; Random. Question 1 to A (“Is B Random?”) returns <code>F</code>, telling us B is not Random. Next we must ask either B or C; naturally we ask B (“Is C Random?”), which returns <code>T</code>, revealing that C is Random while <code>{A, B} = {True, False}</code>—<em>except</em> our single remaining question <em>must</em> go to C (Random!), who outputs pure coin-flip noise and cannot distinguish whether <code>(A, B)</code> is <code>(True, False)</code> or <code>(False, True)</code>!</p>
+<h2 id="References"><a href="#References" class="headerlink" title="References"></a>References</h2><ol>
+<li><a href="https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever">The Hardest Logic Puzzle Ever</a></li>
+</ol>
+]]></content>
+      <categories>
+        <category>Math</category>
+      </categories>
+      <tags>
+        <tag>Math</tag>
+        <tag>Logic</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Topology and Prime Numbers</title>
+    <url>/2019/03/04/topology-prime-numbers/</url>
+    <content><![CDATA[<p>One of the defining hallmarks of mathematics is relentless abstraction. When a theorem holds in a familiar setting, you often don’t realize how much extra structure you carried along that wasn’t actually needed—abstraction strips away the noise and reveals the exact properties that make a theorem tick. Topology is a prime example: by abstracting the notion of an “open set,” it grew into a vast and breathtaking subject. In this post, I’d like to introduce the basic idea of topology—and show how topology can prove that there are infinitely many prime numbers.</p>
+<span id="more"></span>
+
+<h2 id="Open-Sets-and-Neighborhoods"><a href="#Open-Sets-and-Neighborhoods" class="headerlink" title="Open Sets and Neighborhoods"></a>Open Sets and Neighborhoods</h2><p>As mentioned above, topology is the abstraction of “open sets.” So what is an open set? Everyone learns about intervals in high school: an open interval looks like $(1,2)$, whereas a closed interval looks like $[1,2]$. On the real number line $\mathbb{R}$, the open sets are precisely arbitrary unions of open intervals. Is that all there is to it? Why care about such a concept? To answer that, let’s introduce a closely related notion: a <em>neighborhood</em>.</p>
+<p>Simply put:</p>
+<div class="theorem">Definition
+
+<p>An open set containing a point is called a <em>neighborhood</em> of that point.</p>
+</div>
+
+<p>For instance, $(0,1)$ is a neighborhood of $0.5$, and $(-\infty,\infty)$ is a neighborhood of every real number. Granted, $(-\infty,\infty)$ doesn’t look very “nearby”—but <em>as long as it satisfies the definition</em>, it counts as a neighborhood! True to its name, the concept of neighborhood encodes “nearness” among points. Intuitively, if two points $A$ and $B$ are very close (“neighbors”), then “many” neighborhoods of $A$ will also contain $B$; if they are far apart, “fewer” neighborhoods of $A$ will contain $B$. Of course, on the real line there are infinitely many open intervals containing any two points (in fact, the cardinalities are equal), so we can’t naively count them. Setting strict cardinality aside, though, we still feel there are fewer connected open intervals containing both $0$ and $1$ than containing both $0$ and $0.5$—because every interval of the first kind automatically belongs to the second! Think of neighborhoods as social circles: if Alice and Bob are close friends, their circles overlap heavily; if they barely know each other, the overlap is much smaller.</p>
+<p>Now let’s revisit $(1,2)$ versus $[1,2]$. The obvious difference is that $1$ and $2$ belong to $[1,2]$ but not to $(1,2)$. Those two points have an important name: <em>boundary points</em>. What characterizes a boundary point?</p>
+<div class="theorem">Definition
+A point is a *boundary point* of a set if and only if every neighborhood of that point contains at least one point inside the set and at least one point outside the set.
+</div>
+
+<p>Don’t let the abstract phrasing intimidate you—let’s test it on $1$ and $[1,2]$. Any open set containing $1$ must contain some number slightly less than $1$ (which lies outside $[1,2]$), and it obviously contains $1 \in [1,2]$ itself. So the definition holds! Once you picture it, it’s completely intuitive—just like a border line drawn down the middle of a shared school desk: right along the line, any small circle around a point overlaps both your territory and your deskmate’s; strictly inside your side, you can draw a small circle that stays completely within your territory!</p>
+<p>Open sets are precisely those sets that contain none of their boundary points. If a point $x$ lies in $U$ and is <em>not</em> a boundary point of $U$, what does the negation of the boundary condition say? There exists at least one neighborhood of $x$ completely contained inside $U$! That brings us to the general characterization of open sets 🎉🎉🎉:</p>
+<div class="theorem">Definition
+A set $U$ is *open* if every point of $U$ has a neighborhood completely contained in $U$.
+</div>
+
+<p>Wait a second—hold everything! Wasn’t “neighborhood” defined using “open set”?! And now we’re defining “open set” using “neighborhood”?! Are you pulling my leg? If you caught that, you’ve been reading carefully! Yes, that would be a circular definition—like the chicken 🐔 and the egg 🥚, one has to come first. Mathematicians resolved this cleanly: since we have to define one of them first, we simply <em>declare</em> which subsets are open by specifying the entire collection of open sets outright! Think of $\mathscr{B}$ below as a database listing every open set in the space $X$: want to know if a subset is open? Just run a <code>SELECT</code> query against $\mathscr{B}$! Of course, not just any random collection of subsets qualifies—the database $\mathscr{B}$ must obey three axioms:</p>
+<div class="theorem">Definition
+A *topology* on a set $X$ is a collection $\mathscr{B}$ of subsets of $X$ (whose members are called *open sets*) satisfying:
+
+<ol>
+<li>Both the whole space and the empty set belong to $\mathscr{B}$: $X\in \mathscr{B}$ and $\emptyset\in\mathscr{B}$.</li>
+<li>The union of any (possibly infinite) family of sets in $\mathscr{B}$ belongs to $\mathscr{B}$.</li>
+<li>The intersection of any finite family of sets in $\mathscr{B}$ belongs to $\mathscr{B}$.</li>
+</ol>
+<p>A set $X$ equipped with a topology $\mathscr{B}$ is called a <em>topological space</em>.</p>
+</div>
+
+<p>At first glance it looks intimidating—arbitrary unions on one hand, <em>finite</em> intersections on the other. Let’s unpack why: Axiom 1 is a harmless boundary convention. Axiom 2 comes directly from our observation that an open set is the union of neighborhoods of each of its points—generally an infinite union—so arbitrary unions of open sets had better remain open! (In fact, thanks to Axiom 2, we often don’t even list every open set in $\mathscr{B}$; instead we specify a smaller collection closed under finite intersections—a <em>basis</em>—and generate all open sets by taking arbitrary unions.) What about Axiom 3—why not allow infinite intersections? Because even for ordinary open intervals on $\mathbb{R}$, an infinite intersection of open sets need not be open: for instance, $\bigcap_{n&#x3D;1}^{\infty} (-\frac{1}{n}, 1+\frac{1}{n}) &#x3D; [0,1]$. Since topology abstracts our prototype of open intervals, we must not demand an axiom that our motivating example violates!</p>
+<p>What about <em>closed sets</em>? Easy: a subset of a topological space is <em>closed</em> if its complement is open. Taking complements in the three axioms immediately yields the dual characterization: $X$ and $\emptyset$ are closed; arbitrary intersections of closed sets are closed; finite unions of closed sets are closed.</p>
+<p>Wait—weren’t $X$ and $\emptyset$ <em>open</em>? How can they also be <em>closed</em>?! Our intuition from intervals whispers that “open” and “closed” should be opposites—and indeed, a nonempty bounded interval on $\mathbb{R}$ cannot be both open and closed. But that’s a special property (connectedness!) of the Euclidean line, <em>not</em> a law of general topology. <strong>Crucial warning:</strong> “closed” does <em>not</em> mean “not open”! “Closed” simply means “its complement is open.” A set can easily be both open and closed (“clopen”)—that just means both it and its complement are open (as with $X$ and $\emptyset$). What <em>is</em> genuinely a contradiction is for a set to be <strong>both closed and not closed</strong>!</p>
+<h2 id="Examples-of-Topological-Spaces"><a href="#Examples-of-Topological-Spaces" class="headerlink" title="Examples of Topological Spaces"></a>Examples of Topological Spaces</h2><p>Let’s test the axioms on a few examples. First, our motivating example on $\mathbb{R}$, where open sets are <em>arbitrary unions of open intervals (including the empty union $\emptyset$)</em>. Axiom 1 holds since $\mathbb{R}&#x3D;(-\infty,\infty)$ and $\emptyset$ are included. Axiom 2 holds automatically because a union of unions of open intervals is still a union of open intervals. For Axiom 3 (finite intersections), we use standard set-theoretic distributivity:</p>
+<div class="theorem">Lemma
+For families of sets $\{A_i\}$ and $\{B_j\}$, we have $(\bigcup_i A_i)\cap (\bigcup_j B_j)=\bigcup_{i,j} (A_i\cap B_j)$.
+</div>
+
+<div class="proof">Proof: The right-hand side is clearly contained in the left-hand side. Conversely, if $x$ belongs to the left-hand side, then $x\in \bigcup_i A_i$ gives some index $i_0$ with $x\in A_{i_0}$, and $x\in \bigcup_j B_j$ gives some $j_0$ with $x\in B_{j_0}$. Hence $x\in A_{i_0}\cap B_{j_0}$, which lies in the right-hand side. $\blacksquare$
+</div>
+
+<p>Since the intersection of two open intervals is either empty or an open interval, the lemma shows the intersection of two open sets is open, and induction extends this to any finite intersection. This topology on $\mathbb{R}$ is the <em>Euclidean topology</em>.</p>
+<p>Our next two examples feel slightly… cheeky. On any set $X$, we can take $\mathscr{B}&#x3D;\{X,\emptyset\}$—the bare minimum required by Axiom 1! You can easily check all three axioms; this is the <em>trivial (indiscrete) topology</em>. At the opposite extreme, we can take $\mathscr{B}$ to be the power set of all subsets of $X$ (e.g. if $X&#x3D;\{1,2\}$, then $\mathscr{B}&#x3D;\{\emptyset,\{1\},\{2\},\{1,2\}\}$). This is the <em>discrete topology</em>, under which <em>every</em> subset is simultaneously open and closed (again, zero contradiction!).</p>
+<p>Is there a more interesting non-Euclidean topology on $\mathbb{R}$? Yes! Call a subset of $\mathbb{R}$ <em>cofinite</em> if its complement in $\mathbb{R}$ is finite—in plain English, punch finitely many holes out of the real line and what remains is cofinite. Defining the open sets to be $\emptyset$ together with all cofinite subsets yields the <em>cofinite topology</em>. Over an infinite field on the affine line, this coincides with a topology central to algebraic geometry—the <em>Zariski topology</em>. Notice its striking feature: the proper closed subsets are <em>precisely the finite sets</em>! Consequently, in this topology, no proper infinite subset can ever be closed.</p>
+<h2 id="The-Infinitude-of-Primes"><a href="#The-Infinitude-of-Primes" class="headerlink" title="The Infinitude of Primes"></a>The Infinitude of Primes</h2><p>Now for the second half of our title: the infinitude of prime numbers. Of course, Euclid already proved this in the <em>Elements</em>: suppose there were only finitely many primes $p_1,\ldots,p_n$, and consider $N&#x3D;p_1\cdots p_n + 1$. Since $N$ leaves remainder $1$ upon division by every $p_i$, any prime factor of $N$ must be a prime outside our list—contradiction!</p>
+<p>In 1955, <a href="https://en.wikipedia.org/wiki/Hillel_Furstenberg">Hillel Furstenberg</a> (while still an undergraduate!) published a charming topological proof of the infinitude of primes. To do topology on the integers $\mathbb{Z}$, we must define open sets. For integers $a \ge 1$ and $b \in \mathbb{Z}$, let<br>$$S(a,b)&#x3D;\{ a n+b \mid n\in \mathbb{Z} \}&#x3D;a\mathbb{Z} +b$$<br>denote the <em>two-sided</em> arithmetic progression through $b$ with common difference $a$—for instance, $S(1,100)&#x3D;\mathbb{Z}$ and $S(2,4)$ is the set of all even integers. Define $\mathscr{B}$ on $\mathbb{Z}$ to consist of $\emptyset$ together with arbitrary unions of progressions $S(a,b)$. Let’s verify the three topology axioms carefully:</p>
+<ol>
+<li><strong>Axiom 1:</strong> $\emptyset\in\mathscr{B}$ by definition, and $\mathbb{Z}&#x3D;S(1,0)\in\mathscr{B}$.</li>
+<li><strong>Axiom 2:</strong> Arbitrary unions of unions of $S(a,b)$‘s are still unions of $S(a,b)$‘s, so $\mathscr{B}$ is closed under arbitrary unions.</li>
+<li><strong>Axiom 3:</strong> By induction, it suffices to check that the intersection of two open sets $A&#x3D;\bigcup_i S(a_i,b_i)$ and $B&#x3D;\bigcup_j S(c_j,d_j)$ lies in $\mathscr{B}$. Applying our distributive lemma gives $A\cap B &#x3D; \bigcup_{i,j} (S(a_i,b_i)\cap S(c_j,d_j))$. Just as in the Euclidean case, we are done if we check the intersection of two basic progressions:</li>
+</ol>
+<div class="theorem">Lemma
+$S(a,b)\cap S(c,d)$ is either $\emptyset$ or of the form $S(e,f)$.
+</div>
+
+<div class="proof">Proof: If $S(a,b)\cap S(c,d)=\emptyset$, there is nothing to prove. Otherwise, pick some $f\in S(a,b)\cap S(c,d)$ and let $e = \operatorname{lcm}(a,c)$. We claim $S(a,b)\cap S(c,d)=S(e,f)$. Every multiple of $e$ is a multiple of both $a$ and $c$, so the right-hand side is contained in the left. Conversely, if $x\in S(a,b)\cap S(c,d)$, then $x-f$ is divisible by both $a$ and $c$, hence divisible by their least common multiple $e$, so $x\in S(e,f)$. Q.E.D. 🎉🎉🎉 $\blacksquare$
+</div>
+
+<p>Having verified that $\mathscr{B}$ is a genuine topology on $\mathbb{Z}$, we need just two quick observations:</p>
+<ol>
+<li><strong>No nonempty finite set is open (equivalently, the complement of a nonempty finite set cannot be closed):</strong> Every nonempty open set contains at least one arithmetic progression $S(a,b)$, which is infinite!</li>
+<li><strong>Every arithmetic progression $S(a,b)$ is both open and closed:</strong> Open by definition! And why closed? Partition $\mathbb{Z}$ by remainders modulo $a$: $\mathbb{Z}&#x3D;\bigcup_{i&#x3D;0}^{a-1} S(a,b+i)$. Thus the complement of $S(a,b)$ is $\bigcup_{i&#x3D;1}^{a-1} S(a,b+i)$, which is a union of open sets, hence open! Therefore $S(a,b)$ is closed.</li>
+</ol>
+<p>Here comes the punchline! Consider the identity<br>$$
+\mathbb{Z}\setminus \{\pm 1\} &#x3D; \bigcup_{p\text{ prime}} S(p,0)
+$$<br>Indeed, every integer other than $1$ and $-1$ is divisible by at least one prime $p$, so it belongs to $S(p,0)&#x3D;p\mathbb{Z}$. By Observation 1, the left-hand side (the complement of the finite set $\{-1,1\}$) is <strong>definitely not closed</strong>. Now <em>suppose for contradiction that there were only finitely many primes</em>: then the right-hand side would be a <em>finite</em> union of closed sets $S(p,0)$ (Observation 2), and hence <strong>closed</strong>! As we emphasized earlier, a set is allowed to be both open and closed—but it can never be <strong>both closed and not closed</strong>. Contradiction! Therefore, there are infinitely many prime numbers!</p>
+<h2 id="References"><a href="#References" class="headerlink" title="References"></a>References</h2><ol>
+<li><a href="https://en.wikipedia.org/wiki/Euclid%27s_theorem">Euclid’s theorem</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Furstenberg%27s_proof_of_the_infinitude_of_primes">Furstenberg’s proof of the infinitude of primes</a></li>
+</ol>
+]]></content>
+      <categories>
+        <category>Math</category>
+      </categories>
+      <tags>
+        <tag>Math</tag>
+        <tag>Topology</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism</title>
+    <url>/2026/04/08/wtf-2/</url>
+    <content><![CDATA[<p>Welcome to Episode 2 of the <strong>WTF (<em>Why Transparent Functional</em>)</strong> series! Today let’s talk about Haskell—specifically its type system.</p>
+<p>Last time we explored $\lambda$-calculus and its equivalence with Turing machines, seeing how core Haskell idioms like currying and function composition come straight out of $\lambda$-calculus. Today I want to share something even more mind-bending: the <strong>Curry–Howard Isomorphism</strong>.</p>
+<span id="more"></span>
+
+<h3 id="The-Curry–Howard-Isomorphism"><a href="#The-Curry–Howard-Isomorphism" class="headerlink" title="The Curry–Howard Isomorphism"></a>The Curry–Howard Isomorphism</h3><p>You can state the entire isomorphism in a single sentence: <strong>programming logic and mathematical proof are fundamentally the exact same thing—a <em>Program</em> is a <em>Proof</em>, and its <em>Type</em> is the <em>Proposition</em> it proves.</strong></p>
+<p>That sounds abstract, so let’s make it concrete in Haskell. Propositions in logic correspond to types in Haskell:</p>
+<ul>
+<li>Logical <strong>AND</strong> ($\land$) corresponds to a <strong>product &#x2F; pair type</strong> (you must supply <em>both</em> a proof of <code>a</code> and a proof of <code>b</code>):<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">And</span> a b = <span class="type">And</span> a b <span class="comment">-- or simply (a, b)</span></span></span><br></pre></td></tr></table></figure></li>
+<li>Logical <strong>OR</strong> ($\lor$) corresponds to a <strong>sum &#x2F; tagged union type</strong> (you supply <em>either</em> a proof of <code>a</code> or a proof of <code>b</code>):<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Or</span> a b = <span class="type">Left</span> a | <span class="type">Right</span> b <span class="comment">-- Haskell&#x27;s Either a b</span></span></span><br></pre></td></tr></table></figure></li>
+<li>Logical <strong>implication</strong> ($A \to B$) corresponds to the <strong>function type</strong> <code>a -&gt; b</code>: proving “$A$ implies $B$“ is literally constructing a total function that turns any proof of $A$ into a proof of $B$!</li>
+</ul>
+<p>For instance, elementary logic tells us $P \land Q \to P$ is a tautology (if $P$ and $Q$ both hold, $P$ certainly holds). In Haskell, its proof is the projection onto the first coordinate:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">projection</span> :: (a, b) -&gt; a</span><br><span class="line"><span class="title">projection</span> (x, y) = x</span><br></pre></td></tr></table></figure>
+
+<p>Conversely, $P \lor Q \to P$ is <em>not</em> valid in general (knowing “$P$ or $Q$“ isn’t enough to guarantee $P$), which corresponds to the impossibility of implementing a total function:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">wtf</span> :: <span class="type">Either</span> a b -&gt; a</span><br><span class="line"><span class="title">wtf</span> (<span class="type">Left</span> x)  = x</span><br><span class="line"><span class="title">wtf</span> (<span class="type">Right</span> y) = ??? <span class="comment">-- Stuck! We only have a value of type b, no way to manufacture an a!</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="A-Fun-Example-Proving-a-b-b-a-at-Compile-Time"><a href="#A-Fun-Example-Proving-a-b-b-a-at-Compile-Time" class="headerlink" title="A Fun Example: Proving $a + b &#x3D; b + a$ at Compile Time"></a>A Fun Example: Proving $a + b &#x3D; b + a$ at Compile Time</h3><p>Writing a program &#x3D; writing a proof—and the typechecker <em>is</em> your proof assistant!</p>
+<p>There is a delightful kata on Codewars called <a href="https://www.codewars.com/kata/59db393bc1596bd2b700007f">A+B&#x3D;B+A? Prove it!</a>: use Haskell’s type system to prove commutativity of addition from the Peano axioms, checked completely at compile time.</p>
+<p>First, let’s lift Peano natural numbers to the type level using GADTs (Generalized Algebraic Data Types), which let value constructors refine type indices—instead of lumping <code>0, 1, 2</code> into a single <code>Int</code> type, <code>0</code>, <code>1</code>, <code>2</code> each inhabit their own singleton type <code>Natural Z</code>, <code>Natural (S Z)</code>, <code>Natural (S (S Z))</code>:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Z</span></span></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">S</span> n</span></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Natural</span> :: * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">NumS</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Natural</span> (<span class="type">S</span> n)</span><br></pre></td></tr></table></figure>
+
+<p>Our Peano &#x2F; Church numbers now carry exact type-level structure:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="type">NumZ</span>               :: <span class="type">Natural</span> <span class="type">Z</span>         <span class="comment">-- 0</span></span><br><span class="line"><span class="type">NumS</span> <span class="type">NumZ</span>          :: <span class="type">Natural</span> (<span class="type">S</span> <span class="type">Z</span>)     <span class="comment">-- 1</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumS</span> <span class="type">NumZ</span>)   :: <span class="type">Natural</span> (<span class="type">S</span> (<span class="type">S</span> <span class="type">Z</span>)) <span class="comment">-- 2</span></span><br></pre></td></tr></table></figure>
+
+<p>Think of <code>Z</code> as <code>x</code> and <code>S</code> as <code>f</code> from Episode 1’s Church numerals—except lifted into Haskell’s type system!</p>
+<p>Now suppose we want to prove $m + n &#x3D; n + m$ for arbitrary $m, n$:</p>
+<ul>
+<li><code>m</code> has type <code>Natural (S (S (... Z)))</code> with $m$ nested <code>S</code>‘s.</li>
+<li><code>n</code> has type <code>Natural (S (S (... Z)))</code> with $n$ nested <code>S</code>‘s.</li>
+</ul>
+<p>Two immediate questions:</p>
+<ol>
+<li>How do we define addition on <em>types</em>?</li>
+<li>How do we express <em>equality</em> between two type-level expressions?</li>
+</ol>
+<p>Using <strong>Type Families</strong> (type-level functions), we write the two Peano axioms for addition directly on types:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- Declare a type-level addition operator :+:</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> <span class="keyword">family</span> (:+:) (<span class="title">n</span> :: *) (<span class="title">m</span> :: *) :: *</span></span><br><span class="line"><span class="comment">-- Peano Axiom 1: 0 + m = m</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">Z</span> :+: m = m</span></span><br><span class="line"><span class="comment">-- Peano Axiom 2: (1 + n) + m = 1 + (n + m)</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">S</span> n :+: m = <span class="type">S</span> (<span class="title">n</span> :+: <span class="title">m</span>)</span></span><br></pre></td></tr></table></figure>
+
+<p>Next, we inductively define a propositional equality witness <code>Equal a b</code> between two natural-number types:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Equal</span> :: * -&gt; * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">EqlZ</span> :: <span class="type">Equal</span> <span class="type">Z</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">EqlS</span> :: <span class="type">Equal</span> n m -&gt; <span class="type">Equal</span> (<span class="type">S</span> n) (<span class="type">S</span> m)</span><br></pre></td></tr></table></figure>
+
+<p>And now we write the <strong>program (&#x3D; proof!)</strong> by induction:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- | Reflexivity: for any n, n = n.</span></span><br><span class="line"><span class="title">reflexive</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Equal</span> n n</span><br><span class="line"><span class="title">reflexive</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">reflexive</span> (<span class="type">NumS</span> n) = <span class="type">EqlS</span> . reflexive $ n</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Symmetry: if a = b, then b = a.</span></span><br><span class="line"><span class="title">symmetric</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b a</span><br><span class="line"><span class="title">symmetric</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">symmetric</span> (<span class="type">EqlS</span> x) = <span class="type">EqlS</span> . symmetric $ x</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Transitivity: if a = b and b = c, then a = c.</span></span><br><span class="line"><span class="title">transitive</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b c -&gt; <span class="type">Equal</span> a c</span><br><span class="line"><span class="title">transitive</span> <span class="type">EqlZ</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">transitive</span> (<span class="type">EqlS</span> x) (<span class="type">EqlS</span> y) = <span class="type">EqlS</span> $ transitive x y</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Key inductive lemma: a + (1 + b) = 1 + (a + b)</span></span><br><span class="line"><span class="title">plusLemma</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: <span class="type">S</span> b) (<span class="type">S</span> (a :+: b))</span><br><span class="line"><span class="title">plusLemma</span> <span class="type">NumZ</span> b = <span class="type">EqlS</span> . reflexive $ b</span><br><span class="line"><span class="title">plusLemma</span> (<span class="type">NumS</span> a) b = <span class="type">EqlS</span> $ plusLemma a b</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Theorem: a + b = b + a</span></span><br><span class="line"><span class="title">plusCommutes</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: b) (b :+: a)</span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> (<span class="type">NumS</span> b) = <span class="type">EqlS</span> $ plusCommutes <span class="type">NumZ</span> b</span><br><span class="line"><span class="title">plusCommutes</span> a <span class="type">NumZ</span> = symmetric $ plusCommutes <span class="type">NumZ</span> a</span><br><span class="line"><span class="title">plusCommutes</span> a (<span class="type">NumS</span> b) = transitive (plusLemma a b) (<span class="type">EqlS</span> $ plusCommutes a b)</span><br></pre></td></tr></table></figure>
+
+<p>It may not be the prettiest Haskell code you’ll ever read, <strong>but the moment GHC compiles it (with totality), Curry–Howard guarantees we have proved $a + b &#x3D; b + a$!</strong></p>
+<h2 id="The-Holy-Trinity-Curry–Howard–Lambek"><a href="#The-Holy-Trinity-Curry–Howard–Lambek" class="headerlink" title="The Holy Trinity (Curry–Howard–Lambek)"></a>The Holy Trinity (Curry–Howard–Lambek)</h2><p>Even better, Curry–Howard expands from a duet into a <strong>trinity</strong> once you bring <strong>Category Theory</strong> into the room (the <em>Curry–Howard–Lambek correspondence</em>):</p>
+<ol>
+<li><strong>Logic:</strong> Propositions and Proofs.</li>
+<li><strong>Computation:</strong> Types and Programs ($\lambda$-calculus).</li>
+<li><strong>Category Theory:</strong> Objects and Morphisms (in a Cartesian Closed Category).</li>
+</ol>
+<p>Here is the Rosetta Stone connecting all three:</p>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>Logic</strong></th>
+<th align="left"><strong>Computation &#x2F; Type Theory</strong></th>
+<th align="left"><strong>Category Theory</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Proposition</strong></td>
+<td align="left"><strong>Type</strong></td>
+<td align="left"><strong>Object</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Proof</strong></td>
+<td align="left"><strong>Program &#x2F; Term</strong></td>
+<td align="left"><strong>Morphism</strong></td>
+</tr>
+<tr>
+<td align="left">Implication ($A \Rightarrow B$)</td>
+<td align="left">Function type (<code>A -&gt; B</code>)</td>
+<td align="left">Exponential object ($B^A$)</td>
+</tr>
+<tr>
+<td align="left">Conjunction ($A \wedge B$)</td>
+<td align="left">Product type (<code>(A, B)</code>)</td>
+<td align="left">Categorical product ($A \times B$)</td>
+</tr>
+<tr>
+<td align="left">Disjunction ($A \vee B$)</td>
+<td align="left">Sum type (<code>Either A B</code>)</td>
+<td align="left">Categorical coproduct ($A + B$)</td>
+</tr>
+<tr>
+<td align="left">Truth ($\top$)</td>
+<td align="left">Unit type (<code>()</code>)</td>
+<td align="left">Terminal object ($1$)</td>
+</tr>
+<tr>
+<td align="left">Falsity ($\bot$)</td>
+<td align="left">Empty &#x2F; Bottom type (<code>Void</code>)</td>
+<td align="left">Initial object ($0$)</td>
+</tr>
+</tbody></table>
+<p>Suddenly it becomes crystal clear <em>why</em> Haskell insists so fiercely on <strong>pure functions</strong> without hidden mutation or side effects: we want programs to <em>be</em> mathematical morphisms! Morphisms in a category compose associatively with genuine identities; if calling a function secretly mutates global state or launches missiles on the side, equational reasoning collapses immediately.</p>
+<h2 id="Another-Fun-Example-Calculating-an-Algorithm-Algebraically"><a href="#Another-Fun-Example-Calculating-an-Algorithm-Algebraically" class="headerlink" title="Another Fun Example: Calculating an Algorithm Algebraically"></a>Another Fun Example: Calculating an Algorithm Algebraically</h2><p>Enforcing pure functions unlocks an extraordinary superpower: <strong>we can <em>calculate</em> with programs the exact same way we simplify algebraic equations in high school!</strong></p>
+<p>For example, mapping <code>g</code> over a list and then mapping <code>f</code> over the result (<code>map f . map g</code>) is <em>provably equal</em> to traversing the list once with their composition (<code>map (f . g)</code>). That law only holds unconditionally because <code>f</code> and <code>g</code> are pure!</p>
+<p>Let’s watch equational reasoning derive <strong>Kadane’s $O(n)$ Maximum Subarray Sum algorithm</strong> straight out of a naive $O(n^3)$ specification! Given a list <code>[Int]</code>, we want the maximum sum over all contiguous subarrays (<code>segs</code>).</p>
+<p>Start from the dead-obvious specification:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . segs</span><br></pre></td></tr></table></figure>
+
+<p>where <code>segs</code> enumerates all contiguous subarrays by taking all suffixes (<code>tails</code>) of all prefixes (<code>inits</code>) and flattening:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">segs</span> = concat . map tails . inits</span><br></pre></td></tr></table></figure>
+
+<p>Quick sanity check:</p>
+<ul>
+<li><code>inits [1, 2, 3] = [[], [1], [1, 2], [1, 2, 3]]</code></li>
+<li><code>tails [1, 2]    = [[1, 2], [2], []]</code></li>
+<li><code>concat :: [[a]] -&gt; [a]</code></li>
+</ul>
+<p>Substitute <code>segs</code> into our spec:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . concat . map tails . inits</span><br></pre></td></tr></table></figure>
+
+<p>Since <code>concat</code> just flattens one layer of brackets, pushing <code>map sum</code> past <code>concat</code> lifts it by one <code>map</code> (<code>map f . concat = concat . map (map f)</code>):</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . concat . map (map sum) . map tails . inits</span><br></pre></td></tr></table></figure>
+
+<p>Next, taking the maximum of a flattened list of lists is the same as taking the maximum of each inner list first, then taking the outer maximum (<code>maximum . concat = maximum . map maximum</code>):</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map maximum . map (map sum) . map tails . inits</span><br><span class="line"><span class="comment">-- Now fuse the three adjacent maps via `map f . map g = map (f . g)`:</span></span><br><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map (maximum . map sum . tails) . inits</span><br></pre></td></tr></table></figure>
+
+<p>Zoom in on the expression inside <code>map (...)</code>:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maximum</span> . map sum . tails</span><br></pre></td></tr></table></figure>
+
+<p>Applied to any prefix <code>[x_1, ..., x_k]</code>, it computes the maximum suffix sum ending at <code>x_k</code> (including the empty suffix of sum <code>0</code>). A moment’s thought (or Horner’s rule &#x2F; fold-fusion!) shows this is a single left fold:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">foldl</span> f <span class="number">0</span></span><br><span class="line">  <span class="keyword">where</span> f acc x = max <span class="number">0</span> (acc + x) <span class="comment">-- equivalently: if acc + x &lt; 0 then 0 else acc + x</span></span><br></pre></td></tr></table></figure>
+
+<p><em>(Note: whether non-empty or empty subarrays are allowed only shifts the base case; with empty subarray allowed &#x3D; <code>0</code>, <code>f acc x = max 0 (acc + x)</code>—or <code>if acc &lt; 0 then x else acc + x</code> for non-empty prefixes!)</em></p>
+<p>Substitute <code>foldl f 0</code> back in:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map (foldl f <span class="number">0</span>) . inits</span><br></pre></td></tr></table></figure>
+
+<p>Now apply the classic <strong>Scan Lemma</strong>: folding over every prefix of a list (<code>map (foldl f e) . inits</code>) is <em>literally</em> <code>scanl f e</code> in $O(n)$!</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . scanl f <span class="number">0</span> <span class="comment">-- Kadane&#x27;s O(n) algorithm!</span></span><br></pre></td></tr></table></figure>
+
+<div class="note info"><p>This style of program derivation is called <strong>BMF (Bird–Meertens Formalism)</strong>, or * Squiggol*. Its core philosophy is to start with a transparently correct specification and derive an optimal algorithm by pure equational laws (map fusion, fold promotion, the scan lemma)—turning an $O(n^3) \to O(n)$ optimization into clean symbolic algebra!</p></div>
+<h2 id="Closing-Thoughts"><a href="#Closing-Thoughts" class="headerlink" title="Closing Thoughts"></a>Closing Thoughts</h2><p>The first time I heard “writing a program is writing a mathematical proof,” my brain nearly short-circuited—until I watched GHC typecheck a full inductive proof of <code>a + b = b + a</code>.</p>
+<p>The first time I saw an algorithm <em>calculated</em> like an algebra homework problem, my brain short-circuited all over again. Once you commit to pure functions, abstraction pays compound interest: aside from recognizing the small step function <code>f</code>, every single step from $O(n^3)$ brute force to Kadane’s $O(n)$ algorithm was mechanical symbolic rewriting.</p>
+<p>Functional programming really is magical!</p>
+]]></content>
+      <categories>
+        <category>Computer Science</category>
+      </categories>
+      <tags>
+        <tag>Logic</tag>
+        <tag>Haskell</tag>
+        <tag>Functional Programming</tag>
+        <tag>Type Theory</tag>
+        <tag>Category Theory</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Why Transparent Functional (3): Category Theory and Monads</title>
+    <url>/2026/04/21/wtf-3/</url>
+    <content><![CDATA[<p>To anyone comfortable with mathematics, Haskell’s type system looks immediately like a category <strong><code>Hask</code></strong>:</p>
+<ul>
+<li><strong>Objects:</strong> Haskell types (<code>Int</code>, <code>String</code>, <code>Bool</code>, …).</li>
+<li><strong>Morphisms:</strong> Pure functions between types (<code>f :: Int -&gt; Bool</code>).</li>
+<li><strong>Composition:</strong> Function composition $f \circ g$ (<code>f . g</code>), which is associative with identity <code>id</code>.</li>
+</ul>
+<p>In pure mathematics, functions are total, static mappings. In real-world programming, however, computations run into messy realities—most notably, <strong>a computation can fail</strong> (a file doesn’t exist, permissions are denied, someone divides by <code>0</code>…).</p>
+<span id="more"></span>
+
+<h1 id="Monads-Abstract-Computational-Structure"><a href="#Monads-Abstract-Computational-Structure" class="headerlink" title="Monads Abstract Computational Structure"></a>Monads Abstract Computational Structure</h1><h2 id="Starting-from-Error-Handling"><a href="#Starting-from-Error-Handling" class="headerlink" title="Starting from Error Handling"></a>Starting from Error Handling</h2><p>Suppose we have a three-step pipeline where every step might fail. Anyone who has written Go knows the <code>if err != nil</code> incantation by heart:</p>
+<figure class="highlight go"><table><tr><td class="code"><pre><span class="line">a, err := Step1()</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">b, err := Step2(a)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">c, err := Step3(b)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br></pre></td></tr></table></figure>
+
+<p>It’s explicit, sure—but it completely shatters <strong>composability</strong>! From a category theorist’s point of view, we <em>wanted</em> to compose arrows<br>$$f: A \to B, \quad g: B \to C$$<br>whereas in reality we are stuck with arrows<br>$$f: A \to B \cup \{\text{Error}\}, \quad g: B \to C \cup \{\text{Error}\}$$<br>Because the domain of $g$ is $B$ rather than $B \cup \{\text{Error}\}$, ordinary composition $g \circ f$ doesn’t even typecheck!</p>
+<h3 id="Maybe-Making-Failure-Algebraic"><a href="#Maybe-Making-Failure-Algebraic" class="headerlink" title="Maybe: Making Failure Algebraic"></a><code>Maybe</code>: Making Failure Algebraic</h3><p>In Haskell, we encode “a value or failure” algebraically with the <code>Maybe</code> type:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Maybe</span> a = <span class="type">Just</span> a | <span class="type">Nothing</span></span></span><br></pre></td></tr></table></figure>
+
+<p>Now our effectful functions have signatures:</p>
+<ul>
+<li><code>f :: a -&gt; Maybe b</code></li>
+<li><code>g :: b -&gt; Maybe c</code></li>
+</ul>
+<p>How do we compose these two “embellished” arrows into a single arrow <code>a -&gt; Maybe c</code>?</p>
+<ol>
+<li>First, since <code>Maybe</code> is a functor (<code>fmap</code>), lift $g$ to act inside <code>Maybe</code>:<br>$$\mathrm{Maybe}(g) : \mathrm{Maybe}(b) \to \mathrm{Maybe}(\mathrm{Maybe}(c))$$</li>
+<li>Now ordinary composition works! We get:<br>$$\mathrm{Maybe}(g) \circ f : a \to \mathrm{Maybe}(\mathrm{Maybe}(c))$$</li>
+</ol>
+<p>We’re <em>almost</em> there—except we landed in <code>Maybe (Maybe c)</code> instead of <code>Maybe c</code>!</p>
+<p>Mathematically, viewing <code>Maybe</code> as an endofunctor $M: \text{Hask} \to \text{Hask}$, all we need to finish the job (alongside a unit $\eta: \mathrm{id} \Rightarrow M$, i.e. <code>Just</code>) is a natural transformation that flattens nested layers:<br>$$\mu: M \circ M \Rightarrow M$$<br>(satisfying associativity and unit laws). <strong>That—an endofunctor $(M, \eta, \mu)$—is a Monad!</strong> (And arrows of the shape <code>a -&gt; M b</code> are the morphisms of its <em>Kleisli category</em>, where composition is suddenly restored!)</p>
+<h2 id="Monads-Factor-Out-Boilerplate-Plumbing"><a href="#Monads-Factor-Out-Boilerplate-Plumbing" class="headerlink" title="Monads Factor Out Boilerplate Plumbing"></a>Monads Factor Out Boilerplate Plumbing</h2><p>Across programming, countless recurring patterns share the exact same shape <code>a -&gt; m b</code>—pure input <code>a</code>, output <code>b</code> wrapped in some extra computational context <code>m</code>—where we desperately want clean composition <code>(a -&gt; m b) -&gt; (b -&gt; m c) -&gt; (a -&gt; m c)</code>.</p>
+<p>Many Haskell tutorials call a Functor or Monad a “box” or “container.” As a mathematician I’m slightly allergic to the “box” metaphor (good luck picturing a continuation or reader function as a box!), yet as a programming intuition it captures something real: <code>m b</code> pairs a result of type <code>b</code> with <strong>standardized auxiliary structure</strong>, and since propagating that auxiliary structure (like short-circuiting on <code>Nothing</code> in Go’s <code>if err != nil</code>) follows one canonical rule every single time, humans shouldn’t hand-write the plumbing—let mathematics and the compiler wire it once and for all!</p>
+<p>Better yet, look how many radically different programming features turn out to be familiar mathematical Monads in disguise.</p>
+<h1 id="Classic-Mathematical-Monads-in-Code"><a href="#Classic-Mathematical-Monads-in-Code" class="headerlink" title="Classic Mathematical Monads in Code"></a>Classic Mathematical Monads in Code</h1><h2 id="1-The-operatorname-Hom-R-Functor-Environment-Dependency-Reader"><a href="#1-The-operatorname-Hom-R-Functor-Environment-Dependency-Reader" class="headerlink" title="1. The $\operatorname{Hom}(R, -)$ Functor: Environment Dependency (Reader)"></a>1. The $\operatorname{Hom}(R, -)$ Functor: Environment Dependency (<code>Reader</code>)</h2><p>Fix an object $R$ and consider the covariant Hom-functor $M(A) &#x3D; \operatorname{Hom}(R, A)$ (in Haskell, the function type <code>R -&gt; a</code>). Its Monad multiplication $\mu$ is effortless to write down:<br>$$
+\begin{align*}
+\mu_A : \operatorname{Hom}(R, \operatorname{Hom}(R, A)) &amp;\longrightarrow \operatorname{Hom}(R, A) \\
+f &amp;\longmapsto \big(r \mapsto f(r)(r)\big)
+\end{align*}
+$$<br>Categorically, this comes straight from the currying adjunction<br>$$\operatorname{Hom}(R,\operatorname{Hom}(R,A)) \cong \operatorname{Hom}(R\times R,A)$$<br>precomposed with the diagonal map $\Delta: R \to R \times R$ ($r \mapsto (r, r)$)!</p>
+<p>Now stare at that formula for thirty seconds—what programming scenario is it describing?</p>
+<p>Interpret $R$ as a read-only <strong>Environment</strong> (configuration, database connection handle, request context…). A Kleisli arrow <code>a -&gt; (R -&gt; b)</code> is a function from <code>a</code> to <code>b</code> that also needs to peek at the environment <code>R</code>. And $\mu$ (via the diagonal $\Delta$) simply <strong>broadcasts the exact same environment $r \in R$ implicitly to both steps of a composition</strong> without you having to thread <code>cfg</code> manually through 20 function arguments!</p>
+<p>In Haskell, this is the <strong><code>Reader</code> Monad</strong>.</p>
+<h2 id="2-The-times-W-Functor-Structured-Logging-Writer"><a href="#2-The-times-W-Functor-Structured-Logging-Writer" class="headerlink" title="2. The $(-) \times W$ Functor: Structured Logging (Writer)"></a>2. The $(-) \times W$ Functor: Structured Logging (<code>Writer</code>)</h2><p>Let $(W, \cdot, e)$ be any <strong>Monoid</strong>. Then $M(A) &#x3D; A \times W$ is a Monad whose unit attaches the identity $(a \mapsto (a, e))$ and whose multiplication $\mu_A: (A \times W) \times W \to A \times W$ multiplies the two monoid tags:<br>$$((a, w_1), w_2) \longmapsto (a, w_1 \cdot w_2)$$</p>
+<p>What is this in code? Every step produces a value <code>a</code> alongside an auxiliary log entry $w \in W$, and composing two steps automatically concatenates their logs via the monoid operation (e.g. <code>String</code> &#x2F; <code>[LogEntry]</code> concatenation, or summing elapsed costs!).</p>
+<p>In Haskell, this is the <strong><code>Writer</code> Monad</strong>.</p>
+<h2 id="3-Adjoint-Functor-Composition-Mutable-State-State-IO"><a href="#3-Adjoint-Functor-Composition-Mutable-State-State-IO" class="headerlink" title="3. Adjoint Functor Composition: Mutable State (State &amp; IO)"></a>3. Adjoint Functor Composition: Mutable State (<code>State</code> &amp; <code>IO</code>)</h2><p>Now combine the two functors above for a fixed state object $S$: consider $M(A) &#x3D; \operatorname{Hom}(S, A \times S)$. Writing its multiplication<br>$$
+\begin{align*}
+\operatorname{Hom}(S,\operatorname{Hom}(S,A\times S)\times S) &amp;\longrightarrow \operatorname{Hom}(S,A\times S)\\
+f &amp;\longmapsto \text{???}
+\end{align*}
+$$<br>by hand looks slightly fiddly at first glance—so instead of brute-forcing it, remember a standard theorem of category theory: <strong>every adjunction $F \dashv G$ induces a Monad $M &#x3D; G \circ F$!</strong></p>
+<p>Take $F &#x3D; (-) \times S$ and $G &#x3D; \operatorname{Hom}(S, -)$, which form the classic product–exponential adjunction $F \dashv G$. Its counit is the evaluation natural transformation $\mathrm{ev}: F G \Rightarrow \mathrm{id}$, which on any object $X$ evaluates a pair $(g, s) \in \operatorname{Hom}(S, X) \times S$ to $g(s) \in X$. Immediately, the Monad multiplication $\mu: M^2 \Rightarrow M$ is just whiskering the counit in the middle:<br>$$G F G F &#x3D; G(F G)F \xrightarrow{\;G(\mathrm{ev})_F\;} G F$$<br>Unpacking that one symbol on elements gives the exact formula with zero guesswork:<br>$$
+\begin{align*}
+\mu_A: \operatorname{Hom}(S, \operatorname{Hom}(S, A \times S) \times S) &amp;\longrightarrow \operatorname{Hom}(S, A \times S) \\
+f &amp;\longmapsto \big(s \mapsto g(s&#39;) \;\text{ where }\; (g, s&#39;) &#x3D; f(s)\big)
+\end{align*}
+$$<br>Look at what it does operationally: given an initial state $s \in S$, running the outer step $f(s)$ yields both a next computation $g$ and an <strong>updated state $s&#39;$</strong>; $\mu$ feeds the new state $s&#39;$ straight into $g(s&#39;)$ to produce the final <code>(result, finalState)</code> in $A \times S$!</p>
+<p>Pure functions, zero mutable variables—yet threading $S$ through $G \circ F$ models stateful computation completely! In Haskell, this is the <strong><code>State</code> Monad</strong>. And when you take the bold conceptual leap of setting <code>S = RealWorld</code> (an opaque token representing the outside universe that cannot be duplicated), that conceptual model becomes Haskell’s famous <strong><code>IO</code> Monad</strong>!</p>
+<h3 id="Summary"><a href="#Summary" class="headerlink" title="Summary"></a>Summary</h3><p>Monads weren’t invented as dark magic to “force sequential execution.” They exist to <strong>restore function composition</strong>: whenever pure functions are enriched with side-context (failure, read-only environments, accumulated logs, evolving state), naive composition <code>g . f</code> breaks. A Monad supplies the canonical flattening map $\mu: M^2 \Rightarrow M$ (<code>join</code>) so enriched computations compose just as cleanly and associatively as ordinary mathematical functions.</p>
+<p>That’s also what my series title, <strong>“Why Transparent Functional,”</strong> is getting at: real-world software inevitably confronts “impure” friction—errors, configuration, state, I&#x2F;O—and Monads give us a transparent algebraic lens that factors the plumbing cleanly away from the core logic, preserving equational clarity without hiding what effects can happen.</p>
+]]></content>
+      <categories>
+        <category>Computer Science</category>
+      </categories>
+      <tags>
+        <tag>Haskell</tag>
+        <tag>Functional Programming</tag>
+        <tag>Category Theory</tag>
+        <tag>Monad</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>贝祖定理和帕斯卡定理</title>
+    <url>/zh-CN/2019/03/05/bezout-theorem-and-pascal-theorem/</url>
     <content><![CDATA[<p>在这篇文章里，我想要介绍一下代数几何里一个很经典的定理——贝祖定理 (Bézout’s theorem) 和它的一个有趣的推论——帕斯卡定理 (Pascal’s theorem)。让我们一起来欣赏一下抽象的力量——这是一个不需要画图也可以证明平面几何定理的过程！</p>
 <span id="more"></span>
 
@@ -14,8 +477,7 @@
 <p>这个定理也是有各种经典的证明。单单算我在博士期间上过的组合课，就看到好几种不同的证明了。最近学到的一种是用 Grassmann-Cayley 代数证的（这也是一个不错的 topic，以后可以聊聊）。上图也是我那门课我自己记的笔记的截图。</p>
 <p>而这篇文章主要想要探讨的，不是用这些“硬算”的办法来证明这（两）个定理。我即将介绍的，是一种抽象的数学技术证明的方法。我们将再一次见证数学的抽象的力量！</p>
 <h2 id="代数几何"><a href="#代数几何" class="headerlink" title="代数几何"></a>代数几何</h2><p>大家可能多多少少听说过代数几何是如今数学研究的热门学科。但是代数几何到底是个啥？和我们上的那门叫“代数与几何”的课又有什么区别？</p>
-<img src="/2019/03/05/bezout-theorem-and-pascal-theorem/middle-AG.JPG" class="" title="middle-AG">
-
+<p><img src="/2019/03/05/bezout-theorem-and-pascal-theorem/middle-AG.JPG" alt="middle-AG"></p>
 <p>笼统的说，代数几何就是研究多项式的零点。一个多项式的所有零点构成的集合，称为一个代数簇 (algebraic variety)。一个简单的例子就是任意一个数轴 $\mathbb{R}$ 上的点，都是一个代数簇——比如 $x&#x3D;1$ 就是 $x-1&#x3D;0$ 的零点。同样的，任意有限多个点也是代数簇，比如我们有 5 个点 $0,1,2,3,4$，那这个集合是 $x(x-1)(x-2)(x-3)(x-4)$ 这个多项式的零点。我们上面提到的圆，也是一个代数簇。回忆一下，单位圆在二维平面 $\mathbb{R}^2$ 上对应的方程是 $x^2+y^2&#x3D;1$。所以单位圆就是多项式 $x^2+y^2-1$ 的零点。当然二维平面上任意一条直线也是一个代数簇。特别的，类比一维的有限个点的情形，我们知道任意有限个直线的并集也是代数簇！它是这些直线对应的多项式的乘积多项式的零点。当然，这个操作看起来很无聊，就是把有限的一些东西摆在一起（取并集）。确实，它和前面一条线、一个圆有着本质的区别。数学家们管这种区别叫（不）可约性 (irreducibility)。简单的说，一条线、一个圆这样的，看起来就是一整块，没法分解成（有限的）更小的代数簇的东西，叫做 <em>不可约 (irreducible)</em> 代数簇。而后面那个把一堆不可约代数簇并起来的，就是 <em>可约 (reducible)</em> 代数簇。</p>
 <p>还有一个很重要的特点，就是代数簇的次数 (degree)。粗略的说，既然一的代数簇是一个多项式的零点，那么这个多项式一定是某些次数的多项式，我们定义这个代数簇的次数就是这个多项式的次数。次数为什么重要呢？比如一维的情形，多项式的次数基本就决定了你的代数簇的点数。这里有一个小问题，那就是有重根怎么办？比如 $(x-1)^2$ 是一个二次多项式，但是它只有“一个”零点 $x&#x3D;1$。这里我们就要发挥一下中文的“博大精深”：这里的次数不仅仅释作次数 (degree)，可以释作重数 (multiplicity)。比如说上面这个例子里，虽然 $x&#x3D;1$ 是唯一的一个零点，但是它却出现了两<strong>次</strong>！假如带上重数，那么这些多项式的次数就是点的个数。到了二维就不太一样了，随便一次还是二次甚至一百次的多项式，它们往往都有无穷多的点。但是我们还是有一些观察：比如二维情形下，一次多项式（对应的代数簇）只能是直线；你想要曲线，至少需要二次。</p>
 <p>拼图的最后一块🧩，就是全空间的选取了。注意到 $x-1$ 在一维空间 $\mathbb{R}$ 中是一个点；但是同一个多项式 $x-1$ 放到二维空间 $\mathbb{R}^2$ 中看，就是一条线了！所以我们到底在哪个空间里考虑这些多项式，是很重要的事情。事实上，我们既不在 $\mathbb{R}$ 也不在 $\mathbb{R}^2$ 中考虑！不在 $\mathbb{R}$ 中考虑好理解，因为我们最终要证明一个平面几何的定理，一维的平面几何——有兴趣的读者可以自己研究😂。那为什么也不在 $\mathbb{R}^2$ 中呢？可能有些人知道一个名词，叫做“射影空间”。它的想法很简单：我们知道二维欧氏空间中，任何两条直线要么平行要么香蕉🍌，哦不，相交。但其实还可以换一个说法：“欧氏平面”里的任意两条直线总相交！那平行的怎么办？没关系，我们把他们相交的无穷远点补上就好了！所谓的射影空间 $\mathbb{P}^2$ 就是在 $\mathbb{R}^2$ 的基础上补上所有的无穷远点的集合。上面提到的帕斯卡定理、帕普斯定理，其实都是在射影空间中成立的定理。特别是帕普斯定理，它要求两条相交的直线，但其实两条平行直线也是可以的——它们在射影空间中相交于无穷远点！</p>
@@ -66,94 +528,183 @@ $$
       </tags>
   </entry>
   <entry>
-    <title>拓扑与素数</title>
-    <url>/2019/03/04/topology-prime-numbers/</url>
-    <content><![CDATA[<p>数学发展的一大特征就是不断的抽象。因为当一些定理成立的时候，你可能并不知道你已经使用了超出你需要范围的东西，而抽象可以让你看清楚到底哪些条件、性质才是我们需要来证明这个定理的。拓扑学是这样的一门学科，它通过对“开集”这个概念的抽象，发展出了一套波澜壮阔的理论。在这篇文章，我想和大家谈谈拓扑，顺便聊聊如何用拓扑证明素数有无穷多个。</p>
+    <title>Why Transparent Functional (1): Lambda Calculus</title>
+    <url>/2026/03/30/wtf-1/</url>
+    <content><![CDATA[<p>I wonder what first comes to mind when people hear about the programming language Haskell. For me, what initially drew me in was the rumor that “it’s connected to category theory.” Later, even after reading plenty of books and writing some Haskell code myself, I still couldn’t pin down <em>where</em> the concrete relationship between the language and mathematics actually lived. I could vaguely see mathematical shadows everywhere, yet I kept wondering: is category theory just here to supply fancy names, or does it genuinely do real work? Most explanations I found online felt slightly unsatisfying too—perhaps because my perspective is backwards from most programmers’: for me, the pure mathematical definitions are trivial, whereas <em>how that mathematics shapes Haskell itself</em> is what I really wanted to understand.</p>
+<p>Along the way I kept bumping into buzzwords—<strong>Monads</strong>, the <strong>Y Combinator</strong>, <strong>$\lambda$-calculus</strong>… What are they actually doing, and how do they fit together? For a long time it felt like a tangled mess. Now, in the age of AI, I finally have a tireless sparring partner to bounce questions off of, and the pieces clicked into place. So I wanted to jot down these reflections—not as a textbook or formal tutorial, more like a personal notebook or thinking diary, trying to put each concept at its proper conceptual layer and make the underlying intuition transparent.</p>
+<p>Welcome to Episode 1 of the <strong>WTF (<em>Why Transparent Functional</em>)</strong> series. Let’s start from $\lambda$-calculus.</p>
+<p>Code is cheap, let’s think.</p>
 <span id="more"></span>
 
-<h2 id="开集和邻域"><a href="#开集和邻域" class="headerlink" title="开集和邻域"></a>开集和邻域</h2><p>前面说到，拓扑是对“开集”这个概念的抽象。那么，什么是开集呢？相信大家中学的时候都学过区间的概念，特别的，我们知道开区间就是形如 $(1,2)$ 这样的集合，而闭区间则是 $[1,2]$ 这样的集合。事实上，数轴 $\mathbb{R}$ 上的所有开集就是任意的开区间的并构成的集合。这就是所有的开集了吗？我们为什么要研究这个概念呢？为了说清楚这个问题，我们需要聊聊另外一个概念：邻域。</p>
-<p>简单的说，我们有如下定义</p>
-<div class="theorem">Definition
+<h3 id="The-Fear-of-Being-Dominated-by-Loops"><a href="#The-Fear-of-Being-Dominated-by-Loops" class="headerlink" title="The Fear of Being Dominated by Loops"></a>The Fear of Being Dominated by Loops</h3><p>In most imperative languages (like C++ or Java), we are used to commanding the computer through control structures: <strong>sequencing, branching, loops, jumps</strong>. They are the bedrock of programming—and also the single biggest breeding ground for bugs, especially loops (who hasn’t been haunted by off-by-one <code>i+1</code> or <code>i-1</code> index errors?).</p>
+<p>Suppose you want to add <code>10</code> to every element of an array. In C++ you write:</p>
+<figure class="highlight c++"><table><tr><td class="code"><pre><span class="line">std::vector&lt;<span class="type">int</span>&gt; numbers = &#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>&#125;;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; numbers.<span class="built_in">size</span>(); ++i) &#123;</span><br><span class="line">  numbers[i] += <span class="number">10</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>我们称包含了这个点的一个开集为这个点的一个<em>邻域</em>。</p>
-</div>
+<p>For such a simple intent, you have to micromanage the machine step by step: initialize an index <code>i</code>, increment by <code>1</code> each iteration, specify the stopping condition <code>i &lt; size</code>… It feels like wrapping a one-line thought inside ten layers of boilerplate.</p>
+<p>In Haskell, the same logic is a single line:</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">map</span> (+<span class="number">10</span>) [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]</span><br></pre></td></tr></table></figure>
 
-<p>比如 $(0,1)$ 就是 $0.5$ 的一个邻域，又比如 $(-\infty,\infty)$ 是任何一个点的邻域。当然后一个例子里的“邻域”看起来不怎么靠近。但是<em>只要满足定义</em>，它就是一个邻域！邻域这个概念正如它的名字所暗示的，它刻画了点和点之间的“邻里”关系。假如两个点 $A$ 和 $B$ 足够接近（它们是“邻居”），那么 $A$ 应该有许多邻域都包含 $B$；相反假如它们足够远离，那么 $A$ 应该有（和前一种比）更少的邻域包含 $B$。当然在数轴上，包含两个点的开区间总是有无穷多个，我们是很难直接比较多和少的（事实上它们总是一样多——等势的）。但是抛开严谨性，我们还是会觉得包含 $0$ 和 $1$ 的（连通的）开区间比包含 $0$ 和 $0.5$ 的（连通的）开区间要少——因为前者一定都在后者里面。通俗地讲，你可以把邻域理解成一个关系网，假如张三和李四认识，那么他们俩的关系网里重叠的人就会更多（有更多的“邻域”互相包含对方），反之就应该更少。</p>
-<p>让我们回去看看开区间和闭区间的例子：比如 $(1,2)$ 和 $[1,2]$。它们最大的区别，就是 $1$ 和 $2$ 在后一个里面，却不在前一个里面。事实上，这两个点有一个非常重要的名字，他们叫做 <em>边界点(boundary point)</em>。什么样的点是边界点呢？</p>
-<div class="theorem">Definition
-一个点是某个集合的边界点，当且仅当它的任意一个邻域都包含至少一个集合内的点和一个集合外的点。
-</div>
-
-<p>这个定义看起来很抽象，但是不要被它吓到。还是让我们回到刚刚的例子，比如 $1$ 是 $[1,2]$ 的边界点。我们来检查一下它是否满足定义：任意包含 $1$ 的开集，它一定包含一个小于 $1$ 的数，这个数显然在 $[1,2]$ 外面，同时它一定包含 $1\in [1,2]$。所以满足定义！仔细思考了一下，这个定义除了有点拗口，还是很直观的。就像小时候同桌画的三八线。是不是在那根线的周围，既存在你的势力范围也存在他&#x2F;她的势力范围？而不在那根线附近的话，你就总可以画一个圈使得这个圈完全是你的势力范围了！</p>
-<p>开集就是那些不包含它们边界点的集合。假如一个点 $x$ 在集合 $U$ 中，而又不是 $U$ 的边界点，那么它的邻域满足什么样的条件呢？这个条件就是边界点邻域满足的条件的反面：存在一个 $x$ 的邻域，这个邻域完全包含在 $U$ 中！终于，我们可以给出（一般的）开集的定义了！🎉🎉🎉</p>
-<div class="theorem">Definition
-一个集合 $U$ 是开集，假如它的每一个点都有一个包含在 $U$ 里面的邻域。
-</div>
-
-<p>等一下！啥玩意儿？！邻域不是用开集定义的么！怎么就又用来定义开集了？！作者你在玩我？假如你意识到了这个问题，说明你很认真的理解了前半部分的文章。是的，这是一个很严重的问题，我们陷入了循环定义！就像鸡🐔和蛋🥚，总要先有一个才能有另一个，但是到底现有哪个呢？数学家是很聪明的，他们很快就找到了一个解决办法：既然开集和邻域总要先定义一个才能有另一个，那我们就强行定义其中一个好了，比如我们来定义开集好了。怎么强行定义？就把所有的开集给你一个个列出来！你可以把下面提到的 $\mathscr{B}$ 想像成一个数据库，里面清晰的记录了所有的开集。你想知道一个集合是不是开集，只要把这个集合丢进 SQL 语言里查询一下就行了！但是，一个这样的“数据库”里的元素不能是任意的子集，它们还必须满足一定的条件：</p>
-<div class="theorem">Definition
-一个空间 $X$ 的开集就是这样一组数据 $\mathscr{B}$：它是 $X$ 的一部分特定子集的集合，并且满足如下性质:
-
+<p>Even someone who has never touched Haskell can read it at a glance: <strong>“Map the function <code>(+10)</code> across every element of the list.”</strong> That is the mental shift from <strong>“How to do it”</strong> to <strong>“What to do.”</strong></p>
+<h3 id="FP-What-IP-How"><a href="#FP-What-IP-How" class="headerlink" title="FP &#x3D; What, IP &#x3D; How"></a>FP &#x3D; What, IP &#x3D; How</h3><p>That shift from <em>How</em> to <em>What</em> is the paradigm shift from Imperative Programming (IP) to Functional Programming (FP)—and the root difference goes all the way back to the mathematical models underneath them.</p>
+<p>The mathematics behind imperative programming is the <strong>Turing machine</strong>, whose tape-and-state model is concrete enough that it needs no introduction here (when in doubt, ask your favorite AI to ELI5 it).</p>
+<p>The mathematics behind functional programming is <strong>$\lambda$-calculus</strong>. Despite the intimidating name and Greek letter, the idea is disarmingly simple 😂—in plain words: <em>“Functions are everything, and everything is a function.”</em></p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Haskell’s Logo</div><p>No coincidence: Haskell’s official logo is built right out of a $\lambda$.</p></div>
+<p>In this universe, there are no mutable variables—only functions and function application.</p>
+<p>Its syntax has just <strong>three rules</strong>:</p>
 <ol>
-<li>整个空间和空集都在 $\mathscr{B}$ 中：$X\in \mathscr{B}$ 和 $\emptyset\in\mathscr{B}$.</li>
-<li>$\mathscr{B}$ 中任意多个元素（注意它们都是 $X$ 的子集）在 $X$ 中的并集，仍然是 $\mathscr{B}$ 中的元素</li>
-<li>$\mathscr{B}$ 中有限多个元素在 $X$ 中的交集，仍然是 $\mathscr{B}$ 中的元素</li>
+<li><strong>Variables:</strong> $x$ <em>(Wait—didn’t you just say there are no variables?!)</em></li>
+<li><strong>Abstraction:</strong> $\lambda x.M$ defines an anonymous function taking input $x$ and returning the expression $M$. For example, $\lambda x.x$ is the identity function $\mathrm{id}$.</li>
+<li><strong>Application:</strong> $(\lambda x.M)N$ applies the function $\lambda x.M$ to the argument $N$. For example, $(\lambda x.x)y$ applies the identity function to $y$ (yielding $y$).</li>
 </ol>
-<p>特别的，这样的一组数据称为集合 $X$ 的一个 <em>拓扑 (topology)</em>。一个集合 $X$ 配上它的拓扑 $\mathscr{B}$ 就称为一个 <em>拓扑空间 (topological space)</em>。</p>
-</div>
-
-<p>这个定义看起来很吓人，怎么一会儿要无穷并，一会儿又要有限交。我们慢慢来解释：第一条是某种边界条件，我们不细聊；我们想要第二条，是因为刚刚我们说过，一个开集就是它每个点都有一个包含在它里面的邻域，所以这个开集实际上是可以写成这样的邻域的并的。很显然这是一个无穷并，而我们又说过邻域就是（包含某个特定点的）开集，所以我们自然希望开集的无穷并还是开集！事实上因为（我们总是要求）开集有这个性质，在我们给出一个拓扑 $\mathscr{B}$ 的时候，我们甚至不会描述所有开集，而只是描述 $\mathscr{B}$ 的一个对于有限交封闭的子集，然后令开集就是这个子集的任意元素的并。我们通常称这样的子集<em>生成了一个拓扑</em>；来看第三条，为什么我们不要求无穷交是一个开集呢？因为在区间的情况下，开区间的无穷交就不见得是开集，比如 $\cap_n (-\frac{1}{n},1+\frac{1}{n})&#x3D;[0,1]$。我们在最一开始就说到，拓扑是对开集这个概念的抽象，所以假如我们现有的开集的例子不满足某个性质，自然我们就不应该去要求。</p>
-<p>可能有人要问了，开集定义好了，那闭集呢？很简单，一个拓扑空间的集合是闭集，假如它的补集是开集。根据这个定义和上面拓扑的描述，我们很快就得到了一个等价的关于闭集的刻画：全空间和空集都是闭集；无穷多个闭集的交是闭集；有限多个闭集的并是闭集。</p>
-<p>等一下，全空间（和空集）不是开集么，怎么它又成了闭集了？因为我们直觉上觉得开区间就不能是闭区间。事实上，（有限非空）开区间确实不能是闭区间。但是这个性质是这种“开区间”拓扑所特有的。对于一般的拓扑空间，这一点是非必要的！完全可以存在即开又闭的集合！<strong>注意</strong>：开和闭并不是相反的概念！“闭”并不是“不开”（回忆定义：“闭”是指它的补集是“开”的）。一个集合是既开又闭的，最多说明它的补集也是既开又闭的（比如全集和空集）。真正<em>矛盾</em>的说法是：一个集合既是闭集，又不是闭集！</p>
-<h2 id="拓扑空间的例子"><a href="#拓扑空间的例子" class="headerlink" title="拓扑空间的例子"></a>拓扑空间的例子</h2><p>让我们来举几个例子。第一个例子就是一开始就提到的开区间。这里的开集是定义成<em>任意多个开区间的并或者空集</em>。让我们来检查一下定义：首先全集 $\mathbb{R}&#x3D;(-\infty,\infty)$ 和空集 $\emptyset$ 显然在里面；由于每个开集是任意多个开区间的并，任意多个开集的并就是任意多个任意多个开区间的并，根据定义也在里面；对于有限多个开集的交，我们需要运用如下集合论的知识：</p>
-<div class="theorem">Lemma
-对于集合族 $\{A_i\}$ 和 $\{B_j\}$，我们有 $(\cup_i A_i)\cap (\cup_j B_j)=\cup_{i,j} (A_i\cap B_j)$
-</div>
-
-<div class="proof">证明：显然右边包含在左边里面。为了说明左边也包含在右边。考虑 $x$ 为左边的一个元素，那么 $x\in \cup_i A_i$ 意味着有个下标 $i_0$ 使得 $x\in A_{i_0}$。同样也有一个下标 $j_0$ 使得 $x\in B_{j_0}$。所以 $x\in A_{i_0}\cap B_{j_0}\subseteq$右边。$\blacksquare$
-</div>
-
-<p>我们知道两个开区间的交一定是开区间（一个直接的分类讨论即可）。所以根据上述引理，我们知道任意两个开集的交也是开集。接下来一个简单的归纳就可以说明任意有限个开集的交还是开集。所以这样的开集构成 $\mathbb{R}$ 的一个拓扑，一般称为 <em>欧氏拓扑 (Euclidean topology)</em>。</p>
-<p>接下来这个例子有点……耍赖。对于任意集合 $X$，我们取 $\mathscr{B}&#x3D;\{X,\emptyset\}$。定义不是要求要有这两个元素么，那我们就只取这两个元素。读者可以自行验证这个 $\mathscr{B}$ 是 $X$ 上的一个拓扑。我们称这个拓扑为 <em>平凡拓扑 (trivial topology)</em>。我们也可以取 $\mathscr{B}$ 是 $X$ 的所有子集的集合（比如 $X&#x3D;\{1,2\}$，那么 $\mathscr{B}&#x3D;\{\emptyset,\{1\},\{2\},\{1,2\}\}$），读者可以再次自行验证这个 $\mathscr{B}$ 是 $X$ 上的一个拓扑。我们称这个拓扑为 <em>离散拓扑 (discrete topology)</em>。在离散拓扑下，任何一个子集都是既开又闭的（上面说到，这并不引起任何矛盾）！</p>
-<p>那有读者就要问了：有没有有意思一点的拓扑呀？有！在实数轴 $\mathbb{R}$ 上，我们还可以赋予另一种拓扑。定义一个 $\mathbb{R}$ 的子集是 <em>余有限 (cofinite)</em> 的，假如它在 $\mathbb{R}$ 中的补集是有限点集。用人话说，就是你从数轴上扣掉有限个点，剩下的就是一个余有限集合。我们定义开集为空集和所有这样的余有限的集合。这就构成了一个拓扑，一般称为 <em>余有限拓扑 (cofinite topology)</em>。在数轴这个特殊的集合上，这种拓扑等价于另外一个在代数几何里非常重要的拓扑—— <em>扎里斯基拓扑 (Zariski topology)</em>。这种拓扑的特殊之处在于闭集等于有限集（为什么？）。所以任何一个无限集合一定不是闭集！</p>
-<h2 id="素数的无限性"><a href="#素数的无限性" class="headerlink" title="素数的无限性"></a>素数的无限性</h2><p>好了，终于要开始说标题的另一半了：素数的无限性。首先，这是一个欧几里得就已经证明的结论。欧几里得在他的著作《几何原本》中提出如下证明：反设素数只有有限个，把他们标记为 $p_1,\ldots,p_n$ 。那么我们考虑 $N&#x3D;p_1\cdots p_n + 1$。这个数不被任何一个已知素数整除，所以它的因数一定包含一个未知的素数，所以素数不可能是有限的！</p>
-<p><a href="https://en.wikipedia.org/wiki/Hillel_Furstenberg">Hillel Furstenberg</a> 在1955年（当他还是一个本科生的时候！）提出了一个用拓扑证明素数无限的方法。用拓扑证明，很显然就是要定义开集。经过上面的长篇大论，我们已经知道什么叫开集了。那让我们来定义它们：首先令 $S(a,b)&#x3D;\{ a n+b \mid n\in \mathbb{Z} \}&#x3D;\{a\mathbb{Z} +b\}$ 表示从 $b$ 出发，以 $a$ 为公差往<em>两侧延伸</em>的等差数列。比如 $S(1,100)&#x3D;\mathbb{Z},S(2,4)&#x3D;$所有偶数。我们定义 $\mathbb{Z}$ 上的一个拓扑 $\mathscr{B}$ 是空集和所有的等差数列 $S(a,b)$ 的并。我们来运用所学的定义，仔细的验证一下这是一个拓扑：</p>
+<p>A quick word on “variables”: here a variable is really just a <em>formal parameter</em>—we write $x$ only so we have a handle to refer to the input inside the body of a function. In fact, you can eliminate variables <em>completely</em>—see <strong>Appendix 2: Combinatory Logic</strong>!</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">A Bit of History</div><p>Why did Alonzo Church pick the Greek letter $\lambda$? In the early 20th century, Whitehead and Russell’s <em>Principia Mathematica</em> denoted function abstraction by placing a circumflex (“hat”) over the bound variable, like $\hat{x}$ for a function of $x$. Church initially wanted to write $\hat{x}.B$ to distinguish a bound function parameter from a free variable, but typesetters found placing a hat directly over letters awkward and error-prone. To make printing easier, Church moved the caret in front of the variable: $\wedge x.B$. In handwriting and subsequent typesetting, $\wedge$ naturally morphed into the uppercase&#x2F;lowercase Greek lambda, <strong>$\lambda$</strong>!</p></div>
+<p>Its evaluation rules are even simpler—just <strong>two rules</strong>:</p>
 <ol>
-<li>定义第一条，我们要求 $\mathbb{Z}$ 和 $\emptyset$ 在 $\mathscr{B}$ 中。$\emptyset\in\mathscr{B}$ 是定义的一部分。而 $\mathbb{Z}&#x3D;S(1,0)\in\mathscr{B}$ 自然也在其中。</li>
-<li>定义第二条，$\mathscr{B}$ 中任意多个元素的并在 $\mathscr{B}$ 中。我们定义中已经允许任意取并了，所以这一条也是显然的。</li>
-<li>定义第三条是验证中最困难的，我们有 $\mathscr{B}$ 中有限个元素，要验证它们的交还在 $\mathscr{B}$ 中。根据归纳法我们注意到，只需要验证两个元素的交还在 $\mathscr{B}$ 中就可以了。所以假设我们有两个元素 $A&#x3D;\cup_i S(a_i,b_i)$ 和 $B&#x3D;\cup_j S(c_j,d_j)$。运用上面的引理，我们有 $A\cap B &#x3D; \cup_{i,j} (S(a_i,b_i)\cap S(c_j,d_j))$。 这是一个形如 $S(a_i,b_i)\cap S(c_j,d_j)$ 的集合的无穷并，假如我们能证明每个 $S(a_i,b_i)\cap S(c_j,d_j)$ 都要么是空集要么是某个 $S(e,f)$，那么我们就能断言 $A\cap B\in\mathscr{B}$ （是不是和欧氏拓扑里的证明很像？）。我们简化一下符号：我们要证明的就是</li>
+<li><strong>Renaming bound parameters changes nothing ($\alpha$-conversion):</strong> Inside a function, the specific symbol chosen for a parameter doesn’t matter as long as you rename it consistently. Thus $\lambda x.x$, $\lambda \text{中}.\text{中}$, $\lambda \text{똠}.\text{똠}$, and $\lambda \text{む}.\text{む}$ are all the exact same identity function.</li>
+<li><strong>Function application is textual substitution ($\beta$-reduction):</strong> Applying $\lambda x.M$ to $N$ simply replaces every (free) occurrence of $x$ inside $M$ with $N$ (avoiding variable capture).</li>
 </ol>
-<div class="theorem">Lemma
-$S(a,b)\cap S(c,d)=\emptyset$ 或者 $S(e,f)$。
-</div>
+<div class="note info"><p>Alert readers will notice: wait—every $\lambda$-abstraction only takes <strong>one</strong> parameter! What about multi-argument functions? If you know Haskell, you already know the trick: if you feed one argument (say <code>1</code>) into a two-argument function (say addition <code>+</code>), what remains is a one-argument function (<code>(+1)</code>). So an $n$-ary function in $\lambda$-calculus is simply a unary function returning an $(n-1)$-ary function:<br>$$f(x_1,\cdots,x_n)&#x3D;\lambda x_1.\lambda x_2.\cdots\lambda x_n.f(x_1,\cdots,x_n).$$<br>By no coincidence whatsoever, Haskell treats <em>every</em> function this way: partial application produces a new function automatically. This is called <strong>currying</strong>, named after Haskell Curry.</p></div>
+<div class="note info"><p>Even sharper readers will notice something else: none of these functions have <em>names</em>!<br>Jot that down in your notebook—it’ll be on the exam in a minute.</p></div>
+<p>The miracle is that with <em>nothing</em> besides anonymous functions and those two rules, you can compute everything a Turing machine can compute! That equivalence rests on a simple recipe: <strong>Turing Machine &#x3D; Natural Numbers + Recursion</strong>. Every tape configuration and transition of a Turing machine can be encoded as natural numbers; once we can represent natural numbers and arithmetic, we can simulate single steps, and <em>recursion</em> unlocks unboundedly many steps.</p>
+<h3 id="Encoding-Natural-Numbers-Church-Numerals"><a href="#Encoding-Natural-Numbers-Church-Numerals" class="headerlink" title="Encoding Natural Numbers: Church Numerals"></a>Encoding Natural Numbers: Church Numerals</h3><p>Church noticed that we can define natural numbers <em>purely out of functions</em>. Given any function $f$ and any starting value $x$, the natural number $n$ is defined as the higher-order function that <strong>applies $f$ to $x$ successively $n$ times</strong>:</p>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>Number</strong></th>
+<th align="left"><strong>Meaning (Semantics)</strong></th>
+<th align="left"><strong>Lambda Term</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>0</strong></td>
+<td align="left">Apply $f$ to $x$ <strong>zero</strong> times</td>
+<td align="left">$\lambda f. \lambda x. x$</td>
+</tr>
+<tr>
+<td align="left"><strong>1</strong></td>
+<td align="left">Apply $f$ to $x$ <strong>one</strong> time</td>
+<td align="left">$\lambda f. \lambda x. f x$</td>
+</tr>
+<tr>
+<td align="left"><strong>2</strong></td>
+<td align="left">Apply $f$ to $x$ <strong>two</strong> times</td>
+<td align="left">$\lambda f. \lambda x. f (f x)$</td>
+</tr>
+<tr>
+<td align="left"><strong>3</strong></td>
+<td align="left">Apply $f$ to $x$ <strong>three</strong> times</td>
+<td align="left">$\lambda f. \lambda x. f (f (f x))$</td>
+</tr>
+<tr>
+<td align="left">…</td>
+<td align="left">…</td>
+<td align="left">…</td>
+</tr>
+<tr>
+<td align="left"><strong>n</strong></td>
+<td align="left">Apply $f$ to $x$ <strong>$n$</strong> times</td>
+<td align="left">$\lambda f. \lambda x. f^n x$</td>
+</tr>
+</tbody></table>
+<p>The first time I saw this table, my reaction was: <em>WTF?</em> What is $f$? What is $x$? How is “applying $f$ several times” a <em>number</em>?!</p>
+<p>The key insight is that a natural number is no longer a static <em>noun</em>—it is a <em>process</em> ($n$ literally <em>is</em> the action “do something $n$ times”). Let’s test it on concrete inputs:</p>
+<p>Suppose we plug in:</p>
+<ul>
+<li>$a &#x3D; \text{Alice}$</li>
+<li>$g &#x3D; \lambda y.(\text{father of } y)$</li>
+</ul>
+<p>Then:<br>$$
+\begin{align*}
+0ga&amp;&#x3D;(\lambda f.\lambda x.x)ga \\
+&amp;&#x3D;(\lambda x.x)a \qquad \beta\text{-reduction for }f \\
+&amp;&#x3D; a &#x3D;\text{Alice} \qquad \beta\text{-reduction for }x\\
+1ga&amp;&#x3D;(\lambda f.\lambda x.fx)ga \\
+&amp;&#x3D;(\lambda x.gx)a \qquad \beta\text{-reduction for }f\\
+&amp;&#x3D;(\lambda x.\text{father of } x)a \qquad \beta\text{-reduction for }y \text{ in }g\\
+&amp;&#x3D;\text{Alice&#39;s father} \qquad \beta\text{-reduction for }x\\
+2ga&amp;&#x3D;(\lambda f.\lambda x.f(fx))ga&#x3D;(\lambda x.\text{father of father of } x)a&#x3D;\text{Alice&#39;s grandfather}
+\end{align*}
+$$<br>Voilà—a canonical correspondence between natural numbers and Alice’s paternal lineage!</p>
+<p>Or suppose we actually have a symbol <code>0</code> and a successor operation <code>succ</code> (<code>succ n = n + 1</code>), and plug in $a &#x3D; 0$ and $g &#x3D; \mathrm{succ}$:<br>$$
+\begin{align*}
+0ga&amp;&#x3D;(\lambda f.\lambda x.x)ga&#x3D;a&#x3D;0 \\
+1ga&amp;&#x3D;(\lambda f.\lambda x.fx)ga&#x3D; \mathrm{succ}(0) \\
+2ga&amp;&#x3D;(\lambda f.\lambda x.f(fx))ga&#x3D; \mathrm{succ}(\mathrm{succ}(0))
+\end{align*}
+$$<br>Out pop the familiar natural numbers!</p>
+<div class="note info"><p>As every elementary-schooler knows, this is literally the functional incarnation of the <strong>Peano Axioms</strong>!</p></div>
+<p>In short, Church distilled the structural essence of the natural numbers—“start somewhere, and step forward one by one”—and encoded that pure iterative structure directly as functions. You don’t need primitive “number objects”: once you can express a starting point and an ordered step, arithmetic emerges on its own.</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Interesting Facts</div><p>How do addition and multiplication look on Church numerals?<br>$$
+\begin{align*}
+\mathrm{PLUS} &amp;&#x3D; \lambda m. \lambda n. \lambda f. \lambda x. m f (n f x)\\
+\mathrm{MULT} &amp;&#x3D; \lambda m. \lambda n. \lambda f. m (n f)
+\end{align*}
+$$<br>Let’s verify <code>PLUS</code>! To avoid drowning in $f$‘s and $x$‘s, $\alpha$-rename $m&#x3D;\lambda g.\lambda y.g^my$ and $n&#x3D;\lambda h.\lambda z.h^nz$, then substitute:<br>$$
+\begin{align*}
+&amp;((\mathrm{PLUS})(\lambda g.\lambda y.g^my))(\lambda h.\lambda z.h^nz) \\
+&amp;&#x3D;\left(\left( \lambda m. \lambda n. \lambda f. \lambda x. m f (n f x)\right) (\lambda g.\lambda y.g^my)\right)(\lambda h.\lambda z.h^nz) \\
+&amp;&#x3D;\left( \lambda n. \lambda f. \lambda x. ( \lambda g.\lambda y.g^my ) f (n f x)\right) (\lambda h.\lambda z.h^nz) \qquad \beta\text{-reduction for }m\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda g.\lambda y.g^my ) f ((  \lambda h.\lambda z.h^nz ) f x)  \qquad \beta\text{-reduction for }n\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda y.f^my )  ((  \lambda h.\lambda z.h^nz ) f x)  \qquad \beta\text{-reduction for }g\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda y.f^my )  ((  \lambda z.f^nz )  x)  \qquad \beta\text{-reduction for }h\\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda y.f^my )  (  f^nx )  \qquad \beta\text{-reduction for }z\\
+&amp;&#x3D; \lambda f. \lambda x.   f^m   (  f^nx )  \qquad \beta\text{-reduction for }y\\
+&amp;&#x3D; \lambda f. \lambda x.   f^{m+n}   x  
+\end{align*}
+$$<br>That’s the exact Church numeral for $m+n$! Suitably bored readers can verify that $\mathrm{MULT}$ produces $mn$ (iterating “$n$-fold application” $m$ times!).</p></div>
+<h3 id="What-I-Really-Want-to-Say-Is…"><a href="#What-I-Really-Want-to-Say-Is…" class="headerlink" title="What I Really Want to Say Is…"></a>What I Really Want to Say Is…</h3><p>Here we already see a deep philosophical gap between FP and IP: in an imperative &#x2F; Turing-machine world, raw memory cells have no intrinsic relationship to one another. In $\lambda$-calculus, data (like Church numerals) is <em>born</em> carrying its own structural recursion and order. Even better, look at how Church encoded Booleans <code>True</code> and <code>False</code>: in imperative code, Booleans exist to choose between <code>then</code> and <code>else</code> branches. Think of the <code>then</code> and <code>else</code> branches as two values $p$ and $q$: <code>True</code> is the selector that takes $(p, q)$ and picks $p$, namely $\lambda p.\lambda q.p$; <code>False</code> takes $(p, q)$ and picks $q$, namely $\lambda p.\lambda q.q$. Now $\alpha$-rename $p \mapsto f$ and $q \mapsto x$: <code>False</code> is $\lambda f.\lambda x.x$—<strong>identical symbol-for-symbol to the Church numeral $0$!</strong> Representing <code>False</code> as <code>0</code> isn’t a C hack—it was ordained by the ancestors!</p>
+<p>That’s the core intuition I wanted to share today: functional programming, inheriting its DNA from $\lambda$-calculus, bakes structural invariants directly into how data is constructed. One reason FP tends to eliminate whole classes of bugs is that it restricts arbitrary degrees of freedom at the root ($1$ can only ever be the successor of $0$). And as every mathematician knows, when a construction is <em>canonical</em>—often the <em>unique</em> well-typed thing you can possibly write—it’s almost guaranteed to be right before you even run it (<em>I mean, what else could you do?</em>).</p>
+<p>“Wait—what about <strong>recursion</strong>?!”</p>
+<p>That’s slightly orthogonal to the philosophical point above, yet far too fun to leave out—so here it is as an appendix, for completeness.</p>
+<h3 id="Appendix-1-Recursion-and-the-Y-Combinator"><a href="#Appendix-1-Recursion-and-the-Y-Combinator" class="headerlink" title="Appendix 1: Recursion and the Y Combinator"></a>Appendix 1: Recursion and the Y Combinator</h3><p>Even if you’ve never written FP, you’ve probably heard of <em>Y Combinator</em> (and no, not the startup accelerator—though that’s where Paul Graham got the name!). The Y combinator solves a seemingly impossible puzzle: <strong>how do you write a recursive function when functions don’t have names?</strong></p>
+<p>In Python, recursion cheats by using a global name:</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">fact</span>(<span class="params">n</span>):</span><br><span class="line">  <span class="keyword">if</span> n == <span class="number">0</span>: <span class="keyword">return</span> <span class="number">1</span></span><br><span class="line">  <span class="keyword">return</span> n * fact(n-<span class="number">1</span>)  <span class="comment"># Finds itself via the name &quot;fact&quot;</span></span><br></pre></td></tr></table></figure>
 
-<div class="proof">证明：假如 $S(a,b)\cap S(c,d)=\emptyset$ 那就没啥好证的了。假设$S(a,b)\cap S(c,d)\neq\emptyset$，那么存在一个 $f\in S(a,b)\cap S(c,d)$。令$e$ 是 $a$ 和 $c$ 的最小公倍数，我们声称 $S(a,b)\cap S(c,d)=S(e,f)$：显然等式右边是左边的子集（为什么？）。我们只要说明左边也包含在右边，对于任意的 $x\in S(a,b)\cap S(c,d)$。因为 $x\in S(a,b)$ 所以 $x-f$ 可以被 $a$ 整除。同理 $x-f$ 也可以被 $c$ 整除，所以 $x-f$ 一定可以被 $e$ 整除！所以 $x\in S(e,f)$。证毕。🎉🎉🎉 $\blacksquare$
-</div>
-
-<p>现在，我们可以放心大胆的声称这样的集合（族）定义了一个拓扑，并开始使用这个拓扑了。为了证明素数有无穷多，我们需要如下观察：在上述定义的 $\mathscr{B}$ 这个拓扑下，</p>
+<p>In pure $\lambda$-calculus, every function is anonymous. <strong>How can a nameless function call itself inside its own body?</strong> What we want is a higher-order fixed-point operator $Y$ such that feeding any step-function $F$ into $Y$ executes $F$ <em>while handing $F$ a fresh copy of $YF$ itself</em> for any recursive call—in equation form:<br>$$YF &#x3D; F(YF)$$</p>
+<p>To pull that off, we need self-replication. Look at the famous $\Omega$ combinator: $(\lambda x. x x) (\lambda x. x x)$. One $\beta$-reduction substitutes the right copy into $x x$, yielding $(\lambda x. x x) (\lambda x. x x)$ right back—an eternal self-cloning loop! Now just wrap $f$ around the self-application:<br>$$Y &#x3D; \lambda f. (\lambda x. f (x x)) (\lambda x. f (x x))$$</p>
+<p>Watch what happens when we apply $Y$ to $F$:</p>
 <ol>
-<li>非空有限集合一定不是开集，（非全集的）余有限集合一定不是闭集：因为任何非空开集一定包含一个等差数列，所以一定是无限的集合。第二个论断是第一句话的等价说法。</li>
-<li>$S(a,b)$ 是既开又闭的集合（注意：上面我们讨论过，这不是一个矛盾的说法！）：这是因为全集是 $\mathbb{Z}&#x3D;\cup_{i&#x3D;0}^{a-1} S(a,b+i)$。所以 $\cup_{i&#x3D;1}^{a-1} S(a,b+i)$ 是 $S(a,b)$ 的补集。又因为 $\cup_{i&#x3D;1}^{a-1} S(a,b+i)$ 显然是个开集，所以 $S(a,b)$ 同时也是闭集。</li>
+<li>$Y F &#x3D; (\lambda x. F (x x)) (\lambda x. F (x x))$</li>
+<li>Perform one $\beta$-reduction (plugging the right-hand term into $x$ on the left):</li>
+<li>We get $F \big( (\lambda x. F (x x)) (\lambda x. F (x x)) \big)$.</li>
+<li>Look inside the outer parentheses—that expression is literally $Y F$ again!</li>
+<li>Hence $Y F &#x3D; F (Y F)$, exactly as desired!</li>
 </ol>
-<p>Here comes the punchline! 我们观察如下等式<br>$$
-\mathbb{Z}\setminus \{\pm 1\} &#x3D; \cup_{p\text{ prime}} S(p,0)
-$$<br>因为任何一个数要么是 $\pm 1$，要么是某个素数的倍数，所以上述集合相等。根据观察 1，我们知道左边的集合<strong>一定不是闭集</strong>。现在，<em>假如素数有限</em>，右边就是一个有限的并。根据第二条观察，我们知道这就是一个有限闭集的有限并，所以也是<strong>闭集</strong>。正如我们前面所说，一个集合可以是既开又闭，但是不能既是闭集，又不是闭集。所以我们得到了一个矛盾！从而假设错误，素数是无限的！</p>
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><ol>
-<li><a href="https://en.wikipedia.org/wiki/Euclid%27s_theorem">Euclid’s theorem</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Furstenberg%27s_proof_of_the_infinitude_of_primes">Furstenberg’s proof of the infinitude of primes</a></li>
+<h3 id="Appendix-2-Combinatory-Logic"><a href="#Appendix-2-Combinatory-Logic" class="headerlink" title="Appendix 2: Combinatory Logic"></a>Appendix 2: Combinatory Logic</h3><p>Remember our earlier tease: in a pure world of functions, do we even need <em>variables</em> like $x$? Haskell Curry proved that <strong>we really don’t need variables at all</strong>—at the tiny price of naming <em>three</em> primitive combinators (actually, just <em>two</em> of them suffice!):</p>
+<div class="note info"><p>Seasoned Haskell programmers love (and dread) <strong>point-free style</strong>—writing functions without ever mentioning their arguments, like <code>add1 = (+1)</code> instead of <code>add1 x = x + 1</code>. Combinatory logic is point-free style taken to its logical extreme!</p></div>
+<p>Define three combinators:</p>
+<ol>
+<li>$I x &#x3D; x$, i.e. $I &#x3D; \lambda x.x$ (<strong>Identity</strong>)</li>
+<li>$K x y &#x3D; x$, i.e. $K &#x3D; \lambda x.\lambda y.x$ (<strong>Constant</strong> — takes two arguments, keeps the first, discards the second)</li>
+<li>$S f g x &#x3D; f x (g x)$, i.e. $S &#x3D; \lambda f.\lambda g.\lambda x. f x (g x)$ (<strong>Substitution</strong> — distributes the third argument $x$ to both $f$ and $g$, then applies one to the other)</li>
 </ol>
+<p>Haskell Curry proved that <strong>$S$ and $K$ alone are Turing-complete</strong>: <em>every</em> $\lambda$-term can be translated into a variable-free tree of $S$‘s and $K$‘s!</p>
+<div class="note info"><p>Conversely, $\lambda$-calculus trivially expresses $S$, $K$, and $I$ as above—checking completeness in the other direction is left as an exercise to suitably bored readers.</p></div>
+<h3 id="Appendix-to-Appendix-2"><a href="#Appendix-to-Appendix-2" class="headerlink" title="Appendix to Appendix 2"></a>Appendix to Appendix 2</h3><ol>
+<li>How do you build $I$ out of just $S$ and $K$? A classic warmup: $I &#x3D; S K K$ (since $S K K x &#x3D; K x (K x) &#x3D; x$!).</li>
+<li>How do you express $\Omega$ (infinite loop)? With $D &#x3D; S I I$ (so $D x &#x3D; I x (I x) &#x3D; x x$), $\Omega &#x3D; D D &#x3D; (S I I)(S I I)$.</li>
+<li>How do you express the $Y$ combinator? $Y &#x3D; S (K (S I I)) (S (S (K S) K) (K (S I I)))$.</li>
+</ol>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Why Bother With This?</div><p>An expression like $S(K(SII))\dots$ isn’t meant for humans to read—its payoff is foundational and practical:</p>
+<ul>
+<li><strong>Eliminating bound variables:</strong> It proves variable names are mere human scaffolding; computation at bottom is pure <strong>structural rewiring</strong>.</li>
+<li><strong>Compiler implementation:</strong> Functional compilers (including early lazy functional abstract machines like the SKI &#x2F; G-machine and <strong>supercombinator</strong> compilation) compile nested lambdas into combinators precisely so the runtime never has to juggle variable capture or deep lexical environments!</li>
+</ul>
+<p>Those chains of $S$‘s and $K$‘s are the atomic logic LEGO bricks underneath functional programming.</p></div>
 ]]></content>
       <categories>
-        <category>Math</category>
+        <category>Computer Science</category>
       </categories>
       <tags>
-        <tag>Math</tag>
-        <tag>Topology</tag>
+        <tag>Logic</tag>
+        <tag>Haskell</tag>
+        <tag>Functional Programming</tag>
+        <tag>Lambda Calculus</tag>
       </tags>
   </entry>
   <entry>
     <title>[4068] 闲谈世上最难的逻辑问题</title>
-    <url>/2019/03/05/hardest-logic-puzzle-ever/</url>
+    <url>/zh-CN/2019/03/05/hardest-logic-puzzle-ever/</url>
     <content><![CDATA[<p>首先声明这并不是一篇标题党的文章，标题中的“世上最难”不是我说的，是 <a href="https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever">wikipedia</a> 说的。故事的开始是苦逼的博士狗们一起赶作业，然后<a href="https://www.zhihu.com/people/SFLiana/activities">尘锐案</a>突然就把这个东西搬了出来，然后大家瞬间两眼放光，纷纷抛弃了作业……当然主要的讨论都是由<a href="https://www.zhihu.com/people/y-huang-97/activities">Y. Huang</a>和<a href="https://www.zhihu.com/people/SFLiana/activities">尘锐案</a>进行的，我只是听懂并且理解了他们的做法，不过实在是很有意思，所以记录一下.</p>
 <span id="more"></span>
 
@@ -241,8 +792,313 @@ $$<br>因为任何一个数要么是 $\pm 1$，要么是某个素数的倍数，
       </tags>
   </entry>
   <entry>
+    <title>拓扑与素数</title>
+    <url>/zh-CN/2019/03/04/topology-prime-numbers/</url>
+    <content><![CDATA[<p>数学发展的一大特征就是不断的抽象。因为当一些定理成立的时候，你可能并不知道你已经使用了超出你需要范围的东西，而抽象可以让你看清楚到底哪些条件、性质才是我们需要来证明这个定理的。拓扑学是这样的一门学科，它通过对“开集”这个概念的抽象，发展出了一套波澜壮阔的理论。在这篇文章，我想和大家谈谈拓扑，顺便聊聊如何用拓扑证明素数有无穷多个。</p>
+<span id="more"></span>
+
+<h2 id="开集和邻域"><a href="#开集和邻域" class="headerlink" title="开集和邻域"></a>开集和邻域</h2><p>前面说到，拓扑是对“开集”这个概念的抽象。那么，什么是开集呢？相信大家中学的时候都学过区间的概念，特别的，我们知道开区间就是形如 $(1,2)$ 这样的集合，而闭区间则是 $[1,2]$ 这样的集合。事实上，数轴 $\mathbb{R}$ 上的所有开集就是任意的开区间的并构成的集合。这就是所有的开集了吗？我们为什么要研究这个概念呢？为了说清楚这个问题，我们需要聊聊另外一个概念：邻域。</p>
+<p>简单的说，我们有如下定义</p>
+<div class="theorem">Definition
+
+<p>我们称包含了这个点的一个开集为这个点的一个<em>邻域</em>。</p>
+</div>
+
+<p>比如 $(0,1)$ 就是 $0.5$ 的一个邻域，又比如 $(-\infty,\infty)$ 是任何一个点的邻域。当然后一个例子里的“邻域”看起来不怎么靠近。但是<em>只要满足定义</em>，它就是一个邻域！邻域这个概念正如它的名字所暗示的，它刻画了点和点之间的“邻里”关系。假如两个点 $A$ 和 $B$ 足够接近（它们是“邻居”），那么 $A$ 应该有许多邻域都包含 $B$；相反假如它们足够远离，那么 $A$ 应该有（和前一种比）更少的邻域包含 $B$。当然在数轴上，包含两个点的开区间总是有无穷多个，我们是很难直接比较多和少的（事实上它们总是一样多——等势的）。但是抛开严谨性，我们还是会觉得包含 $0$ 和 $1$ 的（连通的）开区间比包含 $0$ 和 $0.5$ 的（连通的）开区间要少——因为前者一定都在后者里面。通俗地讲，你可以把邻域理解成一个关系网，假如张三和李四认识，那么他们俩的关系网里重叠的人就会更多（有更多的“邻域”互相包含对方），反之就应该更少。</p>
+<p>让我们回去看看开区间和闭区间的例子：比如 $(1,2)$ 和 $[1,2]$。它们最大的区别，就是 $1$ 和 $2$ 在后一个里面，却不在前一个里面。事实上，这两个点有一个非常重要的名字，他们叫做 <em>边界点(boundary point)</em>。什么样的点是边界点呢？</p>
+<div class="theorem">Definition
+一个点是某个集合的边界点，当且仅当它的任意一个邻域都包含至少一个集合内的点和一个集合外的点。
+</div>
+
+<p>这个定义看起来很抽象，但是不要被它吓到。还是让我们回到刚刚的例子，比如 $1$ 是 $[1,2]$ 的边界点。我们来检查一下它是否满足定义：任意包含 $1$ 的开集，它一定包含一个小于 $1$ 的数，这个数显然在 $[1,2]$ 外面，同时它一定包含 $1\in [1,2]$。所以满足定义！仔细思考了一下，这个定义除了有点拗口，还是很直观的。就像小时候同桌画的三八线。是不是在那根线的周围，既存在你的势力范围也存在他&#x2F;她的势力范围？而不在那根线附近的话，你就总可以画一个圈使得这个圈完全是你的势力范围了！</p>
+<p>开集就是那些不包含它们边界点的集合。假如一个点 $x$ 在集合 $U$ 中，而又不是 $U$ 的边界点，那么它的邻域满足什么样的条件呢？这个条件就是边界点邻域满足的条件的反面：存在一个 $x$ 的邻域，这个邻域完全包含在 $U$ 中！终于，我们可以给出（一般的）开集的定义了！🎉🎉🎉</p>
+<div class="theorem">Definition
+一个集合 $U$ 是开集，假如它的每一个点都有一个包含在 $U$ 里面的邻域。
+</div>
+
+<p>等一下！啥玩意儿？！邻域不是用开集定义的么！怎么就又用来定义开集了？！作者你在玩我？假如你意识到了这个问题，说明你很认真的理解了前半部分的文章。是的，这是一个很严重的问题，我们陷入了循环定义！就像鸡🐔和蛋🥚，总要先有一个才能有另一个，但是到底现有哪个呢？数学家是很聪明的，他们很快就找到了一个解决办法：既然开集和邻域总要先定义一个才能有另一个，那我们就强行定义其中一个好了，比如我们来定义开集好了。怎么强行定义？就把所有的开集给你一个个列出来！你可以把下面提到的 $\mathscr{B}$ 想像成一个数据库，里面清晰的记录了所有的开集。你想知道一个集合是不是开集，只要把这个集合丢进 SQL 语言里查询一下就行了！但是，一个这样的“数据库”里的元素不能是任意的子集，它们还必须满足一定的条件：</p>
+<div class="theorem">Definition
+一个空间 $X$ 的开集就是这样一组数据 $\mathscr{B}$：它是 $X$ 的一部分特定子集的集合，并且满足如下性质:
+
+<ol>
+<li>整个空间和空集都在 $\mathscr{B}$ 中：$X\in \mathscr{B}$ 和 $\emptyset\in\mathscr{B}$.</li>
+<li>$\mathscr{B}$ 中任意多个元素（注意它们都是 $X$ 的子集）在 $X$ 中的并集，仍然是 $\mathscr{B}$ 中的元素</li>
+<li>$\mathscr{B}$ 中有限多个元素在 $X$ 中的交集，仍然是 $\mathscr{B}$ 中的元素</li>
+</ol>
+<p>特别的，这样的一组数据称为集合 $X$ 的一个 <em>拓扑 (topology)</em>。一个集合 $X$ 配上它的拓扑 $\mathscr{B}$ 就称为一个 <em>拓扑空间 (topological space)</em>。</p>
+</div>
+
+<p>这个定义看起来很吓人，怎么一会儿要无穷并，一会儿又要有限交。我们慢慢来解释：第一条是某种边界条件，我们不细聊；我们想要第二条，是因为刚刚我们说过，一个开集就是它每个点都有一个包含在它里面的邻域，所以这个开集实际上是可以写成这样的邻域的并的。很显然这是一个无穷并，而我们又说过邻域就是（包含某个特定点的）开集，所以我们自然希望开集的无穷并还是开集！事实上因为（我们总是要求）开集有这个性质，在我们给出一个拓扑 $\mathscr{B}$ 的时候，我们甚至不会描述所有开集，而只是描述 $\mathscr{B}$ 的一个对于有限交封闭的子集，然后令开集就是这个子集的任意元素的并。我们通常称这样的子集<em>生成了一个拓扑</em>；来看第三条，为什么我们不要求无穷交是一个开集呢？因为在区间的情况下，开区间的无穷交就不见得是开集，比如 $\cap_n (-\frac{1}{n},1+\frac{1}{n})&#x3D;[0,1]$。我们在最一开始就说到，拓扑是对开集这个概念的抽象，所以假如我们现有的开集的例子不满足某个性质，自然我们就不应该去要求。</p>
+<p>可能有人要问了，开集定义好了，那闭集呢？很简单，一个拓扑空间的集合是闭集，假如它的补集是开集。根据这个定义和上面拓扑的描述，我们很快就得到了一个等价的关于闭集的刻画：全空间和空集都是闭集；无穷多个闭集的交是闭集；有限多个闭集的并是闭集。</p>
+<p>等一下，全空间（和空集）不是开集么，怎么它又成了闭集了？因为我们直觉上觉得开区间就不能是闭区间。事实上，（有限非空）开区间确实不能是闭区间。但是这个性质是这种“开区间”拓扑所特有的。对于一般的拓扑空间，这一点是非必要的！完全可以存在即开又闭的集合！<strong>注意</strong>：开和闭并不是相反的概念！“闭”并不是“不开”（回忆定义：“闭”是指它的补集是“开”的）。一个集合是既开又闭的，最多说明它的补集也是既开又闭的（比如全集和空集）。真正<em>矛盾</em>的说法是：一个集合既是闭集，又不是闭集！</p>
+<h2 id="拓扑空间的例子"><a href="#拓扑空间的例子" class="headerlink" title="拓扑空间的例子"></a>拓扑空间的例子</h2><p>让我们来举几个例子。第一个例子就是一开始就提到的开区间。这里的开集是定义成<em>任意多个开区间的并或者空集</em>。让我们来检查一下定义：首先全集 $\mathbb{R}&#x3D;(-\infty,\infty)$ 和空集 $\emptyset$ 显然在里面；由于每个开集是任意多个开区间的并，任意多个开集的并就是任意多个任意多个开区间的并，根据定义也在里面；对于有限多个开集的交，我们需要运用如下集合论的知识：</p>
+<div class="theorem">Lemma
+对于集合族 $\{A_i\}$ 和 $\{B_j\}$，我们有 $(\cup_i A_i)\cap (\cup_j B_j)=\cup_{i,j} (A_i\cap B_j)$
+</div>
+
+<div class="proof">证明：显然右边包含在左边里面。为了说明左边也包含在右边。考虑 $x$ 为左边的一个元素，那么 $x\in \cup_i A_i$ 意味着有个下标 $i_0$ 使得 $x\in A_{i_0}$。同样也有一个下标 $j_0$ 使得 $x\in B_{j_0}$。所以 $x\in A_{i_0}\cap B_{j_0}\subseteq$右边。$\blacksquare$
+</div>
+
+<p>我们知道两个开区间的交一定是开区间（一个直接的分类讨论即可）。所以根据上述引理，我们知道任意两个开集的交也是开集。接下来一个简单的归纳就可以说明任意有限个开集的交还是开集。所以这样的开集构成 $\mathbb{R}$ 的一个拓扑，一般称为 <em>欧氏拓扑 (Euclidean topology)</em>。</p>
+<p>接下来这个例子有点……耍赖。对于任意集合 $X$，我们取 $\mathscr{B}&#x3D;\{X,\emptyset\}$。定义不是要求要有这两个元素么，那我们就只取这两个元素。读者可以自行验证这个 $\mathscr{B}$ 是 $X$ 上的一个拓扑。我们称这个拓扑为 <em>平凡拓扑 (trivial topology)</em>。我们也可以取 $\mathscr{B}$ 是 $X$ 的所有子集的集合（比如 $X&#x3D;\{1,2\}$，那么 $\mathscr{B}&#x3D;\{\emptyset,\{1\},\{2\},\{1,2\}\}$），读者可以再次自行验证这个 $\mathscr{B}$ 是 $X$ 上的一个拓扑。我们称这个拓扑为 <em>离散拓扑 (discrete topology)</em>。在离散拓扑下，任何一个子集都是既开又闭的（上面说到，这并不引起任何矛盾）！</p>
+<p>那有读者就要问了：有没有有意思一点的拓扑呀？有！在实数轴 $\mathbb{R}$ 上，我们还可以赋予另一种拓扑。定义一个 $\mathbb{R}$ 的子集是 <em>余有限 (cofinite)</em> 的，假如它在 $\mathbb{R}$ 中的补集是有限点集。用人话说，就是你从数轴上扣掉有限个点，剩下的就是一个余有限集合。我们定义开集为空集和所有这样的余有限的集合。这就构成了一个拓扑，一般称为 <em>余有限拓扑 (cofinite topology)</em>。在数轴这个特殊的集合上，这种拓扑等价于另外一个在代数几何里非常重要的拓扑—— <em>扎里斯基拓扑 (Zariski topology)</em>。这种拓扑的特殊之处在于闭集等于有限集（为什么？）。所以任何一个无限集合一定不是闭集！</p>
+<h2 id="素数的无限性"><a href="#素数的无限性" class="headerlink" title="素数的无限性"></a>素数的无限性</h2><p>好了，终于要开始说标题的另一半了：素数的无限性。首先，这是一个欧几里得就已经证明的结论。欧几里得在他的著作《几何原本》中提出如下证明：反设素数只有有限个，把他们标记为 $p_1,\ldots,p_n$ 。那么我们考虑 $N&#x3D;p_1\cdots p_n + 1$。这个数不被任何一个已知素数整除，所以它的因数一定包含一个未知的素数，所以素数不可能是有限的！</p>
+<p><a href="https://en.wikipedia.org/wiki/Hillel_Furstenberg">Hillel Furstenberg</a> 在1955年（当他还是一个本科生的时候！）提出了一个用拓扑证明素数无限的方法。用拓扑证明，很显然就是要定义开集。经过上面的长篇大论，我们已经知道什么叫开集了。那让我们来定义它们：首先令 $S(a,b)&#x3D;\{ a n+b \mid n\in \mathbb{Z} \}&#x3D;\{a\mathbb{Z} +b\}$ 表示从 $b$ 出发，以 $a$ 为公差往<em>两侧延伸</em>的等差数列。比如 $S(1,100)&#x3D;\mathbb{Z},S(2,4)&#x3D;$所有偶数。我们定义 $\mathbb{Z}$ 上的一个拓扑 $\mathscr{B}$ 是空集和所有的等差数列 $S(a,b)$ 的并。我们来运用所学的定义，仔细的验证一下这是一个拓扑：</p>
+<ol>
+<li>定义第一条，我们要求 $\mathbb{Z}$ 和 $\emptyset$ 在 $\mathscr{B}$ 中。$\emptyset\in\mathscr{B}$ 是定义的一部分。而 $\mathbb{Z}&#x3D;S(1,0)\in\mathscr{B}$ 自然也在其中。</li>
+<li>定义第二条，$\mathscr{B}$ 中任意多个元素的并在 $\mathscr{B}$ 中。我们定义中已经允许任意取并了，所以这一条也是显然的。</li>
+<li>定义第三条是验证中最困难的，我们有 $\mathscr{B}$ 中有限个元素，要验证它们的交还在 $\mathscr{B}$ 中。根据归纳法我们注意到，只需要验证两个元素的交还在 $\mathscr{B}$ 中就可以了。所以假设我们有两个元素 $A&#x3D;\cup_i S(a_i,b_i)$ 和 $B&#x3D;\cup_j S(c_j,d_j)$。运用上面的引理，我们有 $A\cap B &#x3D; \cup_{i,j} (S(a_i,b_i)\cap S(c_j,d_j))$。 这是一个形如 $S(a_i,b_i)\cap S(c_j,d_j)$ 的集合的无穷并，假如我们能证明每个 $S(a_i,b_i)\cap S(c_j,d_j)$ 都要么是空集要么是某个 $S(e,f)$，那么我们就能断言 $A\cap B\in\mathscr{B}$ （是不是和欧氏拓扑里的证明很像？）。我们简化一下符号：我们要证明的就是</li>
+</ol>
+<div class="theorem">Lemma
+$S(a,b)\cap S(c,d)=\emptyset$ 或者 $S(e,f)$。
+</div>
+
+<div class="proof">证明：假如 $S(a,b)\cap S(c,d)=\emptyset$ 那就没啥好证的了。假设$S(a,b)\cap S(c,d)\neq\emptyset$，那么存在一个 $f\in S(a,b)\cap S(c,d)$。令$e$ 是 $a$ 和 $c$ 的最小公倍数，我们声称 $S(a,b)\cap S(c,d)=S(e,f)$：显然等式右边是左边的子集（为什么？）。我们只要说明左边也包含在右边，对于任意的 $x\in S(a,b)\cap S(c,d)$。因为 $x\in S(a,b)$ 所以 $x-f$ 可以被 $a$ 整除。同理 $x-f$ 也可以被 $c$ 整除，所以 $x-f$ 一定可以被 $e$ 整除！所以 $x\in S(e,f)$。证毕。🎉🎉🎉 $\blacksquare$
+</div>
+
+<p>现在，我们可以放心大胆的声称这样的集合（族）定义了一个拓扑，并开始使用这个拓扑了。为了证明素数有无穷多，我们需要如下观察：在上述定义的 $\mathscr{B}$ 这个拓扑下，</p>
+<ol>
+<li>非空有限集合一定不是开集，（非全集的）余有限集合一定不是闭集：因为任何非空开集一定包含一个等差数列，所以一定是无限的集合。第二个论断是第一句话的等价说法。</li>
+<li>$S(a,b)$ 是既开又闭的集合（注意：上面我们讨论过，这不是一个矛盾的说法！）：这是因为全集是 $\mathbb{Z}&#x3D;\cup_{i&#x3D;0}^{a-1} S(a,b+i)$。所以 $\cup_{i&#x3D;1}^{a-1} S(a,b+i)$ 是 $S(a,b)$ 的补集。又因为 $\cup_{i&#x3D;1}^{a-1} S(a,b+i)$ 显然是个开集，所以 $S(a,b)$ 同时也是闭集。</li>
+</ol>
+<p>Here comes the punchline! 我们观察如下等式<br>$$
+\mathbb{Z}\setminus \{\pm 1\} &#x3D; \cup_{p\text{ prime}} S(p,0)
+$$<br>因为任何一个数要么是 $\pm 1$，要么是某个素数的倍数，所以上述集合相等。根据观察 1，我们知道左边的集合<strong>一定不是闭集</strong>。现在，<em>假如素数有限</em>，右边就是一个有限的并。根据第二条观察，我们知道这就是一个有限闭集的有限并，所以也是<strong>闭集</strong>。正如我们前面所说，一个集合可以是既开又闭，但是不能既是闭集，又不是闭集。所以我们得到了一个矛盾！从而假设错误，素数是无限的！</p>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><ol>
+<li><a href="https://en.wikipedia.org/wiki/Euclid%27s_theorem">Euclid’s theorem</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Furstenberg%27s_proof_of_the_infinitude_of_primes">Furstenberg’s proof of the infinitude of primes</a></li>
+</ol>
+]]></content>
+      <categories>
+        <category>Math</category>
+      </categories>
+      <tags>
+        <tag>Math</tag>
+        <tag>Topology</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Why Transparent Functional (3): 范畴论与 Monad</title>
+    <url>/zh-CN/2026/04/21/wtf-3/</url>
+    <content><![CDATA[<p>对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 <strong>Hask</strong>：</p>
+<ul>
+<li><strong>对象 (Objects)</strong>：Haskell 中的数据类型（如 <code>Int</code>, <code>String</code>, <code>Bool</code>）。</li>
+<li><strong>态射 (Morphisms)</strong>：Haskell 中的纯函数（如 <code>f :: Int -&gt; Bool</code>）。</li>
+<li><strong>组合</strong>：函数的复合 $f \circ g$ 满足结合律，且存在单位元（<code>id</code>）。</li>
+</ul>
+<p>在纯粹的数学世界里，函数是静态的映射。但在现实编程中，我们经常遇到的一件事情是：计算可能会失败。比如你想要读取的文件不存在（或者没有权限访问），你想除以的东西其实是0，你想追求的女生——其实是男生。</p>
+<span id="more"></span>
+
+<h1 id="Monad-是对结构的抽象"><a href="#Monad-是对结构的抽象" class="headerlink" title="Monad 是对结构的抽象"></a>Monad 是对结构的抽象</h1><h2 id="从错误处理说起"><a href="#从错误处理说起" class="headerlink" title="从错误处理说起"></a>从错误处理说起</h2><p>假设我们有一连串逻辑，每一步都可能报错。在 Go 中， <code>if err != nil</code> 魔咒相信大家都很熟悉了。</p>
+<figure class="highlight go"><table><tr><td class="code"><pre><span class="line">a, err := Step1()</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">b, err := Step2(a)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">c, err := Step3(b)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br></pre></td></tr></table></figure>
+
+<p>这种写法虽然直观，但它打破了函数的<strong>组合性</strong>。从数学家 （或者说，范畴论）的角度看，我们原本希望组合：<br>$$f: A \to B, \quad g: B \to C$$<br>但实际上我们面对的是：<br>$$f: A \to B \cup \{\text{Error}\}, \quad g: B \to C \cup \{\text{Error}\}$$<br>由于 $g$ 的定义域是 $B$ 而非 $B \cup \{\text{Error}\}$，你无法直接通过 $g \circ f$ 得到 $A \to C \cup \{\text{Error}\}$。</p>
+<h3 id="Maybe：错误的代数表示"><a href="#Maybe：错误的代数表示" class="headerlink" title="Maybe：错误的代数表示"></a>Maybe：错误的代数表示</h3><p>在 Haskell 中，我们用 <code>Maybe</code> 类型来捕捉这种“可能失败”的状态：</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Maybe</span> a = <span class="type">Just</span> a | <span class="type">Nothing</span></span></span><br></pre></td></tr></table></figure>
+
+<p>现在，我们的函数签名变成了：</p>
+<ul>
+<li><code>f :: a -&gt; Maybe b</code></li>
+<li><code>g :: b -&gt; Maybe c</code><br>我们的目标是：如何组合这些箭头呢？<br>如果你想组合 <code>f :: a -&gt; Maybe b</code> 和 <code>g :: b -&gt; Maybe c</code>：</li>
+</ul>
+<ol>
+<li>首先，对 $g$ 应用函子映射，得到 $\mathrm{Maybe}(g) : \mathrm{Maybe}(b) \to \mathrm{Maybe}(\mathrm{Maybe} (c))$。</li>
+<li>通过复合，我们得到 $\mathrm{Maybe}(g) \circ f : a \to \mathrm{Maybe}(\mathrm{Maybe} (c))$。<br>问题来了，我们得到的是<code>Maybe (Maybe c)</code>，但我们想要的是 <code>Maybe c</code></li>
+</ol>
+<p>Mathematically, 我们将 <code>Maybe</code> 看作一个自函子 $M: \text{Hask} \to \text{Hask}$。那其实我们其实就是需要一个自然变换：<br>$$\mu: M \circ M \Rightarrow M$$<br>这，就是 Monad</p>
+<h2 id="Monad-是对某种结构的抽象"><a href="#Monad-是对某种结构的抽象" class="headerlink" title="Monad 是对某种结构的抽象"></a>Monad 是对某种结构的抽象</h2><p>对应的编程里，我们发现编程中有一类的结构，他们都长成 <code>a -&gt; m b</code> 的样子的同时，我们还希望给他们做复合（想想之前的错误处理），所以，Monad 横空出场。它能够让我们轻松把 <code>a -&gt; m b</code> 和 <code>b -&gt; m c</code> 组合成 <code>a -&gt; m c</code>，从而实现之前我们就想要的函数复合的形式。</p>
+<p>很多 Haskell 的教程喜欢把 Functor 叫做盒子&#x2F;容器，虽然作为 数学人，我不太喜欢这个称呼，但是在帮助理解对代码的抽象上，这个称呼还是有道理的。简单地说，无论“盒子”还是“容器”，都是某种附加的东西。比如刚刚的错误处理，从一个正常值（<code>a</code>）出发我们可能得出正常的值也有非正常的值（<code>m b</code>），对于附加在上面的非正常值（<code>Nothing</code>），其实它的处理是标准化的（看看上面 go 的例子），所以没必要让程序员重复造这个“轮子的模具“——直接让编译器和数学搞定就好了。</p>
+<p>下面我们将要看到，这个”附加的东西“，可以是很多很精彩的东西。</p>
+<h1 id="常见的数学-Monad-实例"><a href="#常见的数学-Monad-实例" class="headerlink" title="常见的数学 Monad 实例"></a>常见的数学 Monad 实例</h1><h2 id="operatorname-Hom-R-函子之环境依赖"><a href="#operatorname-Hom-R-函子之环境依赖" class="headerlink" title="$\operatorname{Hom}(R,-)$ 函子之环境依赖"></a>$\operatorname{Hom}(R,-)$ 函子之环境依赖</h2><p>考虑映射 $\operatorname{Hom}(R, -)$。这是一个自函子 $A \mapsto \operatorname{Hom}(R,A)$. 我们可以很轻松的写出它的 Monad 结构。其中 $\mu$ 定义为：<br>$$
+\begin{align*}
+\operatorname{Hom}(R, \operatorname{Hom}(R, A)) &amp;\to \operatorname{Hom}(R, A) \\
+f &amp;\mapsto (r \mapsto f(r)(r))
+\end{align*}
+$$<br>这个自然变换本质上来自于 adjunction<br>$$
+\operatorname{Hom}(R,\operatorname{Hom}(R,A)) \cong \operatorname{Hom}(R\times R,A)
+$$</p>
+<p>然后我们再复合对角映射 $\Delta: R \to R \times R$ 。</p>
+<p>好，现在盯着这个定义看五分钟，你能想到什么编程场景？</p>
+<p>你把 $R$ 解释成 环境（环境变量，或者某些数据库，写死的常量，whatever），那么这个过程其实就是疯狂的把 $R$ 复制一份放到下一个函数的输入里。所以其实这就是包装了这样一个过程：每一次函数符合，编译器都默默的把”环境“（附加的东西）同时输入到下一个函数里，我们就实现了一个 environment dependent 的函数复合。</p>
+<p>因为每次都会从环境读取，这个 monad 就叫 Reader Monad</p>
+<h2 id="times-W-函子之日志记录"><a href="#times-W-函子之日志记录" class="headerlink" title="$-\times W$ 函子之日志记录"></a>$-\times W$ 函子之日志记录</h2><p>假如 $W$ 是一个 Monoid（幺半群），则 $A \mapsto A \times W$ 是 Monad。其 $\mu$ 变换利用了 $W$ 的乘法：$(a, w_1, w_2) \mapsto (a, w_1 \cdot w_2)$。</p>
+<p>这里的附加的东西就是一个有乘法的 <code>W</code>：每次函数复合，编译器都会默默把一些东西”乘“入这个额外的东西里。这很像什么——日志记录——因为日志其实可以看作是程序操作的并行的一个东西，同时日志记录又是一个 Monoid （比如 <code>String</code> 可以拼接起来）。</p>
+<p>因为往日志里写东西，所以这个 monad 就叫做 Writer Monad</p>
+<h2 id="Adjoint-Functor-复合之状态转换"><a href="#Adjoint-Functor-复合之状态转换" class="headerlink" title="Adjoint Functor 复合之状态转换"></a>Adjoint Functor 复合之状态转换</h2><p>考虑这样一个函子：$A \mapsto \text{Hom}(S, A \times S)$，它其实也是个 monad，上过小学的我们可以轻易地写出它地”乘法“：<br>$$
+\begin{align*}
+\operatorname{Hom}(S,\operatorname{Hom}(S,A\times S)\times S) &amp;\to \operatorname{Hom}(S,A\times S)\\
+f &amp;\mapsto ???
+\end{align*}
+$$<br>好吧，还是挺麻烦的。</p>
+<p>其实与其直接手搓，我们不妨从伴随函子的角度来理解它。考虑函子 $F &#x3D; (-) \times S$ 和 $G &#x3D; \operatorname{Hom}(S, -)$。这两个函子构成一对伴随函子 $F \dashv G$。这意味着存在一个伴随单位 (counit) 自然变换 $\mathrm{ev}: FG \Rightarrow \mathrm{id}$。具体来说，对于任意类型 $R$，$\mathrm{ev}(R): F(G(R)) \to R$ 将一个形如 $(f, s)$ 的元素映射到 $f(s)$，这本质上是在 $s$ 处对函数 $f$ 进行求值 (evaluate at $s$)。 Monad 的乘法 $\mu$ 可以通过伴随函子的复合来构造： $$GFGF &#x3D; G(FG)F \xrightarrow{G(\mathrm{ev})F} GF$$ 这正是我们需要的自然变换： $$ \begin{align*} \mu: \operatorname{Hom}(S, \operatorname{Hom}(S, A \times S) \times S) &amp;\to \operatorname{Hom}(S, A \times S) \\ f &amp;\mapsto (s \mapsto g(s&#39;) \text{ where } f(s) &#x3D; (g, s&#39;)) \end{align*} $$ 这里的 $f$ 是一个函数，它接受一个初始状态 $s \in S$，然后返回一个二元组 $(g, s&#39;)$。其中 $g$ 是一个“下一步”的函数（它也需要一个状态 $S$ 来产生 $A \times S$），而 $s&#39;$ 则是 $f$ 执行后产生的新状态。$\mu$ 的作用就是把这个嵌套的结构“压平”：对于给定的初始状态 $s$，我们先用 $f$ 得到 $(g, s&#39;)$，然后用这个新的状态 $s&#39;$ 去执行 $g$，最终得到一个 $A \times S$ 的结果。</p>
+<p>这里的”附加的东西“就是一个隐藏的状态<code>S</code>。所以这个 Monad 也叫 State Monad。最好的例子用来理解这个的其实是 <code>S = World</code>，也就是真实世界。而这个把 <code>S</code> 看作真实世界的 Monad 太特殊了，我们又给起了个新名字，叫做 IO Monad.</p>
+<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>Monad 不是为了解决“顺序执行”而发明的黑魔法。它是为了<strong>重新获得组合性</strong>。当我们将纯函数放入“带副作用的上下文”（如错误处理、环境读取）时，普通的复合失效了。Monad 提供的 $\mu$ (join) 操作，允许我们把嵌套的上下文“压平”，从而让计算能够像数学函数一样串联起来。</p>
+<p>“Why Transparent Functional”这个标题，其实想说的是函数式编程里那种“一览无余”的清晰感。在现实世界里，代码总会遇到各种“不纯”的麻烦，比如错误、状态变化。但 Monad 的出现，就是为了让我们在处理这些复杂情况时，依然能保持函数组合的优雅和可预测性。它就像一道透明的屏障，让“副作用”不再遮蔽代码的本质。</p>
+]]></content>
+      <categories>
+        <category>Computer Science</category>
+      </categories>
+      <tags>
+        <tag>Haskell</tag>
+        <tag>Functional Programming</tag>
+        <tag>Category Theory</tag>
+        <tag>Monad</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Why Transparent Functional (2): 类型系统与柯里-霍华德同构</title>
+    <url>/zh-CN/2026/04/08/wtf-2/</url>
+    <content><![CDATA[<p>这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。</p>
+<p>上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。</p>
+<span id="more"></span>
+
+<h3 id="柯里霍华德同构"><a href="#柯里霍华德同构" class="headerlink" title="柯里霍华德同构"></a>柯里霍华德同构</h3><p>这个同构一句话就能说完：程序逻辑与数学证明之间存在着本质的等价性：程序（Program）即证明（Proof），而程序的类型（Type）即它所证明的逻辑命题（Proposition）。</p>
+<p>这么说可能有些抽象，我们来举几个例子（in Haskell）。首先逻辑中的命题对应了 Haskell 的类型（Type），所以逻辑上的“和” and 就对应 Haskell 里两个 Type 做乘积 (tuple)</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">And</span> a b = (<span class="title">a</span>, <span class="title">b</span>)</span></span><br></pre></td></tr></table></figure>
+<p>逻辑上的“或” or 就对应两个 Type 做union</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Or</span> a b = a | b</span></span><br></pre></td></tr></table></figure>
+
+<p>逻辑蕴含（也就是 $A\to B$）就对应着从 Type A 到 Type B 的一个函数类型。这个逻辑蕴含成立 也就是 Type A -&gt; Type B 存在一个函数。</p>
+<p>比如小学数学告诉我们 $P \land Q \to P$ 为真 ($P,Q$ 同时为真一定能推出 $P$ 为真)，而这对应于</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">projection</span> :: <span class="type">And</span> a b -&gt; a</span><br><span class="line"><span class="title">projection</span> (x y) = x</span><br></pre></td></tr></table></figure>
+<p>也就是投射到第一个坐标</p>
+<p>但另一方面 $P\lor Q \to P$ 就不总是真的（$P,Q$ 有一为真不一定能推出 $P$ 为真），而这对应于</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">wtf</span> :: <span class="type">Or</span> a b -&gt; a</span><br><span class="line"><span class="title">wtf</span> ??????</span><br></pre></td></tr></table></figure>
+<p>写不出来。</p>
+<h3 id="一个好玩的例子"><a href="#一个好玩的例子" class="headerlink" title="一个好玩的例子"></a>一个好玩的例子</h3><p>刚刚我们看到，写下程序&#x3D;写下证明。但是写下程序还有一个很重要的东西——它得能跑，</p>
+<p>Codewars 上有这么一道题很有意思 <a href="https://www.codewars.com/kata/59db393bc1596bd2b700007f">A+B&#x3D;B+A?Prove it!</a>。简单来说，就是利用 Haskell 强大的类型系统，写出逻辑学里经典的从Peano 定义的加法出发证明加法交换。</p>
+<p>我们先来把需要的基本类型定义一下。</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Z</span></span></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">S</span> n</span></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Natural</span> :: * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">NumS</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Natural</span> (<span class="type">S</span> n)</span><br></pre></td></tr></table></figure>
+
+<p>这里使用了 GADTs，简言之就是让 Haskell 能够定义更细化的类型。比如以前 <code>1,2,3</code> 都是 <code>Int</code> 类型。现在我们可以定义 <code>1</code> 是 <code>Int1</code>， <code>2</code> 是 <code>Int2</code>， 等等。。。</p>
+<p>经过这样的定义，我们的 Church number 就分别是</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span> <span class="comment">-- 0</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumZ</span>) :: <span class="type">Natural</span> (<span class="type">S</span> <span class="type">Z</span>) <span class="comment">-- 1</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumS</span> (<span class="type">NumZ</span>)) :: <span class="type">Natural</span> (<span class="type">S</span> (<span class="type">S</span> <span class="type">Z</span>)) <span class="comment">-- 2</span></span><br></pre></td></tr></table></figure>
+
+<p>假如把 <code>Z</code> 看作 <code>x</code>, <code>S</code> 看作 <code>f</code>，这就是 WTF(1) 里面说的 Church number。但这次我们把它的类型也写到了 Haskell 里。</p>
+<p>假如我们要证明加法交换，我们就是要证明对于任意的 <code>m,n</code> 我们有 <code>m+n=n+m</code>。但是</p>
+<ul>
+<li><code>m</code> 的 type 是 <code>Natural (S (S (.... Z)))</code> 其中有 <code>m</code> 层括号</li>
+<li><code>n</code> 的 type 是 <code>Natural (S (S (.... Z)))</code> 其中有 <code>n</code> 层括号</li>
+</ul>
+<p>问题1：你怎么定义两个不同 type 的东西（值）相加？<br>问题2：你怎么定义两个不同 type 相加的东西的 type？</p>
+<p>显然作为一个证明，我们希望能够在问题 2 的回答里， encode 这两个 type 分别的信息，也就是说我们希望 <code>m+n</code> 的 type 能够代表 <code>m+n</code>（而不是 <code>Natural (S .... Z)</code> 其中有 <code>m+n</code> 层括号）。</p>
+<p>我们可以作如下定义</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- 定义一个 type 上的加法运算符 :+: （这个符号是可以自己选的）</span></span><br><span class="line"><span class="comment">-- 它的定义就是把两个类型连接起来</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> <span class="keyword">family</span> (:+:) (<span class="title">n</span> :: *) (<span class="title">m</span> :: *) :: *</span></span><br><span class="line"><span class="comment">-- Peano 加法公理之 0（的类型）+ 任何数（的类型） = 任何数（的类型）</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">Z</span> :+: m = m</span></span><br><span class="line"><span class="comment">-- Peano 加法公理之 n+1 （的类型） + m（的类型）= (n+m)（的类型）+1（的类型）</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">S</span> n :+: m = <span class="type">S</span> (<span class="title">n</span> :+: <span class="title">m</span>)</span></span><br></pre></td></tr></table></figure>
+
+<p>最后我们也要递归地定义两个类型相等</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Equal</span> :: * -&gt; * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">EqlZ</span> :: <span class="type">Equal</span> <span class="type">Z</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">EqlS</span> :: <span class="type">Equal</span> n m -&gt; <span class="type">Equal</span> (<span class="type">S</span> n) (<span class="type">S</span> m)</span><br></pre></td></tr></table></figure>
+
+<p>然后我们就可以写程（zheng）序（ming）了！</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- | For any n, n = n.</span></span><br><span class="line"><span class="title">reflexive</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Equal</span> n n</span><br><span class="line"><span class="title">reflexive</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">reflexive</span> (<span class="type">NumS</span> n) = <span class="type">EqlS</span> . reflexive $ n</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | if a = b, then b = a.</span></span><br><span class="line"><span class="title">symmetric</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b a</span><br><span class="line"><span class="title">symmetric</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">symmetric</span> (<span class="type">EqlS</span> x) = <span class="type">EqlS</span> . symmetric $ x</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | if a = b and b = c, then a = c.</span></span><br><span class="line"><span class="title">transitive</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b c -&gt; <span class="type">Equal</span> a c</span><br><span class="line"><span class="title">transitive</span> <span class="type">EqlZ</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">transitive</span> (<span class="type">EqlS</span> x) (<span class="type">EqlS</span> y) = <span class="type">EqlS</span> $ transitive x y</span><br><span class="line"></span><br><span class="line"><span class="comment">-- Prove a lemma about :+:</span></span><br><span class="line"><span class="comment">-- | a :+: S b = S a :+: b</span></span><br><span class="line"><span class="title">plusLemma</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: (<span class="type">S</span> b)) (<span class="type">S</span> (a :+: b))</span><br><span class="line"><span class="title">plusLemma</span> <span class="type">NumZ</span> b = <span class="type">EqlS</span> . reflexive $ b</span><br><span class="line"><span class="title">plusLemma</span> (<span class="type">NumS</span> a) b = <span class="type">EqlS</span> $ plusLemma a b</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | a + b = b + a</span></span><br><span class="line"><span class="title">plusCommutes</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: b) (b :+: a)</span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> (<span class="type">NumS</span> b) = <span class="type">EqlS</span> $ plusCommutes <span class="type">NumZ</span> b</span><br><span class="line"><span class="title">plusCommutes</span> a <span class="type">NumZ</span> = symmetric $ plusCommutes <span class="type">NumZ</span> a</span><br><span class="line"><span class="title">plusCommutes</span> a (<span class="type">NumS</span> b) = transitive (plusLemma a b) (<span class="type">EqlS</span> $ plusCommutes a b)</span><br></pre></td></tr></table></figure>
+
+<p>这段代码肯定不会是 Haskell 最好读的代码，但是！只要编译通过，根据 Curry - Howard Isomorphism， 我们就证明了 <code>a+b=b+a</code>。</p>
+<h2 id="三位一体"><a href="#三位一体" class="headerlink" title="三位一体"></a>三位一体</h2><p>其实上述的 Curry - Howard Isomorphism 里面，还有一个东西也可以加入，就是范畴论。简单来说就是以下三个领域之间的等价性：</p>
+<ol>
+<li>逻辑 (Logic)：命题与证明。</li>
+<li>计算 (Computation)：类型与程序（λ 演算）。</li>
+<li>范畴论 (Category Theory)：对象与态射。</li>
+</ol>
+<p>他们的对应关系是</p>
+<table>
+<thead>
+<tr>
+<th><strong>逻辑 (Logic)</strong></th>
+<th><strong>程序 (Computation&#x2F;Type Theory)</strong></th>
+<th><strong>范畴论 (Category Theory)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>命题 (Proposition)</strong></td>
+<td><strong>类型 (Type)</strong></td>
+<td><strong>对象 (Object)</strong></td>
+</tr>
+<tr>
+<td><strong>证明 (Proof)</strong></td>
+<td><strong>程序&#x2F;项 (Term)</strong></td>
+<td><strong>态射 (Morphism)</strong></td>
+</tr>
+<tr>
+<td>蕴含 ($A \Rightarrow B$)</td>
+<td>函数类型 ($A \to B$)</td>
+<td>指数对象 ($B^A$)</td>
+</tr>
+<tr>
+<td>联结 ($A \wedge B$)</td>
+<td>乘积类型 (Product&#x2F;Tuple)</td>
+<td>乘积 (Product $A \times B$)</td>
+</tr>
+<tr>
+<td>析取 ($A \vee B$)</td>
+<td>和类型 (Sum&#x2F;Either)</td>
+<td>余乘积 (Coproduct $A + B$)</td>
+</tr>
+<tr>
+<td>真值 ($\top$)</td>
+<td>单位类型 (Unit&#x2F;<code>()</code>)</td>
+<td>终端对象 (Terminal Object $1$)</td>
+</tr>
+<tr>
+<td>假值 ($\bot$)</td>
+<td>底类型 (Bottom&#x2F;<code>Void</code>)</td>
+<td>初始对象 (Initial Object $0$)</td>
+</tr>
+</tbody></table>
+<p>其实这里就可以理解为什么 Haskell 不允许变量，要求函数必须是所谓的”纯函数“。因为我们想要把 程序 和 态射 等同起来。而范畴论里的 morphism 是不可能有副作用的，不然态射的结合就没办法满足结合律了。</p>
+<h2 id="另一个好玩的例子"><a href="#另一个好玩的例子" class="headerlink" title="另一个好玩的例子"></a>另一个好玩的例子</h2><p>强行要求纯函数，又给了我们另一个很强大的武器——我们可以对函数进行“计算”。</p>
+<p>这里的计算不是说让计算机跑起来来具体的算出这个函数的结果，而是说，我们可以对组合出来的函数进行等价代换。</p>
+<p>一个例子就是假如对一个 List 做 <code>map f</code> 和 <code>map g</code>, i.e., <code>map f . map g</code>，其实等价于 <code>map (f . g)</code>。这一条计算背后的保证就是 <code>f,g</code> 都是纯函数，不存在副作用。</p>
+<p>一个更厉害一点的例子就是“计算 Kadane 算法”。具体来说，我们想要求一个给定数列 <code>[Int]</code> 的所有子列的和 （sum）里面最大的和。</p>
+<p>我们可以很 naive 的写出如下算法</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . segs</span><br></pre></td></tr></table></figure>
+<p>这里 <code>segs</code> 就是一个求一个数列所有子列的函数，具体实现是</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">segs</span> = concat . map tails . inits</span><br></pre></td></tr></table></figure>
+<p>稍稍解释一下</p>
+<ul>
+<li><code>inits [1, 2, 3] = [[], [1], [1,2], [1,2,3]]</code></li>
+<li><code>tails [1, 2] = [[1, 2], [2], []]</code></li>
+<li><code>concat :: [[a]] -&gt; [a]</code></li>
+</ul>
+<p>我们把 <code>segs</code> 代入回去</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . concat . map tails . inits</span><br></pre></td></tr></table></figure>
+<p>注意到 <code>concat</code> 就是脱去一层 <code>[]</code>，所以我们可以“以多加一层 <code>map</code>”为代价把 <code>map sum</code> 往右移动。</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . concat . map (map sum) . map tails . inits</span><br></pre></td></tr></table></figure>
+<p>同时考虑到</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- 把列表拍平了再求最大值 = 对每个子列求最大值再对产生的结果求最大值</span></span><br><span class="line"><span class="title">maximum</span> . concat = maximum . map maximum</span><br></pre></td></tr></table></figure>
+<p>所以</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> =  maximum . map maximum . map (map sum) . map tails . inits</span><br><span class="line"><span class="comment">--- 然后应用我们刚刚的观察 `map f . map g = map (f.g)`，我们有</span></span><br><span class="line"><span class="title">maxSubsequenceSum</span> =  maximum . map (maximum . map sum . tails) . inits</span><br></pre></td></tr></table></figure>
+
+<p>让我们把括号里的东西打开好好看看</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maximum</span> . map sum . tails</span><br></pre></td></tr></table></figure>
+<p>就是在看所有从当前位置加到结尾的序列里，最大的和是多少</p>
+<p>这个其实等价于如下函数</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">foldl</span> f <span class="number">0</span></span><br></pre></td></tr></table></figure>
+<p>其中 <code>f a b = if a &lt; 0 then b else a + b</code>。简单理解就是，假如对目前为止的和是个负数，那还不如直接扔了，算之后到结尾的和，这样一定更大；不然的话就接着把和算下去。</p>
+<p>所以我们有</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map (foldl f <span class="number">0</span>) . inits</span><br></pre></td></tr></table></figure>
+
+<p>剩下就是纯代数变换了 <code>map (foldl ...) . inits = scanl ...</code></p>
+<p>所以</p>
+<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . scanl f <span class="number">0</span> <span class="comment">-- 这就是 Kadane 算法</span></span><br></pre></td></tr></table></figure>
+
+<div class="note info"><p>这种推导叫做 BMF (Bird-Meertens Formalism) 。这是一种将程序逻辑转化为代数运算的理论框架，核心思想是像解代数方程一样，通过等式变换将“规格说明”推导为“高效算法”。它通过一系列严谨的数学定律（如融合定律、扫描引理等），消去计算过程中的冗余结构，让复杂的算法优化（如从 $O(n^2)$ 到 $O(n)$）变成纯粹的符号推导过程。</p></div>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>“写程序就是写证明”这件事，第一次知道的时候感觉 CPU 都烧了。不过真的看到 <code>A+B=B+A</code> 的证明是可以被写出来之后，慢慢也就理解了。</p>
+<p>“算法是可以被计算的时候”，又一次把我 CPU 干烧了。我看到了坚持纯函数可以让抽象的力量发挥多大的作用。虽然在计算 Kadane 算法的时候，中间的 <code>f</code> 还是需要一些思考的，但是其他的步骤，几乎就是纯粹的、‘无脑’的代数式变换。</p>
+<p>函数式真神奇！</p>
+]]></content>
+      <categories>
+        <category>Computer Science</category>
+      </categories>
+      <tags>
+        <tag>Logic</tag>
+        <tag>Haskell</tag>
+        <tag>Functional Programming</tag>
+        <tag>Type Theory</tag>
+        <tag>Category Theory</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Why Transparent Functional (1): Lambda 演算</title>
-    <url>/2026/03/30/wtf-1/</url>
+    <url>/zh-CN/2026/03/30/wtf-1/</url>
     <content><![CDATA[<p>不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的理解是 trivial 的，但这数学是如何影响 Haskell 本身的，才是我更想要知道的。</p>
 <p>同时这一路上也听说了不少东西：单子（Monad）、Y 组合子（Y Combinator）、$\lambda$ 演算（$\lambda$ Calculus）…. 等等等等，他们到底在干啥，他们之间又是什么关系？我一度非常困惑。现在 AI 来了，一下子我有了一个可以讨论的老师。终于是把我之前没搞明白的东西搞明白了，于是就想记录一下这些思考。我也没有什么特别的目标，这也不是一个教程，更像是一个笔记，或者说是一个碎碎念的日记。硬要说的话，希望可以把一些概念归属的层次，以及它们背后的直觉说清楚。</p>
 <p>这是我们 WTF 系列的第一期，我们先从 Lambda 演算说起。</p>
@@ -428,225 +1284,6 @@ $$<br>这就是 $m+n$ 的定义。同样地，很无聊的读者可以验证 $\m
         <tag>Haskell</tag>
         <tag>Functional Programming</tag>
         <tag>Lambda Calculus</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Why Transparent Functional (2): 类型系统与柯里-霍华德同构</title>
-    <url>/2026/04/08/wtf-2/</url>
-    <content><![CDATA[<p>这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。</p>
-<p>上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。</p>
-<span id="more"></span>
-
-<h3 id="柯里霍华德同构"><a href="#柯里霍华德同构" class="headerlink" title="柯里霍华德同构"></a>柯里霍华德同构</h3><p>这个同构一句话就能说完：程序逻辑与数学证明之间存在着本质的等价性：程序（Program）即证明（Proof），而程序的类型（Type）即它所证明的逻辑命题（Proposition）。</p>
-<p>这么说可能有些抽象，我们来举几个例子（in Haskell）。首先逻辑中的命题对应了 Haskell 的类型（Type），所以逻辑上的“和” and 就对应 Haskell 里两个 Type 做乘积 (tuple)</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">And</span> a b = (<span class="title">a</span>, <span class="title">b</span>)</span></span><br></pre></td></tr></table></figure>
-<p>逻辑上的“或” or 就对应两个 Type 做union</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Or</span> a b = a | b</span></span><br></pre></td></tr></table></figure>
-
-<p>逻辑蕴含（也就是 $A\to B$）就对应着从 Type A 到 Type B 的一个函数类型。这个逻辑蕴含成立 也就是 Type A -&gt; Type B 存在一个函数。</p>
-<p>比如小学数学告诉我们 $P \land Q \to P$ 为真 ($P,Q$ 同时为真一定能推出 $P$ 为真)，而这对应于</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">projection</span> :: <span class="type">And</span> a b -&gt; a</span><br><span class="line"><span class="title">projection</span> (x y) = x</span><br></pre></td></tr></table></figure>
-<p>也就是投射到第一个坐标</p>
-<p>但另一方面 $P\lor Q \to P$ 就不总是真的（$P,Q$ 有一为真不一定能推出 $P$ 为真），而这对应于</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">wtf</span> :: <span class="type">Or</span> a b -&gt; a</span><br><span class="line"><span class="title">wtf</span> ??????</span><br></pre></td></tr></table></figure>
-<p>写不出来。</p>
-<h3 id="一个好玩的例子"><a href="#一个好玩的例子" class="headerlink" title="一个好玩的例子"></a>一个好玩的例子</h3><p>刚刚我们看到，写下程序&#x3D;写下证明。但是写下程序还有一个很重要的东西——它得能跑，</p>
-<p>Codewars 上有这么一道题很有意思 <a href="https://www.codewars.com/kata/59db393bc1596bd2b700007f">A+B&#x3D;B+A?Prove it!</a>。简单来说，就是利用 Haskell 强大的类型系统，写出逻辑学里经典的从Peano 定义的加法出发证明加法交换。</p>
-<p>我们先来把需要的基本类型定义一下。</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Z</span></span></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">S</span> n</span></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Natural</span> :: * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">NumS</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Natural</span> (<span class="type">S</span> n)</span><br></pre></td></tr></table></figure>
-
-<p>这里使用了 GADTs，简言之就是让 Haskell 能够定义更细化的类型。比如以前 <code>1,2,3</code> 都是 <code>Int</code> 类型。现在我们可以定义 <code>1</code> 是 <code>Int1</code>， <code>2</code> 是 <code>Int2</code>， 等等。。。</p>
-<p>经过这样的定义，我们的 Church number 就分别是</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span> <span class="comment">-- 0</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumZ</span>) :: <span class="type">Natural</span> (<span class="type">S</span> <span class="type">Z</span>) <span class="comment">-- 1</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumS</span> (<span class="type">NumZ</span>)) :: <span class="type">Natural</span> (<span class="type">S</span> (<span class="type">S</span> <span class="type">Z</span>)) <span class="comment">-- 2</span></span><br></pre></td></tr></table></figure>
-
-<p>假如把 <code>Z</code> 看作 <code>x</code>, <code>S</code> 看作 <code>f</code>，这就是 WTF(1) 里面说的 Church number。但这次我们把它的类型也写到了 Haskell 里。</p>
-<p>假如我们要证明加法交换，我们就是要证明对于任意的 <code>m,n</code> 我们有 <code>m+n=n+m</code>。但是</p>
-<ul>
-<li><code>m</code> 的 type 是 <code>Natural (S (S (.... Z)))</code> 其中有 <code>m</code> 层括号</li>
-<li><code>n</code> 的 type 是 <code>Natural (S (S (.... Z)))</code> 其中有 <code>n</code> 层括号</li>
-</ul>
-<p>问题1：你怎么定义两个不同 type 的东西（值）相加？<br>问题2：你怎么定义两个不同 type 相加的东西的 type？</p>
-<p>显然作为一个证明，我们希望能够在问题 2 的回答里， encode 这两个 type 分别的信息，也就是说我们希望 <code>m+n</code> 的 type 能够代表 <code>m+n</code>（而不是 <code>Natural (S .... Z)</code> 其中有 <code>m+n</code> 层括号）。</p>
-<p>我们可以作如下定义</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- 定义一个 type 上的加法运算符 :+: （这个符号是可以自己选的）</span></span><br><span class="line"><span class="comment">-- 它的定义就是把两个类型连接起来</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> <span class="keyword">family</span> (:+:) (<span class="title">n</span> :: *) (<span class="title">m</span> :: *) :: *</span></span><br><span class="line"><span class="comment">-- Peano 加法公理之 0（的类型）+ 任何数（的类型） = 任何数（的类型）</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">Z</span> :+: m = m</span></span><br><span class="line"><span class="comment">-- Peano 加法公理之 n+1 （的类型） + m（的类型）= (n+m)（的类型）+1（的类型）</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">S</span> n :+: m = <span class="type">S</span> (<span class="title">n</span> :+: <span class="title">m</span>)</span></span><br></pre></td></tr></table></figure>
-
-<p>最后我们也要递归地定义两个类型相等</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Equal</span> :: * -&gt; * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">EqlZ</span> :: <span class="type">Equal</span> <span class="type">Z</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">EqlS</span> :: <span class="type">Equal</span> n m -&gt; <span class="type">Equal</span> (<span class="type">S</span> n) (<span class="type">S</span> m)</span><br></pre></td></tr></table></figure>
-
-<p>然后我们就可以写程（zheng）序（ming）了！</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- | For any n, n = n.</span></span><br><span class="line"><span class="title">reflexive</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Equal</span> n n</span><br><span class="line"><span class="title">reflexive</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">reflexive</span> (<span class="type">NumS</span> n) = <span class="type">EqlS</span> . reflexive $ n</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | if a = b, then b = a.</span></span><br><span class="line"><span class="title">symmetric</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b a</span><br><span class="line"><span class="title">symmetric</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">symmetric</span> (<span class="type">EqlS</span> x) = <span class="type">EqlS</span> . symmetric $ x</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | if a = b and b = c, then a = c.</span></span><br><span class="line"><span class="title">transitive</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b c -&gt; <span class="type">Equal</span> a c</span><br><span class="line"><span class="title">transitive</span> <span class="type">EqlZ</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">transitive</span> (<span class="type">EqlS</span> x) (<span class="type">EqlS</span> y) = <span class="type">EqlS</span> $ transitive x y</span><br><span class="line"></span><br><span class="line"><span class="comment">-- Prove a lemma about :+:</span></span><br><span class="line"><span class="comment">-- | a :+: S b = S a :+: b</span></span><br><span class="line"><span class="title">plusLemma</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: (<span class="type">S</span> b)) (<span class="type">S</span> (a :+: b))</span><br><span class="line"><span class="title">plusLemma</span> <span class="type">NumZ</span> b = <span class="type">EqlS</span> . reflexive $ b</span><br><span class="line"><span class="title">plusLemma</span> (<span class="type">NumS</span> a) b = <span class="type">EqlS</span> $ plusLemma a b</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | a + b = b + a</span></span><br><span class="line"><span class="title">plusCommutes</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: b) (b :+: a)</span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> (<span class="type">NumS</span> b) = <span class="type">EqlS</span> $ plusCommutes <span class="type">NumZ</span> b</span><br><span class="line"><span class="title">plusCommutes</span> a <span class="type">NumZ</span> = symmetric $ plusCommutes <span class="type">NumZ</span> a</span><br><span class="line"><span class="title">plusCommutes</span> a (<span class="type">NumS</span> b) = transitive (plusLemma a b) (<span class="type">EqlS</span> $ plusCommutes a b)</span><br></pre></td></tr></table></figure>
-
-<p>这段代码肯定不会是 Haskell 最好读的代码，但是！只要编译通过，根据 Curry - Howard Isomorphism， 我们就证明了 <code>a+b=b+a</code>。</p>
-<h2 id="三位一体"><a href="#三位一体" class="headerlink" title="三位一体"></a>三位一体</h2><p>其实上述的 Curry - Howard Isomorphism 里面，还有一个东西也可以加入，就是范畴论。简单来说就是以下三个领域之间的等价性：</p>
-<ol>
-<li>逻辑 (Logic)：命题与证明。</li>
-<li>计算 (Computation)：类型与程序（λ 演算）。</li>
-<li>范畴论 (Category Theory)：对象与态射。</li>
-</ol>
-<p>他们的对应关系是</p>
-<table>
-<thead>
-<tr>
-<th><strong>逻辑 (Logic)</strong></th>
-<th><strong>程序 (Computation&#x2F;Type Theory)</strong></th>
-<th><strong>范畴论 (Category Theory)</strong></th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>命题 (Proposition)</strong></td>
-<td><strong>类型 (Type)</strong></td>
-<td><strong>对象 (Object)</strong></td>
-</tr>
-<tr>
-<td><strong>证明 (Proof)</strong></td>
-<td><strong>程序&#x2F;项 (Term)</strong></td>
-<td><strong>态射 (Morphism)</strong></td>
-</tr>
-<tr>
-<td>蕴含 ($A \Rightarrow B$)</td>
-<td>函数类型 ($A \to B$)</td>
-<td>指数对象 ($B^A$)</td>
-</tr>
-<tr>
-<td>联结 ($A \wedge B$)</td>
-<td>乘积类型 (Product&#x2F;Tuple)</td>
-<td>乘积 (Product $A \times B$)</td>
-</tr>
-<tr>
-<td>析取 ($A \vee B$)</td>
-<td>和类型 (Sum&#x2F;Either)</td>
-<td>余乘积 (Coproduct $A + B$)</td>
-</tr>
-<tr>
-<td>真值 ($\top$)</td>
-<td>单位类型 (Unit&#x2F;<code>()</code>)</td>
-<td>终端对象 (Terminal Object $1$)</td>
-</tr>
-<tr>
-<td>假值 ($\bot$)</td>
-<td>底类型 (Bottom&#x2F;<code>Void</code>)</td>
-<td>初始对象 (Initial Object $0$)</td>
-</tr>
-</tbody></table>
-<p>其实这里就可以理解为什么 Haskell 不允许变量，要求函数必须是所谓的”纯函数“。因为我们想要把 程序 和 态射 等同起来。而范畴论里的 morphism 是不可能有副作用的，不然态射的结合就没办法满足结合律了。</p>
-<h2 id="另一个好玩的例子"><a href="#另一个好玩的例子" class="headerlink" title="另一个好玩的例子"></a>另一个好玩的例子</h2><p>强行要求纯函数，又给了我们另一个很强大的武器——我们可以对函数进行“计算”。</p>
-<p>这里的计算不是说让计算机跑起来来具体的算出这个函数的结果，而是说，我们可以对组合出来的函数进行等价代换。</p>
-<p>一个例子就是假如对一个 List 做 <code>map f</code> 和 <code>map g</code>, i.e., <code>map f . map g</code>，其实等价于 <code>map (f . g)</code>。这一条计算背后的保证就是 <code>f,g</code> 都是纯函数，不存在副作用。</p>
-<p>一个更厉害一点的例子就是“计算 Kadane 算法”。具体来说，我们想要求一个给定数列 <code>[Int]</code> 的所有子列的和 （sum）里面最大的和。</p>
-<p>我们可以很 naive 的写出如下算法</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . segs</span><br></pre></td></tr></table></figure>
-<p>这里 <code>segs</code> 就是一个求一个数列所有子列的函数，具体实现是</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">segs</span> = concat . map tails . inits</span><br></pre></td></tr></table></figure>
-<p>稍稍解释一下</p>
-<ul>
-<li><code>inits [1, 2, 3] = [[], [1], [1,2], [1,2,3]]</code></li>
-<li><code>tails [1, 2] = [[1, 2], [2], []]</code></li>
-<li><code>concat :: [[a]] -&gt; [a]</code></li>
-</ul>
-<p>我们把 <code>segs</code> 代入回去</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . concat . map tails . inits</span><br></pre></td></tr></table></figure>
-<p>注意到 <code>concat</code> 就是脱去一层 <code>[]</code>，所以我们可以“以多加一层 <code>map</code>”为代价把 <code>map sum</code> 往右移动。</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . concat . map (map sum) . map tails . inits</span><br></pre></td></tr></table></figure>
-<p>同时考虑到</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="comment">-- 把列表拍平了再求最大值 = 对每个子列求最大值再对产生的结果求最大值</span></span><br><span class="line"><span class="title">maximum</span> . concat = maximum . map maximum</span><br></pre></td></tr></table></figure>
-<p>所以</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> =  maximum . map maximum . map (map sum) . map tails . inits</span><br><span class="line"><span class="comment">--- 然后应用我们刚刚的观察 `map f . map g = map (f.g)`，我们有</span></span><br><span class="line"><span class="title">maxSubsequenceSum</span> =  maximum . map (maximum . map sum . tails) . inits</span><br></pre></td></tr></table></figure>
-
-<p>让我们把括号里的东西打开好好看看</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maximum</span> . map sum . tails</span><br></pre></td></tr></table></figure>
-<p>就是在看所有从当前位置加到结尾的序列里，最大的和是多少</p>
-<p>这个其实等价于如下函数</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">foldl</span> f <span class="number">0</span></span><br></pre></td></tr></table></figure>
-<p>其中 <code>f a b = if a &lt; 0 then b else a + b</code>。简单理解就是，假如对目前为止的和是个负数，那还不如直接扔了，算之后到结尾的和，这样一定更大；不然的话就接着把和算下去。</p>
-<p>所以我们有</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map (foldl f <span class="number">0</span>) . inits</span><br></pre></td></tr></table></figure>
-
-<p>剩下就是纯代数变换了 <code>map (foldl ...) . inits = scanl ...</code></p>
-<p>所以</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . scanl f <span class="number">0</span> <span class="comment">-- 这就是 Kadane 算法</span></span><br></pre></td></tr></table></figure>
-
-<div class="note info"><p>这种推导叫做 BMF (Bird-Meertens Formalism) 。这是一种将程序逻辑转化为代数运算的理论框架，核心思想是像解代数方程一样，通过等式变换将“规格说明”推导为“高效算法”。它通过一系列严谨的数学定律（如融合定律、扫描引理等），消去计算过程中的冗余结构，让复杂的算法优化（如从 $O(n^2)$ 到 $O(n)$）变成纯粹的符号推导过程。</p></div>
-<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>“写程序就是写证明”这件事，第一次知道的时候感觉 CPU 都烧了。不过真的看到 <code>A+B=B+A</code> 的证明是可以被写出来之后，慢慢也就理解了。</p>
-<p>“算法是可以被计算的时候”，又一次把我 CPU 干烧了。我看到了坚持纯函数可以让抽象的力量发挥多大的作用。虽然在计算 Kadane 算法的时候，中间的 <code>f</code> 还是需要一些思考的，但是其他的步骤，几乎就是纯粹的、‘无脑’的代数式变换。</p>
-<p>函数式真神奇！</p>
-]]></content>
-      <categories>
-        <category>Computer Science</category>
-      </categories>
-      <tags>
-        <tag>Logic</tag>
-        <tag>Haskell</tag>
-        <tag>Functional Programming</tag>
-        <tag>Type Theory</tag>
-        <tag>Category Theory</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Why Transparent Functional (3): 范畴论与 Monad</title>
-    <url>/2026/04/21/wtf-3/</url>
-    <content><![CDATA[<p>对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 <strong>Hask</strong>：</p>
-<ul>
-<li><strong>对象 (Objects)</strong>：Haskell 中的数据类型（如 <code>Int</code>, <code>String</code>, <code>Bool</code>）。</li>
-<li><strong>态射 (Morphisms)</strong>：Haskell 中的纯函数（如 <code>f :: Int -&gt; Bool</code>）。</li>
-<li><strong>组合</strong>：函数的复合 $f \circ g$ 满足结合律，且存在单位元（<code>id</code>）。</li>
-</ul>
-<p>在纯粹的数学世界里，函数是静态的映射。但在现实编程中，我们经常遇到的一件事情是：计算可能会失败。比如你想要读取的文件不存在（或者没有权限访问），你想除以的东西其实是0，你想追求的女生——其实是男生。</p>
-<span id="more"></span>
-
-<h1 id="Monad-是对结构的抽象"><a href="#Monad-是对结构的抽象" class="headerlink" title="Monad 是对结构的抽象"></a>Monad 是对结构的抽象</h1><h2 id="从错误处理说起"><a href="#从错误处理说起" class="headerlink" title="从错误处理说起"></a>从错误处理说起</h2><p>假设我们有一连串逻辑，每一步都可能报错。在 Go 中， <code>if err != nil</code> 魔咒相信大家都很熟悉了。</p>
-<figure class="highlight go"><table><tr><td class="code"><pre><span class="line">a, err := Step1()</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">b, err := Step2(a)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">c, err := Step3(b)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br></pre></td></tr></table></figure>
-
-<p>这种写法虽然直观，但它打破了函数的<strong>组合性</strong>。从数学家 （或者说，范畴论）的角度看，我们原本希望组合：<br>$$f: A \to B, \quad g: B \to C$$<br>但实际上我们面对的是：<br>$$f: A \to B \cup \{\text{Error}\}, \quad g: B \to C \cup \{\text{Error}\}$$<br>由于 $g$ 的定义域是 $B$ 而非 $B \cup \{\text{Error}\}$，你无法直接通过 $g \circ f$ 得到 $A \to C \cup \{\text{Error}\}$。</p>
-<h3 id="Maybe：错误的代数表示"><a href="#Maybe：错误的代数表示" class="headerlink" title="Maybe：错误的代数表示"></a>Maybe：错误的代数表示</h3><p>在 Haskell 中，我们用 <code>Maybe</code> 类型来捕捉这种“可能失败”的状态：</p>
-<figure class="highlight haskell"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Maybe</span> a = <span class="type">Just</span> a | <span class="type">Nothing</span></span></span><br></pre></td></tr></table></figure>
-
-<p>现在，我们的函数签名变成了：</p>
-<ul>
-<li><code>f :: a -&gt; Maybe b</code></li>
-<li><code>g :: b -&gt; Maybe c</code><br>我们的目标是：如何组合这些箭头呢？<br>如果你想组合 <code>f :: a -&gt; Maybe b</code> 和 <code>g :: b -&gt; Maybe c</code>：</li>
-</ul>
-<ol>
-<li>首先，对 $g$ 应用函子映射，得到 $\mathrm{Maybe}(g) : \mathrm{Maybe}(b) \to \mathrm{Maybe}(\mathrm{Maybe} (c))$。</li>
-<li>通过复合，我们得到 $\mathrm{Maybe}(g) \circ f : a \to \mathrm{Maybe}(\mathrm{Maybe} (c))$。<br>问题来了，我们得到的是<code>Maybe (Maybe c)</code>，但我们想要的是 <code>Maybe c</code></li>
-</ol>
-<p>Mathematically, 我们将 <code>Maybe</code> 看作一个自函子 $M: \text{Hask} \to \text{Hask}$。那其实我们其实就是需要一个自然变换：<br>$$\mu: M \circ M \Rightarrow M$$<br>这，就是 Monad</p>
-<h2 id="Monad-是对某种结构的抽象"><a href="#Monad-是对某种结构的抽象" class="headerlink" title="Monad 是对某种结构的抽象"></a>Monad 是对某种结构的抽象</h2><p>对应的编程里，我们发现编程中有一类的结构，他们都长成 <code>a -&gt; m b</code> 的样子的同时，我们还希望给他们做复合（想想之前的错误处理），所以，Monad 横空出场。它能够让我们轻松把 <code>a -&gt; m b</code> 和 <code>b -&gt; m c</code> 组合成 <code>a -&gt; m c</code>，从而实现之前我们就想要的函数复合的形式。</p>
-<p>很多 Haskell 的教程喜欢把 Functor 叫做盒子&#x2F;容器，虽然作为 数学人，我不太喜欢这个称呼，但是在帮助理解对代码的抽象上，这个称呼还是有道理的。简单地说，无论“盒子”还是“容器”，都是某种附加的东西。比如刚刚的错误处理，从一个正常值（<code>a</code>）出发我们可能得出正常的值也有非正常的值（<code>m b</code>），对于附加在上面的非正常值（<code>Nothing</code>），其实它的处理是标准化的（看看上面 go 的例子），所以没必要让程序员重复造这个“轮子的模具“——直接让编译器和数学搞定就好了。</p>
-<p>下面我们将要看到，这个”附加的东西“，可以是很多很精彩的东西。</p>
-<h1 id="常见的数学-Monad-实例"><a href="#常见的数学-Monad-实例" class="headerlink" title="常见的数学 Monad 实例"></a>常见的数学 Monad 实例</h1><h2 id="operatorname-Hom-R-函子之环境依赖"><a href="#operatorname-Hom-R-函子之环境依赖" class="headerlink" title="$\operatorname{Hom}(R,-)$ 函子之环境依赖"></a>$\operatorname{Hom}(R,-)$ 函子之环境依赖</h2><p>考虑映射 $\operatorname{Hom}(R, -)$。这是一个自函子 $A \mapsto \operatorname{Hom}(R,A)$. 我们可以很轻松的写出它的 Monad 结构。其中 $\mu$ 定义为：<br>$$
-\begin{align*}
-\operatorname{Hom}(R, \operatorname{Hom}(R, A)) &amp;\to \operatorname{Hom}(R, A) \\
-f &amp;\mapsto (r \mapsto f(r)(r))
-\end{align*}
-$$<br>这个自然变换本质上来自于 adjunction<br>$$
-\operatorname{Hom}(R,\operatorname{Hom}(R,A)) \cong \operatorname{Hom}(R\times R,A)
-$$</p>
-<p>然后我们再复合对角映射 $\Delta: R \to R \times R$ 。</p>
-<p>好，现在盯着这个定义看五分钟，你能想到什么编程场景？</p>
-<p>你把 $R$ 解释成 环境（环境变量，或者某些数据库，写死的常量，whatever），那么这个过程其实就是疯狂的把 $R$ 复制一份放到下一个函数的输入里。所以其实这就是包装了这样一个过程：每一次函数符合，编译器都默默的把”环境“（附加的东西）同时输入到下一个函数里，我们就实现了一个 environment dependent 的函数复合。</p>
-<p>因为每次都会从环境读取，这个 monad 就叫 Reader Monad</p>
-<h2 id="times-W-函子之日志记录"><a href="#times-W-函子之日志记录" class="headerlink" title="$-\times W$ 函子之日志记录"></a>$-\times W$ 函子之日志记录</h2><p>假如 $W$ 是一个 Monoid（幺半群），则 $A \mapsto A \times W$ 是 Monad。其 $\mu$ 变换利用了 $W$ 的乘法：$(a, w_1, w_2) \mapsto (a, w_1 \cdot w_2)$。</p>
-<p>这里的附加的东西就是一个有乘法的 <code>W</code>：每次函数复合，编译器都会默默把一些东西”乘“入这个额外的东西里。这很像什么——日志记录——因为日志其实可以看作是程序操作的并行的一个东西，同时日志记录又是一个 Monoid （比如 <code>String</code> 可以拼接起来）。</p>
-<p>因为往日志里写东西，所以这个 monad 就叫做 Writer Monad</p>
-<h2 id="Adjoint-Functor-复合之状态转换"><a href="#Adjoint-Functor-复合之状态转换" class="headerlink" title="Adjoint Functor 复合之状态转换"></a>Adjoint Functor 复合之状态转换</h2><p>考虑这样一个函子：$A \mapsto \text{Hom}(S, A \times S)$，它其实也是个 monad，上过小学的我们可以轻易地写出它地”乘法“：<br>$$
-\begin{align*}
-\operatorname{Hom}(S,\operatorname{Hom}(S,A\times S)\times S) &amp;\to \operatorname{Hom}(S,A\times S)\\
-f &amp;\mapsto ???
-\end{align*}
-$$<br>好吧，还是挺麻烦的。</p>
-<p>其实与其直接手搓，我们不妨从伴随函子的角度来理解它。考虑函子 $F &#x3D; (-) \times S$ 和 $G &#x3D; \operatorname{Hom}(S, -)$。这两个函子构成一对伴随函子 $F \dashv G$。这意味着存在一个伴随单位 (counit) 自然变换 $\mathrm{ev}: FG \Rightarrow \mathrm{id}$。具体来说，对于任意类型 $R$，$\mathrm{ev}(R): F(G(R)) \to R$ 将一个形如 $(f, s)$ 的元素映射到 $f(s)$，这本质上是在 $s$ 处对函数 $f$ 进行求值 (evaluate at $s$)。 Monad 的乘法 $\mu$ 可以通过伴随函子的复合来构造： $$GFGF &#x3D; G(FG)F \xrightarrow{G(\mathrm{ev})F} GF$$ 这正是我们需要的自然变换： $$ \begin{align*} \mu: \operatorname{Hom}(S, \operatorname{Hom}(S, A \times S) \times S) &amp;\to \operatorname{Hom}(S, A \times S) \\ f &amp;\mapsto (s \mapsto g(s&#39;) \text{ where } f(s) &#x3D; (g, s&#39;)) \end{align*} $$ 这里的 $f$ 是一个函数，它接受一个初始状态 $s \in S$，然后返回一个二元组 $(g, s&#39;)$。其中 $g$ 是一个“下一步”的函数（它也需要一个状态 $S$ 来产生 $A \times S$），而 $s&#39;$ 则是 $f$ 执行后产生的新状态。$\mu$ 的作用就是把这个嵌套的结构“压平”：对于给定的初始状态 $s$，我们先用 $f$ 得到 $(g, s&#39;)$，然后用这个新的状态 $s&#39;$ 去执行 $g$，最终得到一个 $A \times S$ 的结果。</p>
-<p>这里的”附加的东西“就是一个隐藏的状态<code>S</code>。所以这个 Monad 也叫 State Monad。最好的例子用来理解这个的其实是 <code>S = World</code>，也就是真实世界。而这个把 <code>S</code> 看作真实世界的 Monad 太特殊了，我们又给起了个新名字，叫做 IO Monad.</p>
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>Monad 不是为了解决“顺序执行”而发明的黑魔法。它是为了<strong>重新获得组合性</strong>。当我们将纯函数放入“带副作用的上下文”（如错误处理、环境读取）时，普通的复合失效了。Monad 提供的 $\mu$ (join) 操作，允许我们把嵌套的上下文“压平”，从而让计算能够像数学函数一样串联起来。</p>
-<p>“Why Transparent Functional”这个标题，其实想说的是函数式编程里那种“一览无余”的清晰感。在现实世界里，代码总会遇到各种“不纯”的麻烦，比如错误、状态变化。但 Monad 的出现，就是为了让我们在处理这些复杂情况时，依然能保持函数组合的优雅和可预测性。它就像一道透明的屏障，让“副作用”不再遮蔽代码的本质。</p>
-]]></content>
-      <categories>
-        <category>Computer Science</category>
-      </categories>
-      <tags>
-        <tag>Haskell</tag>
-        <tag>Functional Programming</tag>
-        <tag>Category Theory</tag>
-        <tag>Monad</tag>
       </tags>
   </entry>
 </search>

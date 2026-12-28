@@ -19,12 +19,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 Hask：  对象 (Objects)：Haskell 中的数据类型（如 Int, String, Bool）。 态射 (Morphisms)：Haskell 中的纯函数（如 f :: Int -&gt; Bool）。 组合：函数的复合 $f \circ g$ 满足结合律，且存在单位元（id）。  在纯粹的数学世界里，函数是静">
+    <meta name="description" content="To anyone comfortable with mathematics, Haskell’s type system looks immediately like a category Hask:  Objects: Haskell types (Int, String, Bool, …). Morphisms: Pure functions between types (f :: Int">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Why Transparent Functional (3): 范畴论与 Monad">
+<meta property="og:title" content="Why Transparent Functional (3): Category Theory and Monads">
 <meta property="og:url" content="https://zeromath.github.io/2026/04/21/wtf-3/index.html">
 <meta property="og:site_name" content="ZeroMath">
-<meta property="og:description" content="对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 Hask：  对象 (Objects)：Haskell 中的数据类型（如 Int, String, Bool）。 态射 (Morphisms)：Haskell 中的纯函数（如 f :: Int -&gt; Bool）。 组合：函数的复合 $f \circ g$ 满足结合律，且存在单位元（id）。  在纯粹的数学世界里，函数是静">
+<meta property="og:description" content="To anyone comfortable with mathematics, Haskell’s type system looks immediately like a category Hask:  Objects: Haskell types (Int, String, Bool, …). Morphisms: Pure functions between types (f :: Int">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-04-21T04:45:46.000Z">
 <meta property="article:modified_time" content="2026-04-21T04:45:46.000Z">
@@ -39,10 +39,10 @@
 <link rel="canonical" href="https://zeromath.github.io/2026/04/21/wtf-3/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/21/wtf-3/","path":"2026/04/21/wtf-3/","title":"Why Transparent Functional (3): 范畴论与 Monad"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/21/wtf-3/","path":"2026/04/21/wtf-3/","title":"Why Transparent Functional (3): Category Theory and Monads"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Why Transparent Functional (3): 范畴论与 Monad | ZeroMath</title>
+<title>Why Transparent Functional (3): Category Theory and Monads | ZeroMath</title>
   
 
 
@@ -76,6 +76,9 @@
 
 
 
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2026/04/21/wtf-3/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2026/04/21/wtf-3/">
+  
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
@@ -142,6 +145,12 @@
     </div>
   </div></template>
 
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2026/04/21/wtf-3/" class="active-lang">English</a><span>·</span>
+        <a href="/zh-CN/2026/04/21/wtf-3/" class="">简体中文</a>
+    </div>
+  
 </header>
         
   
@@ -160,7 +169,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Monad-%E6%98%AF%E5%AF%B9%E7%BB%93%E6%9E%84%E7%9A%84%E6%8A%BD%E8%B1%A1"><span class="nav-number">1.</span> <span class="nav-text">Monad 是对结构的抽象</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86%E8%AF%B4%E8%B5%B7"><span class="nav-number">1.1.</span> <span class="nav-text">从错误处理说起</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Maybe%EF%BC%9A%E9%94%99%E8%AF%AF%E7%9A%84%E4%BB%A3%E6%95%B0%E8%A1%A8%E7%A4%BA"><span class="nav-number">1.1.1.</span> <span class="nav-text">Maybe：错误的代数表示</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Monad-%E6%98%AF%E5%AF%B9%E6%9F%90%E7%A7%8D%E7%BB%93%E6%9E%84%E7%9A%84%E6%8A%BD%E8%B1%A1"><span class="nav-number">1.2.</span> <span class="nav-text">Monad 是对某种结构的抽象</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E7%9A%84%E6%95%B0%E5%AD%A6-Monad-%E5%AE%9E%E4%BE%8B"><span class="nav-number">2.</span> <span class="nav-text">常见的数学 Monad 实例</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#operatorname-Hom-R-%E5%87%BD%E5%AD%90%E4%B9%8B%E7%8E%AF%E5%A2%83%E4%BE%9D%E8%B5%96"><span class="nav-number">2.1.</span> <span class="nav-text">$\operatorname{Hom}(R,-)$ 函子之环境依赖</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#times-W-%E5%87%BD%E5%AD%90%E4%B9%8B%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95"><span class="nav-number">2.2.</span> <span class="nav-text">$-\times W$ 函子之日志记录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Adjoint-Functor-%E5%A4%8D%E5%90%88%E4%B9%8B%E7%8A%B6%E6%80%81%E8%BD%AC%E6%8D%A2"><span class="nav-number">2.3.</span> <span class="nav-text">Adjoint Functor 复合之状态转换</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">2.3.1.</span> <span class="nav-text">总结</span></a></li></ol></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Monads-Abstract-Computational-Structure"><span class="nav-number">1.</span> <span class="nav-text">Monads Abstract Computational Structure</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Starting-from-Error-Handling"><span class="nav-number">1.1.</span> <span class="nav-text">Starting from Error Handling</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Maybe-Making-Failure-Algebraic"><span class="nav-number">1.1.1.</span> <span class="nav-text">Maybe: Making Failure Algebraic</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Monads-Factor-Out-Boilerplate-Plumbing"><span class="nav-number">1.2.</span> <span class="nav-text">Monads Factor Out Boilerplate Plumbing</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Classic-Mathematical-Monads-in-Code"><span class="nav-number">2.</span> <span class="nav-text">Classic Mathematical Monads in Code</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-The-operatorname-Hom-R-Functor-Environment-Dependency-Reader"><span class="nav-number">2.1.</span> <span class="nav-text">1. The $\operatorname{Hom}(R, -)$ Functor: Environment Dependency (Reader)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-The-times-W-Functor-Structured-Logging-Writer"><span class="nav-number">2.2.</span> <span class="nav-text">2. The $(-) \times W$ Functor: Structured Logging (Writer)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-Adjoint-Functor-Composition-Mutable-State-State-IO"><span class="nav-number">2.3.</span> <span class="nav-text">3. Adjoint Functor Composition: Mutable State (State &amp; IO)</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Summary"><span class="nav-number">2.3.1.</span> <span class="nav-text">Summary</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -224,12 +233,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Why Transparent Functional (3): 范畴论与 Monad | ZeroMath">
+      <meta itemprop="name" content="Why Transparent Functional (3): Category Theory and Monads | ZeroMath">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Why Transparent Functional (3): 范畴论与 Monad
+          Why Transparent Functional (3): Category Theory and Monads
         </h1>
 
         <div class="post-meta-container">
@@ -261,60 +270,70 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 <strong>Hask</strong>：</p>
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2026/04/21/wtf-3/" class="current">English</a><span>|</span>
+          <a href="/zh-CN/2026/04/21/wtf-3/" class="">简体中文</a>
+      </div>
+  <p>To anyone comfortable with mathematics, Haskell’s type system looks immediately like a category <strong><code>Hask</code></strong>:</p>
 <ul>
-<li><strong>对象 (Objects)</strong>：Haskell 中的数据类型（如 <code>Int</code>, <code>String</code>, <code>Bool</code>）。</li>
-<li><strong>态射 (Morphisms)</strong>：Haskell 中的纯函数（如 <code>f :: Int -&gt; Bool</code>）。</li>
-<li><strong>组合</strong>：函数的复合 $f \circ g$ 满足结合律，且存在单位元（<code>id</code>）。</li>
+<li><strong>Objects:</strong> Haskell types (<code>Int</code>, <code>String</code>, <code>Bool</code>, …).</li>
+<li><strong>Morphisms:</strong> Pure functions between types (<code>f :: Int -&gt; Bool</code>).</li>
+<li><strong>Composition:</strong> Function composition $f \circ g$ (<code>f . g</code>), which is associative with identity <code>id</code>.</li>
 </ul>
-<p>在纯粹的数学世界里，函数是静态的映射。但在现实编程中，我们经常遇到的一件事情是：计算可能会失败。比如你想要读取的文件不存在（或者没有权限访问），你想除以的东西其实是0，你想追求的女生——其实是男生。</p>
+<p>In pure mathematics, functions are total, static mappings. In real-world programming, however, computations run into messy realities—most notably, <strong>a computation can fail</strong> (a file doesn’t exist, permissions are denied, someone divides by <code>0</code>…).</p>
 <span id="more"></span>
 
-<h1 id="Monad-是对结构的抽象"><a href="#Monad-是对结构的抽象" class="headerlink" title="Monad 是对结构的抽象"></a>Monad 是对结构的抽象</h1><h2 id="从错误处理说起"><a href="#从错误处理说起" class="headerlink" title="从错误处理说起"></a>从错误处理说起</h2><p>假设我们有一连串逻辑，每一步都可能报错。在 Go 中， <code>if err != nil</code> 魔咒相信大家都很熟悉了。</p>
+<h1 id="Monads-Abstract-Computational-Structure"><a href="#Monads-Abstract-Computational-Structure" class="headerlink" title="Monads Abstract Computational Structure"></a>Monads Abstract Computational Structure</h1><h2 id="Starting-from-Error-Handling"><a href="#Starting-from-Error-Handling" class="headerlink" title="Starting from Error Handling"></a>Starting from Error Handling</h2><p>Suppose we have a three-step pipeline where every step might fail. Anyone who has written Go knows the <code>if err != nil</code> incantation by heart:</p>
 <figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">a, err := Step1()</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">b, err := Step2(a)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">c, err := Step3(b)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br></pre></td></tr></table></figure>
 
-<p>这种写法虽然直观，但它打破了函数的<strong>组合性</strong>。从数学家 （或者说，范畴论）的角度看，我们原本希望组合：<br>$$f: A \to B, \quad g: B \to C$$<br>但实际上我们面对的是：<br>$$f: A \to B \cup \{\text{Error}\}, \quad g: B \to C \cup \{\text{Error}\}$$<br>由于 $g$ 的定义域是 $B$ 而非 $B \cup \{\text{Error}\}$，你无法直接通过 $g \circ f$ 得到 $A \to C \cup \{\text{Error}\}$。</p>
-<h3 id="Maybe：错误的代数表示"><a href="#Maybe：错误的代数表示" class="headerlink" title="Maybe：错误的代数表示"></a>Maybe：错误的代数表示</h3><p>在 Haskell 中，我们用 <code>Maybe</code> 类型来捕捉这种“可能失败”的状态：</p>
+<p>It’s explicit, sure—but it completely shatters <strong>composability</strong>! From a category theorist’s point of view, we <em>wanted</em> to compose arrows<br>$$f: A \to B, \quad g: B \to C$$<br>whereas in reality we are stuck with arrows<br>$$f: A \to B \cup \{\text{Error}\}, \quad g: B \to C \cup \{\text{Error}\}$$<br>Because the domain of $g$ is $B$ rather than $B \cup \{\text{Error}\}$, ordinary composition $g \circ f$ doesn’t even typecheck!</p>
+<h3 id="Maybe-Making-Failure-Algebraic"><a href="#Maybe-Making-Failure-Algebraic" class="headerlink" title="Maybe: Making Failure Algebraic"></a><code>Maybe</code>: Making Failure Algebraic</h3><p>In Haskell, we encode “a value or failure” algebraically with the <code>Maybe</code> type:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Maybe</span> a = <span class="type">Just</span> a | <span class="type">Nothing</span></span></span><br></pre></td></tr></table></figure>
 
-<p>现在，我们的函数签名变成了：</p>
+<p>Now our effectful functions have signatures:</p>
 <ul>
 <li><code>f :: a -&gt; Maybe b</code></li>
-<li><code>g :: b -&gt; Maybe c</code><br>我们的目标是：如何组合这些箭头呢？<br>如果你想组合 <code>f :: a -&gt; Maybe b</code> 和 <code>g :: b -&gt; Maybe c</code>：</li>
+<li><code>g :: b -&gt; Maybe c</code></li>
 </ul>
+<p>How do we compose these two “embellished” arrows into a single arrow <code>a -&gt; Maybe c</code>?</p>
 <ol>
-<li>首先，对 $g$ 应用函子映射，得到 $\mathrm{Maybe}(g) : \mathrm{Maybe}(b) \to \mathrm{Maybe}(\mathrm{Maybe} (c))$。</li>
-<li>通过复合，我们得到 $\mathrm{Maybe}(g) \circ f : a \to \mathrm{Maybe}(\mathrm{Maybe} (c))$。<br>问题来了，我们得到的是<code>Maybe (Maybe c)</code>，但我们想要的是 <code>Maybe c</code></li>
+<li>First, since <code>Maybe</code> is a functor (<code>fmap</code>), lift $g$ to act inside <code>Maybe</code>:<br>$$\mathrm{Maybe}(g) : \mathrm{Maybe}(b) \to \mathrm{Maybe}(\mathrm{Maybe}(c))$$</li>
+<li>Now ordinary composition works! We get:<br>$$\mathrm{Maybe}(g) \circ f : a \to \mathrm{Maybe}(\mathrm{Maybe}(c))$$</li>
 </ol>
-<p>Mathematically, 我们将 <code>Maybe</code> 看作一个自函子 $M: \text{Hask} \to \text{Hask}$。那其实我们其实就是需要一个自然变换：<br>$$\mu: M \circ M \Rightarrow M$$<br>这，就是 Monad</p>
-<h2 id="Monad-是对某种结构的抽象"><a href="#Monad-是对某种结构的抽象" class="headerlink" title="Monad 是对某种结构的抽象"></a>Monad 是对某种结构的抽象</h2><p>对应的编程里，我们发现编程中有一类的结构，他们都长成 <code>a -&gt; m b</code> 的样子的同时，我们还希望给他们做复合（想想之前的错误处理），所以，Monad 横空出场。它能够让我们轻松把 <code>a -&gt; m b</code> 和 <code>b -&gt; m c</code> 组合成 <code>a -&gt; m c</code>，从而实现之前我们就想要的函数复合的形式。</p>
-<p>很多 Haskell 的教程喜欢把 Functor 叫做盒子&#x2F;容器，虽然作为 数学人，我不太喜欢这个称呼，但是在帮助理解对代码的抽象上，这个称呼还是有道理的。简单地说，无论“盒子”还是“容器”，都是某种附加的东西。比如刚刚的错误处理，从一个正常值（<code>a</code>）出发我们可能得出正常的值也有非正常的值（<code>m b</code>），对于附加在上面的非正常值（<code>Nothing</code>），其实它的处理是标准化的（看看上面 go 的例子），所以没必要让程序员重复造这个“轮子的模具“——直接让编译器和数学搞定就好了。</p>
-<p>下面我们将要看到，这个”附加的东西“，可以是很多很精彩的东西。</p>
-<h1 id="常见的数学-Monad-实例"><a href="#常见的数学-Monad-实例" class="headerlink" title="常见的数学 Monad 实例"></a>常见的数学 Monad 实例</h1><h2 id="operatorname-Hom-R-函子之环境依赖"><a href="#operatorname-Hom-R-函子之环境依赖" class="headerlink" title="$\operatorname{Hom}(R,-)$ 函子之环境依赖"></a>$\operatorname{Hom}(R,-)$ 函子之环境依赖</h2><p>考虑映射 $\operatorname{Hom}(R, -)$。这是一个自函子 $A \mapsto \operatorname{Hom}(R,A)$. 我们可以很轻松的写出它的 Monad 结构。其中 $\mu$ 定义为：<br>$$
+<p>We’re <em>almost</em> there—except we landed in <code>Maybe (Maybe c)</code> instead of <code>Maybe c</code>!</p>
+<p>Mathematically, viewing <code>Maybe</code> as an endofunctor $M: \text{Hask} \to \text{Hask}$, all we need to finish the job (alongside a unit $\eta: \mathrm{id} \Rightarrow M$, i.e. <code>Just</code>) is a natural transformation that flattens nested layers:<br>$$\mu: M \circ M \Rightarrow M$$<br>(satisfying associativity and unit laws). <strong>That—an endofunctor $(M, \eta, \mu)$—is a Monad!</strong> (And arrows of the shape <code>a -&gt; M b</code> are the morphisms of its <em>Kleisli category</em>, where composition is suddenly restored!)</p>
+<h2 id="Monads-Factor-Out-Boilerplate-Plumbing"><a href="#Monads-Factor-Out-Boilerplate-Plumbing" class="headerlink" title="Monads Factor Out Boilerplate Plumbing"></a>Monads Factor Out Boilerplate Plumbing</h2><p>Across programming, countless recurring patterns share the exact same shape <code>a -&gt; m b</code>—pure input <code>a</code>, output <code>b</code> wrapped in some extra computational context <code>m</code>—where we desperately want clean composition <code>(a -&gt; m b) -&gt; (b -&gt; m c) -&gt; (a -&gt; m c)</code>.</p>
+<p>Many Haskell tutorials call a Functor or Monad a “box” or “container.” As a mathematician I’m slightly allergic to the “box” metaphor (good luck picturing a continuation or reader function as a box!), yet as a programming intuition it captures something real: <code>m b</code> pairs a result of type <code>b</code> with <strong>standardized auxiliary structure</strong>, and since propagating that auxiliary structure (like short-circuiting on <code>Nothing</code> in Go’s <code>if err != nil</code>) follows one canonical rule every single time, humans shouldn’t hand-write the plumbing—let mathematics and the compiler wire it once and for all!</p>
+<p>Better yet, look how many radically different programming features turn out to be familiar mathematical Monads in disguise.</p>
+<h1 id="Classic-Mathematical-Monads-in-Code"><a href="#Classic-Mathematical-Monads-in-Code" class="headerlink" title="Classic Mathematical Monads in Code"></a>Classic Mathematical Monads in Code</h1><h2 id="1-The-operatorname-Hom-R-Functor-Environment-Dependency-Reader"><a href="#1-The-operatorname-Hom-R-Functor-Environment-Dependency-Reader" class="headerlink" title="1. The $\operatorname{Hom}(R, -)$ Functor: Environment Dependency (Reader)"></a>1. The $\operatorname{Hom}(R, -)$ Functor: Environment Dependency (<code>Reader</code>)</h2><p>Fix an object $R$ and consider the covariant Hom-functor $M(A) &#x3D; \operatorname{Hom}(R, A)$ (in Haskell, the function type <code>R -&gt; a</code>). Its Monad multiplication $\mu$ is effortless to write down:<br>$$
 \begin{align*}
-\operatorname{Hom}(R, \operatorname{Hom}(R, A)) &amp;\to \operatorname{Hom}(R, A) \\
-f &amp;\mapsto (r \mapsto f(r)(r))
+\mu_A : \operatorname{Hom}(R, \operatorname{Hom}(R, A)) &amp;\longrightarrow \operatorname{Hom}(R, A) \\
+f &amp;\longmapsto \big(r \mapsto f(r)(r)\big)
 \end{align*}
-$$<br>这个自然变换本质上来自于 adjunction<br>$$
-\operatorname{Hom}(R,\operatorname{Hom}(R,A)) \cong \operatorname{Hom}(R\times R,A)
-$$</p>
-<p>然后我们再复合对角映射 $\Delta: R \to R \times R$ 。</p>
-<p>好，现在盯着这个定义看五分钟，你能想到什么编程场景？</p>
-<p>你把 $R$ 解释成 环境（环境变量，或者某些数据库，写死的常量，whatever），那么这个过程其实就是疯狂的把 $R$ 复制一份放到下一个函数的输入里。所以其实这就是包装了这样一个过程：每一次函数符合，编译器都默默的把”环境“（附加的东西）同时输入到下一个函数里，我们就实现了一个 environment dependent 的函数复合。</p>
-<p>因为每次都会从环境读取，这个 monad 就叫 Reader Monad</p>
-<h2 id="times-W-函子之日志记录"><a href="#times-W-函子之日志记录" class="headerlink" title="$-\times W$ 函子之日志记录"></a>$-\times W$ 函子之日志记录</h2><p>假如 $W$ 是一个 Monoid（幺半群），则 $A \mapsto A \times W$ 是 Monad。其 $\mu$ 变换利用了 $W$ 的乘法：$(a, w_1, w_2) \mapsto (a, w_1 \cdot w_2)$。</p>
-<p>这里的附加的东西就是一个有乘法的 <code>W</code>：每次函数复合，编译器都会默默把一些东西”乘“入这个额外的东西里。这很像什么——日志记录——因为日志其实可以看作是程序操作的并行的一个东西，同时日志记录又是一个 Monoid （比如 <code>String</code> 可以拼接起来）。</p>
-<p>因为往日志里写东西，所以这个 monad 就叫做 Writer Monad</p>
-<h2 id="Adjoint-Functor-复合之状态转换"><a href="#Adjoint-Functor-复合之状态转换" class="headerlink" title="Adjoint Functor 复合之状态转换"></a>Adjoint Functor 复合之状态转换</h2><p>考虑这样一个函子：$A \mapsto \text{Hom}(S, A \times S)$，它其实也是个 monad，上过小学的我们可以轻易地写出它地”乘法“：<br>$$
+$$<br>Categorically, this comes straight from the currying adjunction<br>$$\operatorname{Hom}(R,\operatorname{Hom}(R,A)) \cong \operatorname{Hom}(R\times R,A)$$<br>precomposed with the diagonal map $\Delta: R \to R \times R$ ($r \mapsto (r, r)$)!</p>
+<p>Now stare at that formula for thirty seconds—what programming scenario is it describing?</p>
+<p>Interpret $R$ as a read-only <strong>Environment</strong> (configuration, database connection handle, request context…). A Kleisli arrow <code>a -&gt; (R -&gt; b)</code> is a function from <code>a</code> to <code>b</code> that also needs to peek at the environment <code>R</code>. And $\mu$ (via the diagonal $\Delta$) simply <strong>broadcasts the exact same environment $r \in R$ implicitly to both steps of a composition</strong> without you having to thread <code>cfg</code> manually through 20 function arguments!</p>
+<p>In Haskell, this is the <strong><code>Reader</code> Monad</strong>.</p>
+<h2 id="2-The-times-W-Functor-Structured-Logging-Writer"><a href="#2-The-times-W-Functor-Structured-Logging-Writer" class="headerlink" title="2. The $(-) \times W$ Functor: Structured Logging (Writer)"></a>2. The $(-) \times W$ Functor: Structured Logging (<code>Writer</code>)</h2><p>Let $(W, \cdot, e)$ be any <strong>Monoid</strong>. Then $M(A) &#x3D; A \times W$ is a Monad whose unit attaches the identity $(a \mapsto (a, e))$ and whose multiplication $\mu_A: (A \times W) \times W \to A \times W$ multiplies the two monoid tags:<br>$$((a, w_1), w_2) \longmapsto (a, w_1 \cdot w_2)$$</p>
+<p>What is this in code? Every step produces a value <code>a</code> alongside an auxiliary log entry $w \in W$, and composing two steps automatically concatenates their logs via the monoid operation (e.g. <code>String</code> &#x2F; <code>[LogEntry]</code> concatenation, or summing elapsed costs!).</p>
+<p>In Haskell, this is the <strong><code>Writer</code> Monad</strong>.</p>
+<h2 id="3-Adjoint-Functor-Composition-Mutable-State-State-IO"><a href="#3-Adjoint-Functor-Composition-Mutable-State-State-IO" class="headerlink" title="3. Adjoint Functor Composition: Mutable State (State &amp; IO)"></a>3. Adjoint Functor Composition: Mutable State (<code>State</code> &amp; <code>IO</code>)</h2><p>Now combine the two functors above for a fixed state object $S$: consider $M(A) &#x3D; \operatorname{Hom}(S, A \times S)$. Writing its multiplication<br>$$
 \begin{align*}
-\operatorname{Hom}(S,\operatorname{Hom}(S,A\times S)\times S) &amp;\to \operatorname{Hom}(S,A\times S)\\
-f &amp;\mapsto ???
+\operatorname{Hom}(S,\operatorname{Hom}(S,A\times S)\times S) &amp;\longrightarrow \operatorname{Hom}(S,A\times S)\\
+f &amp;\longmapsto \text{???}
 \end{align*}
-$$<br>好吧，还是挺麻烦的。</p>
-<p>其实与其直接手搓，我们不妨从伴随函子的角度来理解它。考虑函子 $F &#x3D; (-) \times S$ 和 $G &#x3D; \operatorname{Hom}(S, -)$。这两个函子构成一对伴随函子 $F \dashv G$。这意味着存在一个伴随单位 (counit) 自然变换 $\mathrm{ev}: FG \Rightarrow \mathrm{id}$。具体来说，对于任意类型 $R$，$\mathrm{ev}(R): F(G(R)) \to R$ 将一个形如 $(f, s)$ 的元素映射到 $f(s)$，这本质上是在 $s$ 处对函数 $f$ 进行求值 (evaluate at $s$)。 Monad 的乘法 $\mu$ 可以通过伴随函子的复合来构造： $$GFGF &#x3D; G(FG)F \xrightarrow{G(\mathrm{ev})F} GF$$ 这正是我们需要的自然变换： $$ \begin{align*} \mu: \operatorname{Hom}(S, \operatorname{Hom}(S, A \times S) \times S) &amp;\to \operatorname{Hom}(S, A \times S) \\ f &amp;\mapsto (s \mapsto g(s&#39;) \text{ where } f(s) &#x3D; (g, s&#39;)) \end{align*} $$ 这里的 $f$ 是一个函数，它接受一个初始状态 $s \in S$，然后返回一个二元组 $(g, s&#39;)$。其中 $g$ 是一个“下一步”的函数（它也需要一个状态 $S$ 来产生 $A \times S$），而 $s&#39;$ 则是 $f$ 执行后产生的新状态。$\mu$ 的作用就是把这个嵌套的结构“压平”：对于给定的初始状态 $s$，我们先用 $f$ 得到 $(g, s&#39;)$，然后用这个新的状态 $s&#39;$ 去执行 $g$，最终得到一个 $A \times S$ 的结果。</p>
-<p>这里的”附加的东西“就是一个隐藏的状态<code>S</code>。所以这个 Monad 也叫 State Monad。最好的例子用来理解这个的其实是 <code>S = World</code>，也就是真实世界。而这个把 <code>S</code> 看作真实世界的 Monad 太特殊了，我们又给起了个新名字，叫做 IO Monad.</p>
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>Monad 不是为了解决“顺序执行”而发明的黑魔法。它是为了<strong>重新获得组合性</strong>。当我们将纯函数放入“带副作用的上下文”（如错误处理、环境读取）时，普通的复合失效了。Monad 提供的 $\mu$ (join) 操作，允许我们把嵌套的上下文“压平”，从而让计算能够像数学函数一样串联起来。</p>
-<p>“Why Transparent Functional”这个标题，其实想说的是函数式编程里那种“一览无余”的清晰感。在现实世界里，代码总会遇到各种“不纯”的麻烦，比如错误、状态变化。但 Monad 的出现，就是为了让我们在处理这些复杂情况时，依然能保持函数组合的优雅和可预测性。它就像一道透明的屏障，让“副作用”不再遮蔽代码的本质。</p>
+$$<br>by hand looks slightly fiddly at first glance—so instead of brute-forcing it, remember a standard theorem of category theory: <strong>every adjunction $F \dashv G$ induces a Monad $M &#x3D; G \circ F$!</strong></p>
+<p>Take $F &#x3D; (-) \times S$ and $G &#x3D; \operatorname{Hom}(S, -)$, which form the classic product–exponential adjunction $F \dashv G$. Its counit is the evaluation natural transformation $\mathrm{ev}: F G \Rightarrow \mathrm{id}$, which on any object $X$ evaluates a pair $(g, s) \in \operatorname{Hom}(S, X) \times S$ to $g(s) \in X$. Immediately, the Monad multiplication $\mu: M^2 \Rightarrow M$ is just whiskering the counit in the middle:<br>$$G F G F &#x3D; G(F G)F \xrightarrow{\;G(\mathrm{ev})_F\;} G F$$<br>Unpacking that one symbol on elements gives the exact formula with zero guesswork:<br>$$
+\begin{align*}
+\mu_A: \operatorname{Hom}(S, \operatorname{Hom}(S, A \times S) \times S) &amp;\longrightarrow \operatorname{Hom}(S, A \times S) \\
+f &amp;\longmapsto \big(s \mapsto g(s&#39;) \;\text{ where }\; (g, s&#39;) &#x3D; f(s)\big)
+\end{align*}
+$$<br>Look at what it does operationally: given an initial state $s \in S$, running the outer step $f(s)$ yields both a next computation $g$ and an <strong>updated state $s&#39;$</strong>; $\mu$ feeds the new state $s&#39;$ straight into $g(s&#39;)$ to produce the final <code>(result, finalState)</code> in $A \times S$!</p>
+<p>Pure functions, zero mutable variables—yet threading $S$ through $G \circ F$ models stateful computation completely! In Haskell, this is the <strong><code>State</code> Monad</strong>. And when you take the bold conceptual leap of setting <code>S = RealWorld</code> (an opaque token representing the outside universe that cannot be duplicated), that conceptual model becomes Haskell’s famous <strong><code>IO</code> Monad</strong>!</p>
+<h3 id="Summary"><a href="#Summary" class="headerlink" title="Summary"></a>Summary</h3><p>Monads weren’t invented as dark magic to “force sequential execution.” They exist to <strong>restore function composition</strong>: whenever pure functions are enriched with side-context (failure, read-only environments, accumulated logs, evolving state), naive composition <code>g . f</code> breaks. A Monad supplies the canonical flattening map $\mu: M^2 \Rightarrow M$ (<code>join</code>) so enriched computations compose just as cleanly and associatively as ordinary mathematical functions.</p>
+<p>That’s also what my series title, <strong>“Why Transparent Functional,”</strong> is getting at: real-world software inevitably confronts “impure” friction—errors, configuration, state, I&#x2F;O—and Monads give us a transparent algebraic lens that factors the plumbing cleanly away from the core logic, preserving equational clarity without hiding what effects can happen.</p>
 
     </div>
 
@@ -334,8 +353,8 @@ $$<br>好吧，还是挺麻烦的。</p>
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2026/04/08/wtf-2/" rel="prev" title="Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
-                  <i class="fa fa-angle-left"></i> Why Transparent Functional (2): 类型系统与柯里-霍华德同构
+                <a href="/2026/04/08/wtf-2/" rel="prev" title="Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism">
+                  <i class="fa fa-angle-left"></i> Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism
                 </a>
             </div>
             <div class="post-nav-item">
@@ -361,6 +380,24 @@ $$<br>好吧，还是挺麻烦的。</p>
 
   <footer class="footer">
     <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>English</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Select language">
+      
+        <option value="en" data-href="/2026/04/21/wtf-3/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2026/04/21/wtf-3/" selected="">
+          简体中文
+        </option>
+      
+    </select>
+  </div>
 
   <div class="copyright">
     &copy; 
@@ -390,8 +427,8 @@ $$<br>好吧，还是挺麻烦的。</p>
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 <script>
 document.addEventListener('page:loaded', () => {
   if (!CONFIG.page.comments) return;
@@ -405,12 +442,13 @@ document.addEventListener('page:loaded', () => {
         'data-repo-id'          : CONFIG.giscus.repo_id,
         'data-category'         : CONFIG.giscus.category,
         'data-category-id'      : CONFIG.giscus.category_id,
-        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2026/04/20/wtf-3/",
         'data-strict'           : CONFIG.giscus.strict,
         'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
         'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
         'data-theme'            : CONFIG.giscus.theme,
-        'data-lang'             : CONFIG.giscus.lang,
+        'data-lang'             : "en",
         'data-input-position'   : CONFIG.giscus.input_position,
         'data-loading'          : CONFIG.giscus.loading
       },
@@ -418,6 +456,6 @@ document.addEventListener('page:loaded', () => {
     }));
 });
 </script>
-
+    
 </body>
 </html>

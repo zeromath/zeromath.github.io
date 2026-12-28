@@ -19,12 +19,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。 上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。">
+    <meta name="description" content="Welcome to Episode 2 of the WTF (Why Transparent Functional) series! Today let’s talk about Haskell—specifically its type system. Last time we explored $\lambda$-calculus and its equivalence with Turi">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Why Transparent Functional (2): 类型系统与柯里-霍华德同构">
+<meta property="og:title" content="Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism">
 <meta property="og:url" content="https://zeromath.github.io/2026/04/08/wtf-2/index.html">
 <meta property="og:site_name" content="ZeroMath">
-<meta property="og:description" content="这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。 上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。">
+<meta property="og:description" content="Welcome to Episode 2 of the WTF (Why Transparent Functional) series! Today let’s talk about Haskell—specifically its type system. Last time we explored $\lambda$-calculus and its equivalence with Turi">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-04-08T05:02:37.000Z">
 <meta property="article:modified_time" content="2026-04-08T05:02:37.000Z">
@@ -40,10 +40,10 @@
 <link rel="canonical" href="https://zeromath.github.io/2026/04/08/wtf-2/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/08/wtf-2/","path":"2026/04/08/wtf-2/","title":"Why Transparent Functional (2): 类型系统与柯里-霍华德同构"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://zeromath.github.io/2026/04/08/wtf-2/","path":"2026/04/08/wtf-2/","title":"Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Why Transparent Functional (2): 类型系统与柯里-霍华德同构 | ZeroMath</title>
+<title>Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism | ZeroMath</title>
   
 
 
@@ -77,6 +77,9 @@
 
 
 
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2026/04/08/wtf-2/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2026/04/08/wtf-2/">
+  
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
@@ -143,6 +146,12 @@
     </div>
   </div></template>
 
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2026/04/08/wtf-2/" class="active-lang">English</a><span>·</span>
+        <a href="/zh-CN/2026/04/08/wtf-2/" class="">简体中文</a>
+    </div>
+  
 </header>
         
   
@@ -161,7 +170,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9F%AF%E9%87%8C%E9%9C%8D%E5%8D%8E%E5%BE%B7%E5%90%8C%E6%9E%84"><span class="nav-number">1.</span> <span class="nav-text">柯里霍华德同构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E5%A5%BD%E7%8E%A9%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="nav-number">2.</span> <span class="nav-text">一个好玩的例子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E4%BD%8D%E4%B8%80%E4%BD%93"><span class="nav-number">3.</span> <span class="nav-text">三位一体</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%A6%E4%B8%80%E4%B8%AA%E5%A5%BD%E7%8E%A9%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="nav-number">4.</span> <span class="nav-text">另一个好玩的例子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">5.</span> <span class="nav-text">结语</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#The-Curry%E2%80%93Howard-Isomorphism"><span class="nav-number">1.</span> <span class="nav-text">The Curry–Howard Isomorphism</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#A-Fun-Example-Proving-a-b-b-a-at-Compile-Time"><span class="nav-number">2.</span> <span class="nav-text">A Fun Example: Proving $a + b &#x3D; b + a$ at Compile Time</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#The-Holy-Trinity-Curry%E2%80%93Howard%E2%80%93Lambek"><span class="nav-number">3.</span> <span class="nav-text">The Holy Trinity (Curry–Howard–Lambek)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Another-Fun-Example-Calculating-an-Algorithm-Algebraically"><span class="nav-number">4.</span> <span class="nav-text">Another Fun Example: Calculating an Algorithm Algebraically</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Closing-Thoughts"><span class="nav-number">5.</span> <span class="nav-text">Closing Thoughts</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -225,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Why Transparent Functional (2): 类型系统与柯里-霍华德同构 | ZeroMath">
+      <meta itemprop="name" content="Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism | ZeroMath">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Why Transparent Functional (2): 类型系统与柯里-霍华德同构
+          Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism
         </h1>
 
         <div class="post-meta-container">
@@ -262,142 +271,151 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。</p>
-<p>上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。</p>
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2026/04/08/wtf-2/" class="current">English</a><span>|</span>
+          <a href="/zh-CN/2026/04/08/wtf-2/" class="">简体中文</a>
+      </div>
+  <p>Welcome to Episode 2 of the <strong>WTF (<em>Why Transparent Functional</em>)</strong> series! Today let’s talk about Haskell—specifically its type system.</p>
+<p>Last time we explored $\lambda$-calculus and its equivalence with Turing machines, seeing how core Haskell idioms like currying and function composition come straight out of $\lambda$-calculus. Today I want to share something even more mind-bending: the <strong>Curry–Howard Isomorphism</strong>.</p>
 <span id="more"></span>
 
-<h3 id="柯里霍华德同构"><a href="#柯里霍华德同构" class="headerlink" title="柯里霍华德同构"></a>柯里霍华德同构</h3><p>这个同构一句话就能说完：程序逻辑与数学证明之间存在着本质的等价性：程序（Program）即证明（Proof），而程序的类型（Type）即它所证明的逻辑命题（Proposition）。</p>
-<p>这么说可能有些抽象，我们来举几个例子（in Haskell）。首先逻辑中的命题对应了 Haskell 的类型（Type），所以逻辑上的“和” and 就对应 Haskell 里两个 Type 做乘积 (tuple)</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">And</span> a b = (<span class="title">a</span>, <span class="title">b</span>)</span></span><br></pre></td></tr></table></figure>
-<p>逻辑上的“或” or 就对应两个 Type 做union</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Or</span> a b = a | b</span></span><br></pre></td></tr></table></figure>
+<h3 id="The-Curry–Howard-Isomorphism"><a href="#The-Curry–Howard-Isomorphism" class="headerlink" title="The Curry–Howard Isomorphism"></a>The Curry–Howard Isomorphism</h3><p>You can state the entire isomorphism in a single sentence: <strong>programming logic and mathematical proof are fundamentally the exact same thing—a <em>Program</em> is a <em>Proof</em>, and its <em>Type</em> is the <em>Proposition</em> it proves.</strong></p>
+<p>That sounds abstract, so let’s make it concrete in Haskell. Propositions in logic correspond to types in Haskell:</p>
+<ul>
+<li>Logical <strong>AND</strong> ($\land$) corresponds to a <strong>product &#x2F; pair type</strong> (you must supply <em>both</em> a proof of <code>a</code> and a proof of <code>b</code>):<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">And</span> a b = <span class="type">And</span> a b <span class="comment">-- or simply (a, b)</span></span></span><br></pre></td></tr></table></figure></li>
+<li>Logical <strong>OR</strong> ($\lor$) corresponds to a <strong>sum &#x2F; tagged union type</strong> (you supply <em>either</em> a proof of <code>a</code> or a proof of <code>b</code>):<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Or</span> a b = <span class="type">Left</span> a | <span class="type">Right</span> b <span class="comment">-- Haskell&#x27;s Either a b</span></span></span><br></pre></td></tr></table></figure></li>
+<li>Logical <strong>implication</strong> ($A \to B$) corresponds to the <strong>function type</strong> <code>a -&gt; b</code>: proving “$A$ implies $B$“ is literally constructing a total function that turns any proof of $A$ into a proof of $B$!</li>
+</ul>
+<p>For instance, elementary logic tells us $P \land Q \to P$ is a tautology (if $P$ and $Q$ both hold, $P$ certainly holds). In Haskell, its proof is the projection onto the first coordinate:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">projection</span> :: (a, b) -&gt; a</span><br><span class="line"><span class="title">projection</span> (x, y) = x</span><br></pre></td></tr></table></figure>
 
-<p>逻辑蕴含（也就是 $A\to B$）就对应着从 Type A 到 Type B 的一个函数类型。这个逻辑蕴含成立 也就是 Type A -&gt; Type B 存在一个函数。</p>
-<p>比如小学数学告诉我们 $P \land Q \to P$ 为真 ($P,Q$ 同时为真一定能推出 $P$ 为真)，而这对应于</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">projection</span> :: <span class="type">And</span> a b -&gt; a</span><br><span class="line"><span class="title">projection</span> (x y) = x</span><br></pre></td></tr></table></figure>
-<p>也就是投射到第一个坐标</p>
-<p>但另一方面 $P\lor Q \to P$ 就不总是真的（$P,Q$ 有一为真不一定能推出 $P$ 为真），而这对应于</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">wtf</span> :: <span class="type">Or</span> a b -&gt; a</span><br><span class="line"><span class="title">wtf</span> ??????</span><br></pre></td></tr></table></figure>
-<p>写不出来。</p>
-<h3 id="一个好玩的例子"><a href="#一个好玩的例子" class="headerlink" title="一个好玩的例子"></a>一个好玩的例子</h3><p>刚刚我们看到，写下程序&#x3D;写下证明。但是写下程序还有一个很重要的东西——它得能跑，</p>
-<p>Codewars 上有这么一道题很有意思 <a target="_blank" rel="noopener" href="https://www.codewars.com/kata/59db393bc1596bd2b700007f">A+B&#x3D;B+A?Prove it!</a>。简单来说，就是利用 Haskell 强大的类型系统，写出逻辑学里经典的从Peano 定义的加法出发证明加法交换。</p>
-<p>我们先来把需要的基本类型定义一下。</p>
+<p>Conversely, $P \lor Q \to P$ is <em>not</em> valid in general (knowing “$P$ or $Q$“ isn’t enough to guarantee $P$), which corresponds to the impossibility of implementing a total function:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">wtf</span> :: <span class="type">Either</span> a b -&gt; a</span><br><span class="line"><span class="title">wtf</span> (<span class="type">Left</span> x)  = x</span><br><span class="line"><span class="title">wtf</span> (<span class="type">Right</span> y) = ??? <span class="comment">-- Stuck! We only have a value of type b, no way to manufacture an a!</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="A-Fun-Example-Proving-a-b-b-a-at-Compile-Time"><a href="#A-Fun-Example-Proving-a-b-b-a-at-Compile-Time" class="headerlink" title="A Fun Example: Proving $a + b &#x3D; b + a$ at Compile Time"></a>A Fun Example: Proving $a + b &#x3D; b + a$ at Compile Time</h3><p>Writing a program &#x3D; writing a proof—and the typechecker <em>is</em> your proof assistant!</p>
+<p>There is a delightful kata on Codewars called <a target="_blank" rel="noopener" href="https://www.codewars.com/kata/59db393bc1596bd2b700007f">A+B&#x3D;B+A? Prove it!</a>: use Haskell’s type system to prove commutativity of addition from the Peano axioms, checked completely at compile time.</p>
+<p>First, let’s lift Peano natural numbers to the type level using GADTs (Generalized Algebraic Data Types), which let value constructors refine type indices—instead of lumping <code>0, 1, 2</code> into a single <code>Int</code> type, <code>0</code>, <code>1</code>, <code>2</code> each inhabit their own singleton type <code>Natural Z</code>, <code>Natural (S Z)</code>, <code>Natural (S (S Z))</code>:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Z</span></span></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">S</span> n</span></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Natural</span> :: * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">NumS</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Natural</span> (<span class="type">S</span> n)</span><br></pre></td></tr></table></figure>
 
-<p>这里使用了 GADTs，简言之就是让 Haskell 能够定义更细化的类型。比如以前 <code>1,2,3</code> 都是 <code>Int</code> 类型。现在我们可以定义 <code>1</code> 是 <code>Int1</code>， <code>2</code> 是 <code>Int2</code>， 等等。。。</p>
-<p>经过这样的定义，我们的 Church number 就分别是</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span> <span class="comment">-- 0</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumZ</span>) :: <span class="type">Natural</span> (<span class="type">S</span> <span class="type">Z</span>) <span class="comment">-- 1</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumS</span> (<span class="type">NumZ</span>)) :: <span class="type">Natural</span> (<span class="type">S</span> (<span class="type">S</span> <span class="type">Z</span>)) <span class="comment">-- 2</span></span><br></pre></td></tr></table></figure>
+<p>Our Peano &#x2F; Church numbers now carry exact type-level structure:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">NumZ</span>               :: <span class="type">Natural</span> <span class="type">Z</span>         <span class="comment">-- 0</span></span><br><span class="line"><span class="type">NumS</span> <span class="type">NumZ</span>          :: <span class="type">Natural</span> (<span class="type">S</span> <span class="type">Z</span>)     <span class="comment">-- 1</span></span><br><span class="line"><span class="type">NumS</span> (<span class="type">NumS</span> <span class="type">NumZ</span>)   :: <span class="type">Natural</span> (<span class="type">S</span> (<span class="type">S</span> <span class="type">Z</span>)) <span class="comment">-- 2</span></span><br></pre></td></tr></table></figure>
 
-<p>假如把 <code>Z</code> 看作 <code>x</code>, <code>S</code> 看作 <code>f</code>，这就是 WTF(1) 里面说的 Church number。但这次我们把它的类型也写到了 Haskell 里。</p>
-<p>假如我们要证明加法交换，我们就是要证明对于任意的 <code>m,n</code> 我们有 <code>m+n=n+m</code>。但是</p>
+<p>Think of <code>Z</code> as <code>x</code> and <code>S</code> as <code>f</code> from Episode 1’s Church numerals—except lifted into Haskell’s type system!</p>
+<p>Now suppose we want to prove $m + n &#x3D; n + m$ for arbitrary $m, n$:</p>
 <ul>
-<li><code>m</code> 的 type 是 <code>Natural (S (S (.... Z)))</code> 其中有 <code>m</code> 层括号</li>
-<li><code>n</code> 的 type 是 <code>Natural (S (S (.... Z)))</code> 其中有 <code>n</code> 层括号</li>
+<li><code>m</code> has type <code>Natural (S (S (... Z)))</code> with $m$ nested <code>S</code>‘s.</li>
+<li><code>n</code> has type <code>Natural (S (S (... Z)))</code> with $n$ nested <code>S</code>‘s.</li>
 </ul>
-<p>问题1：你怎么定义两个不同 type 的东西（值）相加？<br>问题2：你怎么定义两个不同 type 相加的东西的 type？</p>
-<p>显然作为一个证明，我们希望能够在问题 2 的回答里， encode 这两个 type 分别的信息，也就是说我们希望 <code>m+n</code> 的 type 能够代表 <code>m+n</code>（而不是 <code>Natural (S .... Z)</code> 其中有 <code>m+n</code> 层括号）。</p>
-<p>我们可以作如下定义</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 定义一个 type 上的加法运算符 :+: （这个符号是可以自己选的）</span></span><br><span class="line"><span class="comment">-- 它的定义就是把两个类型连接起来</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> <span class="keyword">family</span> (:+:) (<span class="title">n</span> :: *) (<span class="title">m</span> :: *) :: *</span></span><br><span class="line"><span class="comment">-- Peano 加法公理之 0（的类型）+ 任何数（的类型） = 任何数（的类型）</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">Z</span> :+: m = m</span></span><br><span class="line"><span class="comment">-- Peano 加法公理之 n+1 （的类型） + m（的类型）= (n+m)（的类型）+1（的类型）</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">S</span> n :+: m = <span class="type">S</span> (<span class="title">n</span> :+: <span class="title">m</span>)</span></span><br></pre></td></tr></table></figure>
+<p>Two immediate questions:</p>
+<ol>
+<li>How do we define addition on <em>types</em>?</li>
+<li>How do we express <em>equality</em> between two type-level expressions?</li>
+</ol>
+<p>Using <strong>Type Families</strong> (type-level functions), we write the two Peano axioms for addition directly on types:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- Declare a type-level addition operator :+:</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> <span class="keyword">family</span> (:+:) (<span class="title">n</span> :: *) (<span class="title">m</span> :: *) :: *</span></span><br><span class="line"><span class="comment">-- Peano Axiom 1: 0 + m = m</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">Z</span> :+: m = m</span></span><br><span class="line"><span class="comment">-- Peano Axiom 2: (1 + n) + m = 1 + (n + m)</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">S</span> n :+: m = <span class="type">S</span> (<span class="title">n</span> :+: <span class="title">m</span>)</span></span><br></pre></td></tr></table></figure>
 
-<p>最后我们也要递归地定义两个类型相等</p>
+<p>Next, we inductively define a propositional equality witness <code>Equal a b</code> between two natural-number types:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Equal</span> :: * -&gt; * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">EqlZ</span> :: <span class="type">Equal</span> <span class="type">Z</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">EqlS</span> :: <span class="type">Equal</span> n m -&gt; <span class="type">Equal</span> (<span class="type">S</span> n) (<span class="type">S</span> m)</span><br></pre></td></tr></table></figure>
 
-<p>然后我们就可以写程（zheng）序（ming）了！</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- | For any n, n = n.</span></span><br><span class="line"><span class="title">reflexive</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Equal</span> n n</span><br><span class="line"><span class="title">reflexive</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">reflexive</span> (<span class="type">NumS</span> n) = <span class="type">EqlS</span> . reflexive $ n</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | if a = b, then b = a.</span></span><br><span class="line"><span class="title">symmetric</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b a</span><br><span class="line"><span class="title">symmetric</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">symmetric</span> (<span class="type">EqlS</span> x) = <span class="type">EqlS</span> . symmetric $ x</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | if a = b and b = c, then a = c.</span></span><br><span class="line"><span class="title">transitive</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b c -&gt; <span class="type">Equal</span> a c</span><br><span class="line"><span class="title">transitive</span> <span class="type">EqlZ</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">transitive</span> (<span class="type">EqlS</span> x) (<span class="type">EqlS</span> y) = <span class="type">EqlS</span> $ transitive x y</span><br><span class="line"></span><br><span class="line"><span class="comment">-- Prove a lemma about :+:</span></span><br><span class="line"><span class="comment">-- | a :+: S b = S a :+: b</span></span><br><span class="line"><span class="title">plusLemma</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: (<span class="type">S</span> b)) (<span class="type">S</span> (a :+: b))</span><br><span class="line"><span class="title">plusLemma</span> <span class="type">NumZ</span> b = <span class="type">EqlS</span> . reflexive $ b</span><br><span class="line"><span class="title">plusLemma</span> (<span class="type">NumS</span> a) b = <span class="type">EqlS</span> $ plusLemma a b</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | a + b = b + a</span></span><br><span class="line"><span class="title">plusCommutes</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: b) (b :+: a)</span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> (<span class="type">NumS</span> b) = <span class="type">EqlS</span> $ plusCommutes <span class="type">NumZ</span> b</span><br><span class="line"><span class="title">plusCommutes</span> a <span class="type">NumZ</span> = symmetric $ plusCommutes <span class="type">NumZ</span> a</span><br><span class="line"><span class="title">plusCommutes</span> a (<span class="type">NumS</span> b) = transitive (plusLemma a b) (<span class="type">EqlS</span> $ plusCommutes a b)</span><br></pre></td></tr></table></figure>
+<p>And now we write the <strong>program (&#x3D; proof!)</strong> by induction:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- | Reflexivity: for any n, n = n.</span></span><br><span class="line"><span class="title">reflexive</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Equal</span> n n</span><br><span class="line"><span class="title">reflexive</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">reflexive</span> (<span class="type">NumS</span> n) = <span class="type">EqlS</span> . reflexive $ n</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Symmetry: if a = b, then b = a.</span></span><br><span class="line"><span class="title">symmetric</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b a</span><br><span class="line"><span class="title">symmetric</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">symmetric</span> (<span class="type">EqlS</span> x) = <span class="type">EqlS</span> . symmetric $ x</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Transitivity: if a = b and b = c, then a = c.</span></span><br><span class="line"><span class="title">transitive</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b c -&gt; <span class="type">Equal</span> a c</span><br><span class="line"><span class="title">transitive</span> <span class="type">EqlZ</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">transitive</span> (<span class="type">EqlS</span> x) (<span class="type">EqlS</span> y) = <span class="type">EqlS</span> $ transitive x y</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Key inductive lemma: a + (1 + b) = 1 + (a + b)</span></span><br><span class="line"><span class="title">plusLemma</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: <span class="type">S</span> b) (<span class="type">S</span> (a :+: b))</span><br><span class="line"><span class="title">plusLemma</span> <span class="type">NumZ</span> b = <span class="type">EqlS</span> . reflexive $ b</span><br><span class="line"><span class="title">plusLemma</span> (<span class="type">NumS</span> a) b = <span class="type">EqlS</span> $ plusLemma a b</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Theorem: a + b = b + a</span></span><br><span class="line"><span class="title">plusCommutes</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: b) (b :+: a)</span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> (<span class="type">NumS</span> b) = <span class="type">EqlS</span> $ plusCommutes <span class="type">NumZ</span> b</span><br><span class="line"><span class="title">plusCommutes</span> a <span class="type">NumZ</span> = symmetric $ plusCommutes <span class="type">NumZ</span> a</span><br><span class="line"><span class="title">plusCommutes</span> a (<span class="type">NumS</span> b) = transitive (plusLemma a b) (<span class="type">EqlS</span> $ plusCommutes a b)</span><br></pre></td></tr></table></figure>
 
-<p>这段代码肯定不会是 Haskell 最好读的代码，但是！只要编译通过，根据 Curry - Howard Isomorphism， 我们就证明了 <code>a+b=b+a</code>。</p>
-<h2 id="三位一体"><a href="#三位一体" class="headerlink" title="三位一体"></a>三位一体</h2><p>其实上述的 Curry - Howard Isomorphism 里面，还有一个东西也可以加入，就是范畴论。简单来说就是以下三个领域之间的等价性：</p>
+<p>It may not be the prettiest Haskell code you’ll ever read, <strong>but the moment GHC compiles it (with totality), Curry–Howard guarantees we have proved $a + b &#x3D; b + a$!</strong></p>
+<h2 id="The-Holy-Trinity-Curry–Howard–Lambek"><a href="#The-Holy-Trinity-Curry–Howard–Lambek" class="headerlink" title="The Holy Trinity (Curry–Howard–Lambek)"></a>The Holy Trinity (Curry–Howard–Lambek)</h2><p>Even better, Curry–Howard expands from a duet into a <strong>trinity</strong> once you bring <strong>Category Theory</strong> into the room (the <em>Curry–Howard–Lambek correspondence</em>):</p>
 <ol>
-<li>逻辑 (Logic)：命题与证明。</li>
-<li>计算 (Computation)：类型与程序（λ 演算）。</li>
-<li>范畴论 (Category Theory)：对象与态射。</li>
+<li><strong>Logic:</strong> Propositions and Proofs.</li>
+<li><strong>Computation:</strong> Types and Programs ($\lambda$-calculus).</li>
+<li><strong>Category Theory:</strong> Objects and Morphisms (in a Cartesian Closed Category).</li>
 </ol>
-<p>他们的对应关系是</p>
+<p>Here is the Rosetta Stone connecting all three:</p>
 <table>
 <thead>
 <tr>
-<th><strong>逻辑 (Logic)</strong></th>
-<th><strong>程序 (Computation&#x2F;Type Theory)</strong></th>
-<th><strong>范畴论 (Category Theory)</strong></th>
+<th align="left"><strong>Logic</strong></th>
+<th align="left"><strong>Computation &#x2F; Type Theory</strong></th>
+<th align="left"><strong>Category Theory</strong></th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>命题 (Proposition)</strong></td>
-<td><strong>类型 (Type)</strong></td>
-<td><strong>对象 (Object)</strong></td>
+<td align="left"><strong>Proposition</strong></td>
+<td align="left"><strong>Type</strong></td>
+<td align="left"><strong>Object</strong></td>
 </tr>
 <tr>
-<td><strong>证明 (Proof)</strong></td>
-<td><strong>程序&#x2F;项 (Term)</strong></td>
-<td><strong>态射 (Morphism)</strong></td>
+<td align="left"><strong>Proof</strong></td>
+<td align="left"><strong>Program &#x2F; Term</strong></td>
+<td align="left"><strong>Morphism</strong></td>
 </tr>
 <tr>
-<td>蕴含 ($A \Rightarrow B$)</td>
-<td>函数类型 ($A \to B$)</td>
-<td>指数对象 ($B^A$)</td>
+<td align="left">Implication ($A \Rightarrow B$)</td>
+<td align="left">Function type (<code>A -&gt; B</code>)</td>
+<td align="left">Exponential object ($B^A$)</td>
 </tr>
 <tr>
-<td>联结 ($A \wedge B$)</td>
-<td>乘积类型 (Product&#x2F;Tuple)</td>
-<td>乘积 (Product $A \times B$)</td>
+<td align="left">Conjunction ($A \wedge B$)</td>
+<td align="left">Product type (<code>(A, B)</code>)</td>
+<td align="left">Categorical product ($A \times B$)</td>
 </tr>
 <tr>
-<td>析取 ($A \vee B$)</td>
-<td>和类型 (Sum&#x2F;Either)</td>
-<td>余乘积 (Coproduct $A + B$)</td>
+<td align="left">Disjunction ($A \vee B$)</td>
+<td align="left">Sum type (<code>Either A B</code>)</td>
+<td align="left">Categorical coproduct ($A + B$)</td>
 </tr>
 <tr>
-<td>真值 ($\top$)</td>
-<td>单位类型 (Unit&#x2F;<code>()</code>)</td>
-<td>终端对象 (Terminal Object $1$)</td>
+<td align="left">Truth ($\top$)</td>
+<td align="left">Unit type (<code>()</code>)</td>
+<td align="left">Terminal object ($1$)</td>
 </tr>
 <tr>
-<td>假值 ($\bot$)</td>
-<td>底类型 (Bottom&#x2F;<code>Void</code>)</td>
-<td>初始对象 (Initial Object $0$)</td>
+<td align="left">Falsity ($\bot$)</td>
+<td align="left">Empty &#x2F; Bottom type (<code>Void</code>)</td>
+<td align="left">Initial object ($0$)</td>
 </tr>
 </tbody></table>
-<p>其实这里就可以理解为什么 Haskell 不允许变量，要求函数必须是所谓的”纯函数“。因为我们想要把 程序 和 态射 等同起来。而范畴论里的 morphism 是不可能有副作用的，不然态射的结合就没办法满足结合律了。</p>
-<h2 id="另一个好玩的例子"><a href="#另一个好玩的例子" class="headerlink" title="另一个好玩的例子"></a>另一个好玩的例子</h2><p>强行要求纯函数，又给了我们另一个很强大的武器——我们可以对函数进行“计算”。</p>
-<p>这里的计算不是说让计算机跑起来来具体的算出这个函数的结果，而是说，我们可以对组合出来的函数进行等价代换。</p>
-<p>一个例子就是假如对一个 List 做 <code>map f</code> 和 <code>map g</code>, i.e., <code>map f . map g</code>，其实等价于 <code>map (f . g)</code>。这一条计算背后的保证就是 <code>f,g</code> 都是纯函数，不存在副作用。</p>
-<p>一个更厉害一点的例子就是“计算 Kadane 算法”。具体来说，我们想要求一个给定数列 <code>[Int]</code> 的所有子列的和 （sum）里面最大的和。</p>
-<p>我们可以很 naive 的写出如下算法</p>
+<p>Suddenly it becomes crystal clear <em>why</em> Haskell insists so fiercely on <strong>pure functions</strong> without hidden mutation or side effects: we want programs to <em>be</em> mathematical morphisms! Morphisms in a category compose associatively with genuine identities; if calling a function secretly mutates global state or launches missiles on the side, equational reasoning collapses immediately.</p>
+<h2 id="Another-Fun-Example-Calculating-an-Algorithm-Algebraically"><a href="#Another-Fun-Example-Calculating-an-Algorithm-Algebraically" class="headerlink" title="Another Fun Example: Calculating an Algorithm Algebraically"></a>Another Fun Example: Calculating an Algorithm Algebraically</h2><p>Enforcing pure functions unlocks an extraordinary superpower: <strong>we can <em>calculate</em> with programs the exact same way we simplify algebraic equations in high school!</strong></p>
+<p>For example, mapping <code>g</code> over a list and then mapping <code>f</code> over the result (<code>map f . map g</code>) is <em>provably equal</em> to traversing the list once with their composition (<code>map (f . g)</code>). That law only holds unconditionally because <code>f</code> and <code>g</code> are pure!</p>
+<p>Let’s watch equational reasoning derive <strong>Kadane’s $O(n)$ Maximum Subarray Sum algorithm</strong> straight out of a naive $O(n^3)$ specification! Given a list <code>[Int]</code>, we want the maximum sum over all contiguous subarrays (<code>segs</code>).</p>
+<p>Start from the dead-obvious specification:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . segs</span><br></pre></td></tr></table></figure>
-<p>这里 <code>segs</code> 就是一个求一个数列所有子列的函数，具体实现是</p>
+
+<p>where <code>segs</code> enumerates all contiguous subarrays by taking all suffixes (<code>tails</code>) of all prefixes (<code>inits</code>) and flattening:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">segs</span> = concat . map tails . inits</span><br></pre></td></tr></table></figure>
-<p>稍稍解释一下</p>
+
+<p>Quick sanity check:</p>
 <ul>
-<li><code>inits [1, 2, 3] = [[], [1], [1,2], [1,2,3]]</code></li>
-<li><code>tails [1, 2] = [[1, 2], [2], []]</code></li>
+<li><code>inits [1, 2, 3] = [[], [1], [1, 2], [1, 2, 3]]</code></li>
+<li><code>tails [1, 2]    = [[1, 2], [2], []]</code></li>
 <li><code>concat :: [[a]] -&gt; [a]</code></li>
 </ul>
-<p>我们把 <code>segs</code> 代入回去</p>
+<p>Substitute <code>segs</code> into our spec:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . concat . map tails . inits</span><br></pre></td></tr></table></figure>
-<p>注意到 <code>concat</code> 就是脱去一层 <code>[]</code>，所以我们可以“以多加一层 <code>map</code>”为代价把 <code>map sum</code> 往右移动。</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . concat . map (map sum) . map tails . inits</span><br></pre></td></tr></table></figure>
-<p>同时考虑到</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 把列表拍平了再求最大值 = 对每个子列求最大值再对产生的结果求最大值</span></span><br><span class="line"><span class="title">maximum</span> . concat = maximum . map maximum</span><br></pre></td></tr></table></figure>
-<p>所以</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> =  maximum . map maximum . map (map sum) . map tails . inits</span><br><span class="line"><span class="comment">--- 然后应用我们刚刚的观察 `map f . map g = map (f.g)`，我们有</span></span><br><span class="line"><span class="title">maxSubsequenceSum</span> =  maximum . map (maximum . map sum . tails) . inits</span><br></pre></td></tr></table></figure>
 
-<p>让我们把括号里的东西打开好好看看</p>
+<p>Since <code>concat</code> just flattens one layer of brackets, pushing <code>map sum</code> past <code>concat</code> lifts it by one <code>map</code> (<code>map f . concat = concat . map (map f)</code>):</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . concat . map (map sum) . map tails . inits</span><br></pre></td></tr></table></figure>
+
+<p>Next, taking the maximum of a flattened list of lists is the same as taking the maximum of each inner list first, then taking the outer maximum (<code>maximum . concat = maximum . map maximum</code>):</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map maximum . map (map sum) . map tails . inits</span><br><span class="line"><span class="comment">-- Now fuse the three adjacent maps via `map f . map g = map (f . g)`:</span></span><br><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map (maximum . map sum . tails) . inits</span><br></pre></td></tr></table></figure>
+
+<p>Zoom in on the expression inside <code>map (...)</code>:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maximum</span> . map sum . tails</span><br></pre></td></tr></table></figure>
-<p>就是在看所有从当前位置加到结尾的序列里，最大的和是多少</p>
-<p>这个其实等价于如下函数</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">foldl</span> f <span class="number">0</span></span><br></pre></td></tr></table></figure>
-<p>其中 <code>f a b = if a &lt; 0 then b else a + b</code>。简单理解就是，假如对目前为止的和是个负数，那还不如直接扔了，算之后到结尾的和，这样一定更大；不然的话就接着把和算下去。</p>
-<p>所以我们有</p>
+
+<p>Applied to any prefix <code>[x_1, ..., x_k]</code>, it computes the maximum suffix sum ending at <code>x_k</code> (including the empty suffix of sum <code>0</code>). A moment’s thought (or Horner’s rule &#x2F; fold-fusion!) shows this is a single left fold:</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">foldl</span> f <span class="number">0</span></span><br><span class="line">  <span class="keyword">where</span> f acc x = max <span class="number">0</span> (acc + x) <span class="comment">-- equivalently: if acc + x &lt; 0 then 0 else acc + x</span></span><br></pre></td></tr></table></figure>
+
+<p><em>(Note: whether non-empty or empty subarrays are allowed only shifts the base case; with empty subarray allowed &#x3D; <code>0</code>, <code>f acc x = max 0 (acc + x)</code>—or <code>if acc &lt; 0 then x else acc + x</code> for non-empty prefixes!)</em></p>
+<p>Substitute <code>foldl f 0</code> back in:</p>
 <figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map (foldl f <span class="number">0</span>) . inits</span><br></pre></td></tr></table></figure>
 
-<p>剩下就是纯代数变换了 <code>map (foldl ...) . inits = scanl ...</code></p>
-<p>所以</p>
-<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . scanl f <span class="number">0</span> <span class="comment">-- 这就是 Kadane 算法</span></span><br></pre></td></tr></table></figure>
+<p>Now apply the classic <strong>Scan Lemma</strong>: folding over every prefix of a list (<code>map (foldl f e) . inits</code>) is <em>literally</em> <code>scanl f e</code> in $O(n)$!</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . scanl f <span class="number">0</span> <span class="comment">-- Kadane&#x27;s O(n) algorithm!</span></span><br></pre></td></tr></table></figure>
 
-<div class="note info"><p>这种推导叫做 BMF (Bird-Meertens Formalism) 。这是一种将程序逻辑转化为代数运算的理论框架，核心思想是像解代数方程一样，通过等式变换将“规格说明”推导为“高效算法”。它通过一系列严谨的数学定律（如融合定律、扫描引理等），消去计算过程中的冗余结构，让复杂的算法优化（如从 $O(n^2)$ 到 $O(n)$）变成纯粹的符号推导过程。</p></div>
-<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>“写程序就是写证明”这件事，第一次知道的时候感觉 CPU 都烧了。不过真的看到 <code>A+B=B+A</code> 的证明是可以被写出来之后，慢慢也就理解了。</p>
-<p>“算法是可以被计算的时候”，又一次把我 CPU 干烧了。我看到了坚持纯函数可以让抽象的力量发挥多大的作用。虽然在计算 Kadane 算法的时候，中间的 <code>f</code> 还是需要一些思考的，但是其他的步骤，几乎就是纯粹的、‘无脑’的代数式变换。</p>
-<p>函数式真神奇！</p>
+<div class="note info"><p>This style of program derivation is called <strong>BMF (Bird–Meertens Formalism)</strong>, or * Squiggol*. Its core philosophy is to start with a transparently correct specification and derive an optimal algorithm by pure equational laws (map fusion, fold promotion, the scan lemma)—turning an $O(n^3) \to O(n)$ optimization into clean symbolic algebra!</p></div>
+<h2 id="Closing-Thoughts"><a href="#Closing-Thoughts" class="headerlink" title="Closing Thoughts"></a>Closing Thoughts</h2><p>The first time I heard “writing a program is writing a mathematical proof,” my brain nearly short-circuited—until I watched GHC typecheck a full inductive proof of <code>a + b = b + a</code>.</p>
+<p>The first time I saw an algorithm <em>calculated</em> like an algebra homework problem, my brain short-circuited all over again. Once you commit to pure functions, abstraction pays compound interest: aside from recognizing the small step function <code>f</code>, every single step from $O(n^3)$ brute force to Kadane’s $O(n)$ algorithm was mechanical symbolic rewriting.</p>
+<p>Functional programming really is magical!</p>
 
     </div>
 
@@ -418,13 +436,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2026/03/30/wtf-1/" rel="prev" title="Why Transparent Functional (1): Lambda 演算">
-                  <i class="fa fa-angle-left"></i> Why Transparent Functional (1): Lambda 演算
+                <a href="/2026/03/30/wtf-1/" rel="prev" title="Why Transparent Functional (1): Lambda Calculus">
+                  <i class="fa fa-angle-left"></i> Why Transparent Functional (1): Lambda Calculus
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/04/21/wtf-3/" rel="next" title="Why Transparent Functional (3): 范畴论与 Monad">
-                  Why Transparent Functional (3): 范畴论与 Monad <i class="fa fa-angle-right"></i>
+                <a href="/2026/04/21/wtf-3/" rel="next" title="Why Transparent Functional (3): Category Theory and Monads">
+                  Why Transparent Functional (3): Category Theory and Monads <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -448,6 +466,24 @@
 
   <footer class="footer">
     <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>English</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Select language">
+      
+        <option value="en" data-href="/2026/04/08/wtf-2/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2026/04/08/wtf-2/" selected="">
+          简体中文
+        </option>
+      
+    </select>
+  </div>
 
   <div class="copyright">
     &copy; 
@@ -477,8 +513,8 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 <script>
 document.addEventListener('page:loaded', () => {
   if (!CONFIG.page.comments) return;
@@ -492,12 +528,13 @@ document.addEventListener('page:loaded', () => {
         'data-repo-id'          : CONFIG.giscus.repo_id,
         'data-category'         : CONFIG.giscus.category,
         'data-category-id'      : CONFIG.giscus.category_id,
-        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2026/04/07/wtf-2/",
         'data-strict'           : CONFIG.giscus.strict,
         'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
         'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
         'data-theme'            : CONFIG.giscus.theme,
-        'data-lang'             : CONFIG.giscus.lang,
+        'data-lang'             : "en",
         'data-input-position'   : CONFIG.giscus.input_position,
         'data-loading'          : CONFIG.giscus.loading
       },
@@ -505,6 +542,6 @@ document.addEventListener('page:loaded', () => {
     }));
 });
 </script>
-
+    
 </body>
 </html>

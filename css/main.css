@@ -1246,7 +1246,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #8f37c6;
+  background: #70ff78;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2678,4 +2678,44 @@ header.header {
   border-radius: 3px;
   box-sizing: border-box;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.08);
+}
+.header-lang-bar {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.85em;
+  color: #777;
+}
+.header-lang-bar a {
+  border-bottom: none;
+  padding: 2px 7px;
+  border-radius: 3px;
+  color: #666;
+  transition: background 0.15s, color 0.15s;
+}
+.header-lang-bar a:hover {
+  color: #222;
+  background: #f0f0f0;
+}
+.header-lang-bar a.active-lang {
+  font-weight: 700;
+  color: #222;
+  background: #eaeaea;
+}
+.post-lang-notice {
+  margin: -5px 0 18px;
+  padding: 6px 12px;
+  background: #f8f9fa;
+  border-left: 3px solid #ccc;
+  border-radius: 2px;
+  font-size: 0.88em;
+  color: #666;
+}
+.post-lang-notice a {
+  margin: 0 4px;
+}
+.post-lang-notice a.current {
+  font-weight: 700;
+  border-bottom: none;
+  color: #222;
+  pointer-events: none;
 }

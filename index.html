@@ -68,6 +68,9 @@
 
 
 
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/index.html">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/index.html">
+  
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
@@ -134,6 +137,12 @@
     </div>
   </div></template>
 
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/index.html" class="active-lang">English</a><span>·</span>
+        <a href="/zh-CN/index.html" class="">简体中文</a>
+    </div>
+  
 </header>
         
   
@@ -200,7 +209,7 @@
   
   
 
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
     <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/2026/04/21/wtf-3/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -219,7 +228,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/04/21/wtf-3/" class="post-title-link" itemprop="url">Why Transparent Functional (3): 范畴论与 Monad</a>
+          <a href="/2026/04/21/wtf-3/" class="post-title-link" itemprop="url">Why Transparent Functional (3): Category Theory and Monads</a>
         </h2>
 
         <div class="post-meta-container">
@@ -252,13 +261,13 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>对于熟悉数学的人来说，Haskell 的类型系统可以直接映射为一个范畴 <strong>Hask</strong>：</p>
+          <p>To anyone comfortable with mathematics, Haskell’s type system looks immediately like a category <strong><code>Hask</code></strong>:</p>
 <ul>
-<li><strong>对象 (Objects)</strong>：Haskell 中的数据类型（如 <code>Int</code>, <code>String</code>, <code>Bool</code>）。</li>
-<li><strong>态射 (Morphisms)</strong>：Haskell 中的纯函数（如 <code>f :: Int -&gt; Bool</code>）。</li>
-<li><strong>组合</strong>：函数的复合 $f \circ g$ 满足结合律，且存在单位元（<code>id</code>）。</li>
+<li><strong>Objects:</strong> Haskell types (<code>Int</code>, <code>String</code>, <code>Bool</code>, …).</li>
+<li><strong>Morphisms:</strong> Pure functions between types (<code>f :: Int -&gt; Bool</code>).</li>
+<li><strong>Composition:</strong> Function composition $f \circ g$ (<code>f . g</code>), which is associative with identity <code>id</code>.</li>
 </ul>
-<p>在纯粹的数学世界里，函数是静态的映射。但在现实编程中，我们经常遇到的一件事情是：计算可能会失败。比如你想要读取的文件不存在（或者没有权限访问），你想除以的东西其实是0，你想追求的女生——其实是男生。</p>
+<p>In pure mathematics, functions are total, static mappings. In real-world programming, however, computations run into messy realities—most notably, <strong>a computation can fail</strong> (a file doesn’t exist, permissions are denied, someone divides by <code>0</code>…).</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/21/wtf-3/#more" rel="contents">
@@ -291,7 +300,7 @@
   
   
 
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
     <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/2026/04/08/wtf-2/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -310,7 +319,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/04/08/wtf-2/" class="post-title-link" itemprop="url">Why Transparent Functional (2): 类型系统与柯里-霍华德同构</a>
+          <a href="/2026/04/08/wtf-2/" class="post-title-link" itemprop="url">Why Transparent Functional (2): Type Systems and the Curry–Howard Isomorphism</a>
         </h2>
 
         <div class="post-meta-container">
@@ -343,8 +352,8 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>这是 WTF 的第二期，我们来聊聊 Haskell，特别是它的类型系统。</p>
-<p>上一期我们聊了 $\lambda$ 演算和图灵机的等价性，我们看到 Haskell 的很多设计其实完全来源于 $\lambda$ 演算（比如 柯里化，比如 函数组合）。这里我想聊聊一个更有意思的东西，叫做 柯里-霍华德同构（Curry - Howard Isomorphism）。</p>
+          <p>Welcome to Episode 2 of the <strong>WTF (<em>Why Transparent Functional</em>)</strong> series! Today let’s talk about Haskell—specifically its type system.</p>
+<p>Last time we explored $\lambda$-calculus and its equivalence with Turing machines, seeing how core Haskell idioms like currying and function composition come straight out of $\lambda$-calculus. Today I want to share something even more mind-bending: the <strong>Curry–Howard Isomorphism</strong>.</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/08/wtf-2/#more" rel="contents">
@@ -377,7 +386,7 @@
   
   
 
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
     <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/2026/03/30/wtf-1/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -396,7 +405,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/03/30/wtf-1/" class="post-title-link" itemprop="url">Why Transparent Functional (1): Lambda 演算</a>
+          <a href="/2026/03/30/wtf-1/" class="post-title-link" itemprop="url">Why Transparent Functional (1): Lambda Calculus</a>
         </h2>
 
         <div class="post-meta-container">
@@ -436,9 +445,9 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的理解是 trivial 的，但这数学是如何影响 Haskell 本身的，才是我更想要知道的。</p>
-<p>同时这一路上也听说了不少东西：单子（Monad）、Y 组合子（Y Combinator）、$\lambda$ 演算（$\lambda$ Calculus）…. 等等等等，他们到底在干啥，他们之间又是什么关系？我一度非常困惑。现在 AI 来了，一下子我有了一个可以讨论的老师。终于是把我之前没搞明白的东西搞明白了，于是就想记录一下这些思考。我也没有什么特别的目标，这也不是一个教程，更像是一个笔记，或者说是一个碎碎念的日记。硬要说的话，希望可以把一些概念归属的层次，以及它们背后的直觉说清楚。</p>
-<p>这是我们 WTF 系列的第一期，我们先从 Lambda 演算说起。</p>
+          <p>I wonder what first comes to mind when people hear about the programming language Haskell. For me, what initially drew me in was the rumor that “it’s connected to category theory.” Later, even after reading plenty of books and writing some Haskell code myself, I still couldn’t pin down <em>where</em> the concrete relationship between the language and mathematics actually lived. I could vaguely see mathematical shadows everywhere, yet I kept wondering: is category theory just here to supply fancy names, or does it genuinely do real work? Most explanations I found online felt slightly unsatisfying too—perhaps because my perspective is backwards from most programmers’: for me, the pure mathematical definitions are trivial, whereas <em>how that mathematics shapes Haskell itself</em> is what I really wanted to understand.</p>
+<p>Along the way I kept bumping into buzzwords—<strong>Monads</strong>, the <strong>Y Combinator</strong>, <strong>$\lambda$-calculus</strong>… What are they actually doing, and how do they fit together? For a long time it felt like a tangled mess. Now, in the age of AI, I finally have a tireless sparring partner to bounce questions off of, and the pieces clicked into place. So I wanted to jot down these reflections—not as a textbook or formal tutorial, more like a personal notebook or thinking diary, trying to put each concept at its proper conceptual layer and make the underlying intuition transparent.</p>
+<p>Welcome to Episode 1 of the <strong>WTF (<em>Why Transparent Functional</em>)</strong> series. Let’s start from $\lambda$-calculus.</p>
 <p>Code is cheap, let’s think.</p>
           <!--noindex-->
             <div class="post-button">
@@ -472,7 +481,7 @@
   
   
 
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
     <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/2019/03/05/bezout-theorem-and-pascal-theorem/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -491,7 +500,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/03/05/bezout-theorem-and-pascal-theorem/" class="post-title-link" itemprop="url">贝祖定理和帕斯卡定理</a>
+          <a href="/2019/03/05/bezout-theorem-and-pascal-theorem/" class="post-title-link" itemprop="url">Bézout's Theorem and Pascal's Theorem</a>
         </h2>
 
         <div class="post-meta-container">
@@ -531,7 +540,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在这篇文章里，我想要介绍一下代数几何里一个很经典的定理——贝祖定理 (Bézout’s theorem) 和它的一个有趣的推论——帕斯卡定理 (Pascal’s theorem)。让我们一起来欣赏一下抽象的力量——这是一个不需要画图也可以证明平面几何定理的过程！</p>
+          <p>In this post, I’d like to introduce a classic theorem in algebraic geometry—Bézout’s theorem—along with one of its delightful corollaries: Pascal’s theorem. Let’s appreciate the power of abstraction together: proving a plane geometry theorem without needing to draw auxiliary lines!</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/03/05/bezout-theorem-and-pascal-theorem/#more" rel="contents">
@@ -564,7 +573,7 @@
   
   
 
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
     <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/2019/03/05/hardest-logic-puzzle-ever/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -583,7 +592,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/03/05/hardest-logic-puzzle-ever/" class="post-title-link" itemprop="url">[4068] 闲谈世上最难的逻辑问题</a>
+          <a href="/2019/03/05/hardest-logic-puzzle-ever/" class="post-title-link" itemprop="url">[4068] Chatting About the Hardest Logic Puzzle Ever</a>
         </h2>
 
         <div class="post-meta-container">
@@ -623,7 +632,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>首先声明这并不是一篇标题党的文章，标题中的“世上最难”不是我说的，是 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever">wikipedia</a> 说的。故事的开始是苦逼的博士狗们一起赶作业，然后<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/SFLiana/activities">尘锐案</a>突然就把这个东西搬了出来，然后大家瞬间两眼放光，纷纷抛弃了作业……当然主要的讨论都是由<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/y-huang-97/activities">Y. Huang</a>和<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/SFLiana/activities">尘锐案</a>进行的，我只是听懂并且理解了他们的做法，不过实在是很有意思，所以记录一下.</p>
+          <p>First off, this isn’t clickbait—“The Hardest Logic Puzzle Ever” isn’t my title, it’s <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever">Wikipedia’s</a>! The story began one evening when a bunch of exhausted PhD students were grinding through homework together, until <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/SFLiana/activities">SFLiana</a> suddenly pulled out this puzzle—at which point everyone’s eyes lit up and homework was immediately abandoned… Most of the heavy lifting was done by <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/y-huang-97/activities">Y. Huang</a> and <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/SFLiana/activities">SFLiana</a>; I mainly followed along and digested their solution, which turned out to be so elegant that I had to write it down.</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/03/05/hardest-logic-puzzle-ever/#more" rel="contents">
@@ -656,7 +665,7 @@
   
   
 
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
     <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/2019/03/04/topology-prime-numbers/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -675,7 +684,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/03/04/topology-prime-numbers/" class="post-title-link" itemprop="url">拓扑与素数</a>
+          <a href="/2019/03/04/topology-prime-numbers/" class="post-title-link" itemprop="url">Topology and Prime Numbers</a>
         </h2>
 
         <div class="post-meta-container">
@@ -715,7 +724,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>数学发展的一大特征就是不断的抽象。因为当一些定理成立的时候，你可能并不知道你已经使用了超出你需要范围的东西，而抽象可以让你看清楚到底哪些条件、性质才是我们需要来证明这个定理的。拓扑学是这样的一门学科，它通过对“开集”这个概念的抽象，发展出了一套波澜壮阔的理论。在这篇文章，我想和大家谈谈拓扑，顺便聊聊如何用拓扑证明素数有无穷多个。</p>
+          <p>One of the defining hallmarks of mathematics is relentless abstraction. When a theorem holds in a familiar setting, you often don’t realize how much extra structure you carried along that wasn’t actually needed—abstraction strips away the noise and reveals the exact properties that make a theorem tick. Topology is a prime example: by abstracting the notion of an “open set,” it grew into a vast and breathtaking subject. In this post, I’d like to introduce the basic idea of topology—and show how topology can prove that there are infinitely many prime numbers.</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/03/04/topology-prime-numbers/#more" rel="contents">
@@ -747,6 +756,24 @@
 
   <footer class="footer">
     <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>English</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Select language">
+      
+        <option value="en" data-href="/index.html" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/index.html" selected="">
+          简体中文
+        </option>
+      
+    </select>
+  </div>
 
   <div class="copyright">
     &copy; 
@@ -776,8 +803,8 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 <script>
 document.addEventListener('page:loaded', () => {
   if (!CONFIG.page.comments) return;
@@ -791,12 +818,13 @@ document.addEventListener('page:loaded', () => {
         'data-repo-id'          : CONFIG.giscus.repo_id,
         'data-category'         : CONFIG.giscus.category,
         'data-category-id'      : CONFIG.giscus.category_id,
-        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-mapping'          : 'specific',
+        'data-term'             : "",
         'data-strict'           : CONFIG.giscus.strict,
         'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
         'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
         'data-theme'            : CONFIG.giscus.theme,
-        'data-lang'             : CONFIG.giscus.lang,
+        'data-lang'             : "en",
         'data-input-position'   : CONFIG.giscus.input_position,
         'data-loading'          : CONFIG.giscus.loading
       },
@@ -804,6 +832,6 @@ document.addEventListener('page:loaded', () => {
     }));
 });
 </script>
-
+    
 </body>
 </html>

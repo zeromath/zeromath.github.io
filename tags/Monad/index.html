@@ -68,6 +68,9 @@
 
 
 
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/tags/Monad/index.html">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/tags/Monad/index.html">
+  
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
@@ -134,6 +137,12 @@
     </div>
   </div></template>
 
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/tags/Monad/index.html" class="active-lang">English</a><span>·</span>
+        <a href="/zh-CN/tags/Monad/index.html" class="">简体中文</a>
+    </div>
+  
 </header>
         
   
@@ -222,7 +231,7 @@
 
       <div class="post-title">
           <a class="post-title-link" href="/2026/04/21/wtf-3/" itemprop="url">
-            <span itemprop="name">Why Transparent Functional (3): 范畴论与 Monad</span>
+            <span itemprop="name">Why Transparent Functional (3): Category Theory and Monads</span>
           </a>
       </div>
 
@@ -241,6 +250,24 @@
 
   <footer class="footer">
     <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>English</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Select language">
+      
+        <option value="en" data-href="/tags/Monad/index.html" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/tags/Monad/index.html" selected="">
+          简体中文
+        </option>
+      
+    </select>
+  </div>
 
   <div class="copyright">
     &copy; 
@@ -270,8 +297,8 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
 <script>
 document.addEventListener('page:loaded', () => {
   if (!CONFIG.page.comments) return;
@@ -285,12 +312,13 @@ document.addEventListener('page:loaded', () => {
         'data-repo-id'          : CONFIG.giscus.repo_id,
         'data-category'         : CONFIG.giscus.category,
         'data-category-id'      : CONFIG.giscus.category_id,
-        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-mapping'          : 'specific',
+        'data-term'             : "tags/Monad/",
         'data-strict'           : CONFIG.giscus.strict,
         'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
         'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
         'data-theme'            : CONFIG.giscus.theme,
-        'data-lang'             : CONFIG.giscus.lang,
+        'data-lang'             : "en",
         'data-input-position'   : CONFIG.giscus.input_position,
         'data-loading'          : CONFIG.giscus.loading
       },
@@ -298,6 +326,6 @@ document.addEventListener('page:loaded', () => {
     }));
 });
 </script>
-
+    
 </body>
 </html>
