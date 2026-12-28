@@ -1,5 +1,5 @@
 ---
-title: "贝祖定理和帕斯卡定理"
+title: "Bézout's Theorem and Pascal's Theorem"
 date: 2019-03-05 15:51:51
 updated: 2024-11-17 13:27:45
 categories: Math
@@ -9,85 +9,84 @@ tags:
 mathjax: true
 ---
 
-在这篇文章里，我想要介绍一下代数几何里一个很经典的定理——贝祖定理 (Bézout’s theorem) 和它的一个有趣的推论——帕斯卡定理 (Pascal’s theorem)。让我们一起来欣赏一下抽象的力量——这是一个不需要画图也可以证明平面几何定理的过程！
+In this post, I'd like to introduce a classic theorem in algebraic geometry—Bézout's theorem—along with one of its delightful corollaries: Pascal's theorem. Let's appreciate the power of abstraction together: proving a plane geometry theorem without needing to draw auxiliary lines!
 
 <!-- more -->
 
-## 帕斯卡定理
+## Pascal's Theorem
 
-帕斯卡定理，是指圆锥曲线的内接六边形其三条对边的交点共线。在圆锥曲线是圆的时候，如下面这个（丑到爆炸的）图所示
+Pascal's theorem states that if a hexagon is inscribed in a conic section, then the three intersection points of its three pairs of opposite sides are collinear. When the conic is a circle, it looks like the (painfully ugly) diagram below:
 
 ![Pascal's theorem](pascal.png)
 
-这个定理有很多证明，比如我们可以用梅涅劳斯定理来证明圆的情形，参见[帕斯卡定理](https://zh.wikipedia.org/wiki/%E5%B8%95%E6%96%AF%E5%8D%A1%E5%AE%9A%E7%90%86)。搞竞赛的小伙伴说不定还自己证明过。对于的任意圆锥曲线，它们可以投影变换成圆，所以这个命题对任意圆锥曲线都成立。
+There are many proofs of this theorem. For instance, one can prove the circle case using Menelaus's theorem (see [Pascal's theorem](https://en.wikipedia.org/wiki/Pascal%27s_theorem)). Folks who did math competitions might have even proved it themselves. Since any non-degenerate conic can be projectively transformed into a circle, the statement holds for arbitrary conics.
 
-当这个圆锥曲线退化成两条相交直线的时候，帕斯卡定理就退化成了帕普斯（六边形）定理 (Pappus’s hexagon theorem)。
+When the conic degenerates into a pair of intersecting lines, Pascal's theorem specializes to Pappus's hexagon theorem:
 
 ![Pappus's theorem](pappus.png)
 
-这个定理也是有各种经典的证明。单单算我在博士期间上过的组合课，就看到好几种不同的证明了。最近学到的一种是用 Grassmann-Cayley 代数证的（这也是一个不错的 topic，以后可以聊聊）。上图也是我那门课我自己记的笔记的截图。
+This theorem also boasts numerous classic proofs. In the combinatorics courses I took during my PhD alone, I saw several different ones—most recently a proof via Grassmann–Cayley algebra (another great topic to chat about someday). The picture above is a screenshot directly from my own lecture notes for that course.
 
-而这篇文章主要想要探讨的，不是用这些“硬算”的办法来证明这（两）个定理。我即将介绍的，是一种抽象的数学技术证明的方法。我们将再一次见证数学的抽象的力量！
+What I want to explore today, however, is not any of these "brute-force calculation" proofs. Instead, I'll present a proof using abstract mathematical machinery. Once again, we will witness the power of abstraction in mathematics!
 
-## 代数几何
+## Algebraic Geometry
 
-大家可能多多少少听说过代数几何是如今数学研究的热门学科。但是代数几何到底是个啥？和我们上的那门叫“代数与几何”的课又有什么区别？
+You've probably heard that algebraic geometry is a major area of modern mathematical research. But what *is* algebraic geometry, really? And how does it differ from the undergraduate "Algebra and Geometry" course we took in college?
 
-{% asset_img middle-AG.JPG "middle-AG" %}
+![middle-AG](middle-AG.JPG)
 
-笼统的说，代数几何就是研究多项式的零点。一个多项式的所有零点构成的集合，称为一个代数簇 (algebraic variety)。一个简单的例子就是任意一个数轴 $\mathbb{R}$ 上的点，都是一个代数簇——比如 $x=1$ 就是 $x-1=0$ 的零点。同样的，任意有限多个点也是代数簇，比如我们有 5 个点 $0,1,2,3,4$，那这个集合是 $x(x-1)(x-2)(x-3)(x-4)$ 这个多项式的零点。我们上面提到的圆，也是一个代数簇。回忆一下，单位圆在二维平面 $\mathbb{R}^2$ 上对应的方程是 $x^2+y^2=1$。所以单位圆就是多项式 $x^2+y^2-1$ 的零点。当然二维平面上任意一条直线也是一个代数簇。特别的，类比一维的有限个点的情形，我们知道任意有限个直线的并集也是代数簇！它是这些直线对应的多项式的乘积多项式的零点。当然，这个操作看起来很无聊，就是把有限的一些东西摆在一起（取并集）。确实，它和前面一条线、一个圆有着本质的区别。数学家们管这种区别叫（不）可约性 (irreducibility)。简单的说，一条线、一个圆这样的，看起来就是一整块，没法分解成（有限的）更小的代数簇的东西，叫做 *不可约 (irreducible)* 代数簇。而后面那个把一堆不可约代数簇并起来的，就是 *可约 (reducible)* 代数簇。
+Broadly speaking, algebraic geometry studies the zeros of polynomials. The set of all zeros of a polynomial (or family of polynomials) is called an *algebraic variety*. As a simple example, any single point on the real number line $\mathbb{R}$ is an algebraic variety—for instance, $x=1$ is the zero locus of $x-1=0$. Similarly, any finite set of points is an algebraic variety: the 5 points $0,1,2,3,4$ form the zero locus of the polynomial $x(x-1)(x-2)(x-3)(x-4)$. The circle mentioned earlier is also an algebraic variety: recall that the unit circle in $\mathbb{R}^2$ is given by $x^2+y^2=1$, which is the zero locus of $x^2+y^2-1$. Naturally, any line in the plane is an algebraic variety too. In fact, analogous to finite sets of points in 1D, the union of any finite collection of lines is also an algebraic variety—it is cut out by the product of the linear polynomials defining each line! Of course, taking a finite union feels a bit silly: you're just placing several separate pieces next to each other. Indeed, it differs fundamentally from a single line or a single circle. Mathematicians capture this distinction with the notion of *(ir)reducibility*. Roughly speaking, a variety like a single line or circle that forms one coherent piece and cannot be decomposed into a finite union of smaller proper subvarieties is called an *irreducible* algebraic variety; a union of several irreducible pieces is called a *reducible* algebraic variety.
 
-还有一个很重要的特点，就是代数簇的次数 (degree)。粗略的说，既然一的代数簇是一个多项式的零点，那么这个多项式一定是某些次数的多项式，我们定义这个代数簇的次数就是这个多项式的次数。次数为什么重要呢？比如一维的情形，多项式的次数基本就决定了你的代数簇的点数。这里有一个小问题，那就是有重根怎么办？比如 $(x-1)^2$ 是一个二次多项式，但是它只有“一个”零点 $x=1$。这里我们就要发挥一下中文的“博大精深”：这里的次数不仅仅释作次数 (degree)，可以释作重数 (multiplicity)。比如说上面这个例子里，虽然 $x=1$ 是唯一的一个零点，但是它却出现了两**次**！假如带上重数，那么这些多项式的次数就是点的个数。到了二维就不太一样了，随便一次还是二次甚至一百次的多项式，它们往往都有无穷多的点。但是我们还是有一些观察：比如二维情形下，一次多项式（对应的代数簇）只能是直线；你想要曲线，至少需要二次。
+Another crucial invariant is the *degree* of an algebraic variety. Roughly speaking, if a hypersurface is cut out by a (square-free) polynomial, its degree is the degree of that polynomial. Why does degree matter? In 1D, the degree of a polynomial essentially tells you how many points the variety has. There is one catch: what about repeated roots? For example, $(x-1)^2$ is a quadratic polynomial, yet it has only "one" zero, $x=1$. That's where *multiplicity* comes in: although $x=1$ is the unique root, it appears *twice*! Counted with multiplicity, the degree equals the number of points. In 2D things look different—whether a polynomial has degree $1$, $2$, or $100$, its zero locus typically has infinitely many points. Still, degree controls the geometry: in 2D, a degree-1 polynomial can only cut out a line; if you want a genuinely curved conic, you need degree at least $2$.
 
-拼图的最后一块🧩，就是全空间的选取了。注意到 $x-1$ 在一维空间 $\mathbb{R}$ 中是一个点；但是同一个多项式 $x-1$ 放到二维空间 $\mathbb{R}^2$ 中看，就是一条线了！所以我们到底在哪个空间里考虑这些多项式，是很重要的事情。事实上，我们既不在 $\mathbb{R}$ 也不在 $\mathbb{R}^2$ 中考虑！不在 $\mathbb{R}$ 中考虑好理解，因为我们最终要证明一个平面几何的定理，一维的平面几何——有兴趣的读者可以自己研究😂。那为什么也不在 $\mathbb{R}^2$ 中呢？可能有些人知道一个名词，叫做“射影空间”。它的想法很简单：我们知道二维欧氏空间中，任何两条直线要么平行要么香蕉🍌，哦不，相交。但其实还可以换一个说法：“欧氏平面”里的任意两条直线总相交！那平行的怎么办？没关系，我们把他们相交的无穷远点补上就好了！所谓的射影空间 $\mathbb{P}^2$ 就是在 $\mathbb{R}^2$ 的基础上补上所有的无穷远点的集合。上面提到的帕斯卡定理、帕普斯定理，其实都是在射影空间中成立的定理。特别是帕普斯定理，它要求两条相交的直线，但其实两条平行直线也是可以的——它们在射影空间中相交于无穷远点！
+The final piece of the puzzle 🧩 is the choice of ambient space. Notice that $x-1=0$ defines a *point* in 1D space $\mathbb{R}$, whereas the exact same polynomial $x-1=0$ defines a *line* in 2D space $\mathbb{R}^2$! So which ambient space we work in matters enormously. In fact, we will work in neither $\mathbb{R}$ nor $\mathbb{R}^2$! Skipping $\mathbb{R}$ is obvious—we want to prove a theorem of plane geometry (readers interested in 1D plane geometry are welcome to pursue it on their own 😂). Why not $\mathbb{R}^2$, though? You may have heard of *projective space*. The idea is simple: in the Euclidean plane, any two distinct lines either intersect or are parallel 🍌. Wouldn't life be nicer if *every* pair of distinct lines in the plane intersected? What about parallel lines? No problem—we simply adjoin "points at infinity" where parallel lines meet! The projective plane $\mathbb{P}^2$ is obtained from $\mathbb{R}^2$ (or $\mathbb{C}^2$, technically, so we don't miss complex roots!) by adding all points at infinity. Both Pascal's theorem and Pappus's theorem naturally live in projective space—in particular, parallel opposite sides simply meet at a point at infinity!
 
-## 贝祖定理
+## Bézout's Theorem
 
-我们终于可以开始介绍（疯狂简化后的）贝祖定理了。
+We are finally ready to state a (wildly simplified) version of Bézout's theorem.
 
 <div class="theorem">Theorem
-假如 $X$ 是射影空间的一个代数簇（这样的代数簇也称为射影簇）。我们用 $\deg(X)$ 表示它的次数。$Y$ 是另外一个由齐次多项式 $f$ 定义的一个射影簇，自然我们有 $\deg(Y)=\deg(f)$。我们还需要额外假设：没有 $X$ 的某个不可约子集（比如 $X$ 中的一条线）完全包含在 $Y$ 中，那么贝祖定理说
+Let $X$ be an algebraic curve in the projective plane (a projective variety of dimension $1$), with degree $\deg(X)$. Let $Y$ be another projective curve defined by a homogeneous polynomial $f$, so $\deg(Y)=\deg(f)$. Assume further that no irreducible component of $X$ (for instance, a line contained in $X$) is completely contained in $Y$. Then Bézout's theorem says (counting intersection points with multiplicity, over an algebraically closed field):
 $$
 \deg(X\cap Y) = \deg(X)\cdot \deg(Y) = \deg(X)\cdot \deg(f)
 $$
 </div>
 
 <div class="proof">Proof:
-证明是不可能证明的，这篇文章里不可能证明的。解释证明又不会做，就是只能解释解释推论，才能维持得了生活这样子。做数学一个人很无聊，都没有朋友玩 ，瞎写文章发现大家个个都是人才，说话又好听，我超喜欢瞎写东西的！😂
+Proving this is impossible—impossible in this blog post, anyway. I don't know how to explain the full proof concisely here, so I can only explain its corollaries to get by. Doing math alone gets lonely, and everyone reading these ramblings is so talented and supportive—I just love writing random math posts! 😂
 </div>
 
-好了，说正经的，这个证明用到了基本的代数几何知识：代数簇/射影簇（不是我上面的超级简化版本的），坐标环/齐次环，希尔伯特多项式，正合列……所以我们还是聊聊它的推论吧！也就是从标题开始就画的饼🍪：帕斯卡定理
+All jokes aside, a rigorous proof uses foundational algebraic geometry: projective varieties (beyond my cartoon sketch above), coordinate rings / homogeneous coordinate rings, Hilbert polynomials, exact sequences... So let's jump straight to the corollary promised in the title 🍪: Pascal's theorem!
 
 <div class="theorem">Corollary
-假如 $X\subset \mathbb{P}^2$ 是一个二次曲线（圆、椭圆、双曲线、两条直线……）。我们知道它的次数一定是 2: $\deg(X)=2$。在 $X$ 上依次序选六个不同的点 $A,B,C,D,E,F$ 使得 $ABCDEF$ 正好构成一个六边形（如下图）。这个六边形的三组对边分别交于三个点: $P=\overline{AB}\cap \overline{DE},Q=\overline{BC}\cap \overline{EF},R=\overline{CD}\cap \overline{FA}$（平行的对边交于无穷远点，注意我们在 $\mathbb{P}^2$ 中，无穷远点是存在的），那么这三个点 $P,Q,R$ 共线。
+Let $X\subset \mathbb{P}^2$ be a conic (circle, ellipse, hyperbola, pair of lines...), so $\deg(X)=2$. Choose six distinct points $A,B,C,D,E,F$ in order along $X$ forming an inscribed hexagon $ABCDEF$ (such that no three vertices lie on a component of $X$ in the degenerate case). Let the three pairs of opposite sides meet at $P=\overline{AB}\cap \overline{DE}$, $Q=\overline{BC}\cap \overline{EF}$, and $R=\overline{CD}\cap \overline{FA}$ (parallel sides meet at points at infinity in $\mathbb{P}^2$). Then $P, Q, R$ are collinear.
 </div>
 
 ![the proof of Pascal's theorem](pascal-proof.png)
 
 <div class="proof">Proof:
-这次要真的证明了！考虑两个“三次”曲线：$X_1=\overline{AB}\cup\overline{CD}\cup \overline{EF}$ 和 $X_2=\overline{BC}\cup\overline{DE}\cup \overline{FA}$。反应快的人可能已经意识到了：这不就是三条直线摆一起嘛？！回忆一下，这样的集合对应的多项式是每条直线对应的多项式（一次多项式）的乘积：三个一次多项式的乘积，正好就是一个三次多项式。所以这两个确实是三次“曲”线。我们把 $X_1$ 对应的乘出来的三次多项式叫 $f_1$，另一个叫 $f_2$。
+This time it's a real proof! Consider two "cubic curves": $X_1=\overline{AB}\cup\overline{CD}\cup \overline{EF}$ and $X_2=\overline{BC}\cup\overline{DE}\cup \overline{FA}$. Quick-eyed readers will immediately notice: aren't those just two triples of lines?! Recall that the union of three lines is cut out by the product of their three linear defining equations—and a product of three linear polynomials is a cubic homogeneous polynomial. So $X_1$ and $X_2$ really are cubic curves! Let $f_1$ be the cubic polynomial defining $X_1$, and $f_2$ the cubic polynomial defining $X_2$.
 
-首先，这六条线没有哪条线包含了另一条线，所以我们可以应用贝祖定理（令 $X=X_1$ 和 $Y=X_2$），我们知道它们的交是一个次数为 $\deg(X_1)\cdot\deg(X_2)=3\times 3=9$ 的代数簇。刚刚我们说过没有两条直线互相包含，那么几条直线交出来的是什么？当然是点了！所以我们得到一个次数为 9 的一维代数簇。回忆我们之前讨论过，一维的情形下，次数 = 点的个数。所以 $X_1$ 和 $X_2$ 交于 9 个点！其实我们已经知道这 9 个点了——就是 $A,B,C,D,E,F,P,Q,R$ 。所以我们得到一个小结论：$f_1$ 和 $f_2$ 在这九个点上都等于 0。
+First, none of these six lines coincides with another, so we may apply Bézout's theorem to $X_1$ and $X_2$: their intersection has degree $\deg(X_1)\cdot\deg(X_2)=3\times 3=9$. Since no two of the lines coincide, their intersection consists of isolated points, giving $9$ intersection points! Better yet, we already know all $9$ of them: they are precisely $A,B,C,D,E,F,P,Q,R$. Thus both $f_1$ and $f_2$ vanish at all nine points.
 
-下面我们考虑 $X$ 上的任意一个不是上面提到的 $A,B,C,D,E,F$ 这 6 个点的点 $S$。我们声称：存在一个点 $S\in X$ 和两个不全为 0 的数 $a,b$ 使得 $a\cdot f_1(S)+b\cdot f_2(S)= 0$。假如存在一个 $S$ 使得 $f_1(S)=f_2(S)=0$ 那我们取 $a=b=1$ 就可以了。反之则总有 $f_1(S)\neq 0$ 或者 $f_2(S)\neq 0$，那么取 $b=-f_1(S)$ 和 $a=f_2(S)$，则 $a\cdot f_1(S)+b\cdot f_2(S) = f_2(S)\cdot f_1(S)-f_1(S)\cdot f_2(S) = 0$。所以这样的数 $a,b$ 和点 $S$ 总存在。
+Next, pick any point $S \in X$ distinct from the six vertices $A,B,C,D,E,F$. We claim there exist scalars $a,b$, not both $0$, such that $a\cdot f_1(S)+b\cdot f_2(S)= 0$. Indeed, if $f_1(S)=f_2(S)=0$, we can just take $a=b=1$. Otherwise at least one of $f_1(S)$ or $f_2(S)$ is nonzero, so setting $a=f_2(S)$ and $b=-f_1(S)$ gives $a\cdot f_1(S)+b\cdot f_2(S) = f_2(S)f_1(S)-f_1(S)f_2(S) = 0$.
 
-下面令 $X'$ 是多项式 $af_1+bf_2$ 的零点集。我们知道 $A,B,C,D,E,F$ 都是 $f_1$ 和 $f_2$ 的零点，自然也是 $af_1+bf_2$ 的零点。所以 $X'\cap X=\{A,B,C,D,E,F,S\}$ 交于 7 个点！但是我们知道 $\deg(X')=\deg(af_1+bf_2)=3$，所以 $\deg(X'\cap X)=\deg(X')\cdot \deg(X) = 3\times 2=6$ （$X$ 是一个*二次*曲线）。所以这个结论违反了贝祖定理！完了，数学大厦崩塌了！【皮这一下很开心😂】
+Now let $X'$ be the zero locus of the cubic polynomial $af_1+bf_2$. Since $A,B,C,D,E,F$ are zeros of both $f_1$ and $f_2$, they are automatically zeros of $af_1+bf_2$, and by construction $S$ is a zero as well! Hence $X'\cap X$ contains at least the $7$ distinct points $\{A,B,C,D,E,F,S\}$! Yet $\deg(X')=\deg(af_1+bf_2)=3$ and $\deg(X)=2$, so Bézout's theorem predicts $\deg(X'\cap X)=3\times 2=6$. Seven points in an intersection of degree six—Bézout's theorem is broken! The edifice of mathematics has collapsed! (Just kidding 😂)
 
-且慢，我们说这个结论违反贝祖定理，起码它得可以应用贝祖定理呀！结论不成立告诉我们，这里面一定有不满足贝祖定理的条件的地方。返回去看看贝祖定理的条件，哪里有可能不满足？自然是我们的*额外假设：没有 $X$ 的某个不可约子集（比如 $X$ 中的一条线）完全包含在 $Y$ 中*！所以 $X$ 一定有一个不可约的子集完全包含在 $X'$ 中。而我们已经知道 $A,B,C,D,E,F$ 这 6 个“墙头草”既在 $X$ 中也在 $X'$ 中。所以唯一可能就是 $X$ 整个都在 $X'$ 中！所以我们可以写成 $X'=X\cup L$， 其中 $L$ 是某个我们还不咋了解的代数簇。 
+Hold on—to contradict Bézout's theorem, the hypotheses of Bézout's theorem would have to hold! The failure of the conclusion tells us that one of its hypotheses *must* be violated. Looking back, what could possibly fail? Precisely our *extra assumption that no irreducible component of $X$ is completely contained in $X'$*! Therefore, $X$ must have an irreducible component contained in $X'$. (In the non-degenerate case $X$ itself is irreducible, and even when $X$ is a pair of lines in Pappus's theorem, each line already has $3$ of the vertices plus $S$ on one of them, forcing the whole conic $X$ into $X'$.) Thus $X$ is entirely contained in $X'$! That means $af_1+bf_2$ factors, and geometrically $X'=X\cup L$ for some remaining curve $L$.
 
-根据我们的观察，假如一个代数簇分解成了两个代数簇的并，那么它的次数应该是这两个代数簇的次数的和（例如几条直线的并）。现在由于 $X'=X\cup L$ 而 $\deg(X')=3,\deg(X)=2$，根据小学知识，我们知道 $\deg(L)=3-2=1$。我们前面聊过，次数为 1 的只能是直线！所以 $L$ 是一条直线。
+Since degrees add across unions of components, $\deg(X')=3$ and $\deg(X)=2$ give, by elementary-school arithmetic, $\deg(L)=3-2=1$. And as we noted earlier, a degree-$1$ curve in $\mathbb{P}^2$ can only be a line! Thus $L$ is a straight line.
 
-最后，注意到 $P,Q,R$ 都是 $f_1$ 和 $f_2$ 的零点，所以它们都是 $af_1+bf_2$ 的零点，从而它们都在 $X'$ 中。我们又知道这三个点不在 $X$ 中，所以！它们只能在 $L$ 中！所以，换个说法，这三个点在同一条直线 $L$ 上！🎉🎉🎉 $\blacksquare$
+Finally, notice that $P,Q,R$ are also common zeros of $f_1$ and $f_2$, hence zeros of $af_1+bf_2$, so $P,Q,R \in X'=X\cup L$. Since $P,Q,R$ do not lie on the conic $X$ (in general position; a continuity/multiplicity check handles tangencies), they have nowhere else to go—all three must lie on the line $L$! In other words, $P,Q,R$ are collinear! 🎉🎉🎉 $\blacksquare$
 </div>
 
-## 后记
+## Afterword
 
-以上证明来自于 [Andreas Gathmann](https://www.mathematik.uni-kl.de/en/agag/people/head/prof-dr-andreas-gathmann/) 的[代数几何讲义](https://www.mathematik.uni-kl.de/~gathmann/class/alggeom-2002/alggeom-2002.pdf)中的定理 6.2.5。我第一次学到它的时候真的被震惊了——从来没想到过抽象的代数几何可以给出如此经典且具体的平面几何的定理的漂亮的证明！从那儿以后就一直想着有一天想要写出来分享给大家，今天算是了却了一桩心愿。感谢你读到这里🙏。
+The proof above comes from Theorem 6.2.5 of [Andreas Gathmann](https://www.mathematik.uni-kl.de/en/agag/people/head/prof-dr-andreas-gathmann/)'s [Algebraic Geometry lecture notes](https://www.mathematik.uni-kl.de/~gathmann/class/alggeom-2002/alggeom-2002.pdf). The first time I learned it, I was genuinely blown away—I never imagined that abstract algebraic geometry could deliver such an effortlessly clean proof of a concrete, classical theorem of plane geometry! Ever since then, I've wanted to write it up and share it. Today that wish is finally fulfilled. Thank you for reading all the way to the end 🙏.
 
-## 参考文献
+## References
 
-1. [Pascal’s theorem](https://en.wikipedia.org/wiki/Pascal%27s_theorem)
-2. [Pappus’s hexagon theorem](https://en.wikipedia.org/wiki/Pappus%27s_hexagon_theorem)
-3. [Bézout’s theorem](https://en.wikipedia.org/wiki/B%C3%A9zout%27s_theorem)
-4. [贝祖定理](https://zh.wikipedia.org/wiki/%E8%B2%9D%E7%A5%96%E5%AE%9A%E7%90%86)
-5. [Andreas Gathmann 的代数几何讲义](https://www.mathematik.uni-kl.de/~gathmann/class/alggeom-2002/alggeom-2002.pdf)
+1. [Pascal's theorem](https://en.wikipedia.org/wiki/Pascal%27s_theorem)
+2. [Pappus's hexagon theorem](https://en.wikipedia.org/wiki/Pappus%27s_hexagon_theorem)
+3. [Bézout's theorem](https://en.wikipedia.org/wiki/B%C3%A9zout%27s_theorem)
+4. [Andreas Gathmann's Algebraic Geometry Notes](https://www.mathematik.uni-kl.de/~gathmann/class/alggeom-2002/alggeom-2002.pdf)

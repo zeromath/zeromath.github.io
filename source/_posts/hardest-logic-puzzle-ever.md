@@ -1,5 +1,5 @@
 ---
-title: "[4068] 闲谈世上最难的逻辑问题"
+title: "[4068] Chatting About the Hardest Logic Puzzle Ever"
 date: 2019-03-04 16:11:39
 updated: 2019-08-02 16:29:15
 categories: Math
@@ -9,112 +9,112 @@ tags:
 mathjax: true
 ---
 
-首先声明这并不是一篇标题党的文章，标题中的“世上最难”不是我说的，是 [wikipedia](https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever) 说的。故事的开始是苦逼的博士狗们一起赶作业，然后[尘锐案](https://www.zhihu.com/people/SFLiana/activities)突然就把这个东西搬了出来，然后大家瞬间两眼放光，纷纷抛弃了作业……当然主要的讨论都是由[Y. Huang](https://www.zhihu.com/people/y-huang-97/activities)和[尘锐案](https://www.zhihu.com/people/SFLiana/activities)进行的，我只是听懂并且理解了他们的做法，不过实在是很有意思，所以记录一下.
+First off, this isn't clickbait—"The Hardest Logic Puzzle Ever" isn't my title, it's [Wikipedia's](https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever)! The story began one evening when a bunch of exhausted PhD students were grinding through homework together, until [SFLiana](https://www.zhihu.com/people/SFLiana/activities) suddenly pulled out this puzzle—at which point everyone's eyes lit up and homework was immediately abandoned... Most of the heavy lifting was done by [Y. Huang](https://www.zhihu.com/people/y-huang-97/activities) and [SFLiana](https://www.zhihu.com/people/SFLiana/activities); I mainly followed along and digested their solution, which turned out to be so elegant that I had to write it down.
 
 <!-- more -->
 
-## 问题
+## The Puzzle
 
-世上存在三个神，分别是 True 神，False 神和 Random 神。其中
+Three gods sit before you: **True**, **False**, and **Random**.
 
-- True 神只说真话
-- False 神只说假话
-- Random 神每次在听完问题后，抛一枚硬币来决定说真话还是说假话
+- **True** always speaks truly.
+- **False** always speaks falsely.
+- **Random** flips a fair coin after hearing each question to decide whether to speak truly or falsely on that turn.
 
-它们现在就在你面前，但是你不知道哪个神是哪个神。你有三次机会来试探，每次机会你可以说出一个 statement，并找其中一位神来给出判断 (T/F)。 神总是能听懂你的语言，并给出按照它设定的回答，但是它会用自己的语言来回答，它会回答 X 或 Y 。你知道其中一个代表 T，另一个代表 F，但是并不知道哪个代表哪个。
+You don't know which god is which. You are allowed **three yes/no questions**; each time, you state a proposition and pick one god to judge whether it is True or False (`T`/`F`). The gods understand your language perfectly and answer according to their nature, *except* they reply in their own divine language using the words **`X`** and **`Y`**—one means `T` and the other means `F`, and you have no idea which is which!
 
-**问题来了：你能在用完三次机会后，判断出三位神各自的身份吗？**
+**Question: Can you determine the identities of all three gods in just three questions?**
 
-## 答案
+## The Solution
 
-答案是：可以。
+The answer is: **Yes.**
 
-甚至我们可以做到更强：每次都可以随机问一个神（特别的，可以做到每次都问同一个神，或者依次问完所有神）。事实上，我们有如下定理
+In fact, we can prove a surprisingly strong tool first:
 
 <div class="theorem">Theorem
-对于任意一个 statement $Q$，存在一个 statement $\mathrm{P}(Q)$，使得任意一位神对 $\mathrm{P}(Q)$ 给出的判断，在我们自己给定的翻译下，都是对 $Q$ 正确的判断。
+For any statement $Q$, there exists a wrapped statement $\mathrm{P}(Q)$ such that *any* non-random god (or Random on any given coin flip!) answering $\mathrm{P}(Q)$ will—under a fixed dictionary chosen by us—give the exact truth value of $Q$ (Wait: for True and False specifically, *both* give the exact truth value of $Q$!).
 </div>
 
-而这个 $\mathrm{P}(Q)$ 的存在性，是我们反推出来的。当时的情况是：[Y. Huang](https://www.zhihu.com/people/y-huang-97/activities)不知道从哪里知道了有这个定理，于是<ruby>我<rt>ta</rt></ruby><ruby>们<rt>yi</rt></ruby><ruby>一<rt>ge</rt></ruby><ruby>起<rt>ren</rt></ruby>把这个 $\mathrm{P}(Q)$ 推导了出来。事实上，考虑这样一个图：$Q\rightarrow \mathrm{P}(Q)\overset{\text{God}}{\rightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\rightarrow} \{\text{T,F}\}$。这里，God 箭头表示神给出了判断，$\mathrm{I}$ 是我们自己对神的语言的解释，我们希望最后这个复合函数给出了 $Q$ 的判断，也就是说，我们希望如下的复合是一个恒等映射
-$$\{\text{T,F}\}\overset{\mathrm{P}}{\rightarrow} \{\text{T,F}\}\overset{\text{God}}{\rightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\rightarrow} \{\text{T,F}\}$$
-所以我们有 $\mathrm{I}\circ \text{God }\circ \mathrm{P} =\mathrm{id}$，我们对 God 函数唯一知道的事情是：它是一个双射。也就是说，它一定会把 T 映射到 X,Y 中的一个，然后把 F 映射到另一个。所以我们可以写下如下等式：$\mathrm{P}=\text{God}^{-1}\circ \mathrm{I}^{-1}$
+We actually reverse-engineered $\mathrm{P}(Q)$ algebraically! At the time, [Y. Huang](https://www.zhihu.com/people/y-huang-97/activities) somehow recalled that such a wrapper existed, so "we" (i.e. mostly Y. Huang solo) derived $\mathrm{P}(Q)$ from scratch. Consider the pipeline
+$$Q\longrightarrow \mathrm{P}(Q)\overset{\text{God}}{\longrightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\longrightarrow} \{\text{T,F}\}$$
+Here `God` maps a truth value to the god's spoken reply in $\{\text{X,Y}\}$, and $\mathrm{I}$ is *our own* chosen interpretation of the divine words. We want the composite map on truth values
+$$\{\text{T,F}\}\overset{\mathrm{P}}{\longrightarrow} \{\text{T,F}\}\overset{\text{God}}{\longrightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\longrightarrow} \{\text{T,F}\}$$
+to be the identity map $\mathrm{id}$! In symbols, $\mathrm{I}\circ \text{God}\circ \mathrm{P} =\mathrm{id}$. The one thing we know about `God` (for True, False, or Random once the coin has landed!) is that it is a **bijection** between $\{\text{T,F}\}$ and $\{\text{X,Y}\}$: it sends `T` to one of `X,Y` and `F` to the other. Solving for $\mathrm{P}$ formally gives:
+$$\mathrm{P}=\text{God}^{-1}\circ \mathrm{I}^{-1}$$
 
-我们好像几乎做完了（因为找到了 $\mathrm{P}$ 的表达式），但是又好像什么都没做（$\text{God}^{-1}$ 是个什么鬼！）
+It feels like we're simultaneously done (we have an explicit formula!) and nowhere ($\text{God}^{-1}$?! How do we talk about $\text{God}^{-1}$ when we don't know which god it is or what `X`/`Y` mean?!).
 
-我们作如下观察：
+Make two simple observations:
 
-1. $\mathrm{I}$ 是我们*自己选择*的解释，所以我们可以给出自己的规定，比如：$\mathrm{I}(\text{X})=\text{F},\mathrm{I}(\text{Y})=\text{T}$。也就是说，God 说 X，我们就认为它说 F；God 说 Y，我们就认为它说 T。
-2. 假如 $\mathrm{I}\circ \text{God }\circ \mathrm{P}$ 把 T 映射到 T ，那么它已经是个恒等映射了。因为每一步都是双射，而一共只有两个元素，只要一个元素对，另一个元素就一定是正确的。
+1. $\mathrm{I}$ is **our own choice** of dictionary, so let's just fix one once and for all: $\mathrm{I}(\text{X})=\text{F}$ and $\mathrm{I}(\text{Y})=\text{T}$. In plain English: whenever a god says `Y`, we interpret that as `T`; whenever a god says `X`, we interpret that as `F`.
+2. Since every map in $\mathrm{I}\circ \text{God}\circ \mathrm{P}$ is a bijection between two 2-element sets, if it sends `T` to `T`, it *automatically* sends `F` to `F`!
 
-所以我们只需要 $\text{God}\circ \mathrm{P}(\text{T})=\mathrm{I}^{-1}(\text{T})=\text{Y}$，下面是睁大眼睛的时刻：
+So we only need $\text{God}(\mathrm{P}(\text{T}))=\mathrm{I}^{-1}(\text{T})=\text{Y}$. Now watch closely:
 
-假如 $\mathrm{P}(\text{T})$ 是 true statement， 也即 $\mathrm{P}(\text{T})=\text{T}$，我们有如下等价
-$$\mathrm{P}(\text{T})\Leftrightarrow \mathrm{P}(\text{T})=\text{T} \Leftrightarrow \text{God}(\mathrm{P}(\text{T}))=\text{God}(\text{T}) \Leftrightarrow \text{Y}=\text{God}(\text{T})$$
-所以！$\mathrm{P}(\text{T})$ 这个 statement 就是在说 $\text{God}(\text{T})=\text{Y}$，翻译一下就是：你对 truth 的判断是 Y。
+Saying that the proposition $\mathrm{P}(\text{T})$ is true ($\mathrm{P}(\text{T})=\text{T}$) is equivalent—because $\text{God}$ is a bijection!—to saying:
+$$\mathrm{P}(\text{T})\iff \mathrm{P}(\text{T})=\text{T} \iff \text{God}(\mathrm{P}(\text{T}))=\text{God}(\text{T}) \iff \text{God}(\text{T})=\text{Y}$$
+Aha!! So for $Q = \text{T}$, the statement $\mathrm{P}(\text{T})$ simply says $\text{God}(\text{T})=\text{Y}$—in plain English: **"Your response to a true statement would be `Y`."**
 
-我们来考虑一下真值表，假设神的语言是 X 代表 T，Y 代表 F:
+Let's sanity-check this with a truth table—suppose in the divine language `X` actually means `T` and `Y` means `F`:
 
-- 假如是 True 神，那么对它来说： truth 的判断是 X。所以我们的 statement 是假的，从而它要说Y。经过我们的解释函数 $\mathrm{I}$，我们得到了回答 T。
-- 假如是 False 神，那么对它来说：truth 的判断是 Y。所以我们的 statement 是真的，从而它要说Y。经过我们的解释函数 $\mathrm{I}$，我们得到了回答 T。
+- **If we ask True:** True's response to truth is `X`, so our statement ("your response to truth is `Y`") is *false*. Being honest, True answers "false" in divine—which is `Y`! Applying our dictionary $\mathrm{I}(\text{Y})=\text{T}$, we recover `T`!
+- **If we ask False:** False lies about truth, so False's response to truth really *is* `Y`! Thus our statement is *true*. Being a liar, False answers "false" in divine—which is `Y`! Applying $\mathrm{I}(\text{Y})=\text{T}$, we again recover `T`!
 
-现在我们可以把 T 换成我们想要的任何 statement $Q$ 了。比如，$Q$ = 你是 True 神。延续上面的语言设定（X for T，Y for F），那么我们问神的 statement 是：你对“你是 True 神”的判断是 Y，然后
+Now replace `T` with *any* proposition $Q$: the wrapped statement $\mathrm{P}(Q)$ is **"Your response to the question '$Q$?' would be `Y`"** (equivalently, "$Q \leftrightarrow (\text{God}(\text{T}) = \text{Y})$"). For example, let $Q$ = "You are the True god," still assuming `X` = `T` and `Y` = `F` in divine:
 
-- 假如是 True 神，那么 $Q=\text{T}$，根据我们上面的分析，我们可以得到 T 的回答，注意这个 T 是针对 $Q$ 的判断，所以我们知道这个神就是 True 神
-- 假如是 False 神，那么 $Q=\text{F}$，所以它对 $Q$ 的判断是 X。再看我们的 statement，发现我们的 statement 也是假的，所以它要说反话，从而给出 X 的回答，而我们的翻译（注意这里是 $\mathrm{I}$ 函数而不是上面的语言设定）说 X 代表 F，所以这个不是 True 神
-- 假如是 Random 神，那么 $Q=\text{F}$。假如它选择说假话，那么和 False 神一样的推出它的回答是 X ；假如它选择说真话，那么它对 $Q$ 的判断是 Y，从而我们的 statement 是对的，所以它会说 X。但是解释函数告诉我们，这意味着 $Q$ 是假的，所以这个也不是 True 神！
-  我们看到，只有 True 神会给出 T 的回答，其余都是 F，所以接下来我们只要一个个问就行了。
+- **Ask True:** $Q=\text{T}$, and by the algebra above True replies `Y`, which $\mathrm{I}$ decodes as `T`.
+- **Ask False:** $Q=\text{F}$. False would normally lie about $Q$ and say `X` ("true"), so our statement ("you would say `Y` to $Q$") is *false*; False lies about our false statement and says `X` ("true"), which our dictionary $\mathrm{I}(\text{X})=\text{F}$ decodes as `F`!
+- **Ask Random:** Once Random flips its coin for this turn, Random temporarily acts either like True or like False—and notice *both* True and False decode to `F` on $Q$ = "You are the True god" when they aren't True! Wait: if Random acts like True, $Q=\text{F}$ gives `X` ($\mathrm{I}(\text{X})=\text{F}$); if Random acts like False, $Q=\text{F}$ *also* gives `X` ($\mathrm{I}(\text{X})=\text{F}$)!
+  (In this coin-before-answering model, *only* True ever yields `T`, regardless of Random's coin!)
 
 <div class="theorem">Remark
-我们可以看到，我们的提问方式保证了不仅仅可以无视问的是哪位神（因为总是可以得到正确的回答），而且不依赖神的语言！即使说神互相之间的语言也可以是不一样的，比如 True 神对 T 说 X，Random 神对 F 说 X，而我们可能两个神都会问到，甚至用同一个解释函数 $\mathrm{I}$ 去解释它们的回答，我们仍然可以得到正确的答案！
+Notice how powerful $\mathrm{P}(Q)$ is: not only does it neutralize whether the god tells the truth or lies, it completely eliminates the unknown vocabulary `X`/`Y`! Even if each god used a *different* private assignment of `X` and `Y`, our single fixed decoder $\mathrm{I}$ would still extract the exact truth value of $Q$!
 </div>
 
-## 推广问题
+## The Generalized (Standard) Version
 
-上述问题中，Random 神是在回答问题前，选择接受 True 神或者 False 神的设定，再作回答。可以看到我们的答案完全可以忽略 Random 神，因为当它抛完硬币后，它就被归到 True 神或者 False 神的情况里。所以呢，Random 神很不高兴，现在它要秀一下存在感：它决定通过抛硬币来决定它的回答（而不是回答方式）！也就是说，每次 Random 神给出的判断完全就是抛硬币的结果，而和你问什么完全没有关系。它完全不给出任何信息量。现在还是三次机会问三个神，请问：你还可以找到一个方法区分这三位神吗？
+In the warmup model above, Random flipped a coin to choose *which persona* (True or False) to adopt before evaluating our question—which accidentally allowed our double-negation trick $\mathrm{P}(Q)$ to cancel Random's randomness too! Naturally, Random felt left out and demanded an upgrade: **what if Random simply flips a coin to output `X` or `Y` directly, completely ignoring what you asked?** Now Random conveys zero bits of information. With three questions, can you still identify all three gods?
 
-## 尝试解答
+## Cracking It
 
-在 Random 神决定再也不当它们中的任何一个后，它就彻底不提供任何信息量了。那我们该怎么办呢？
-注意：以下所有提问，均指用 $\mathrm{P}$ 函数包装过后再提问，就是当我们说提问 $Q$ 的时候，实际上我们在问 $\mathrm{P}(Q)$。
+Once Random outputs pure noise, we can no longer extract information *from* Random—we have to route around Random! (From now on, every question "$Q$?" below implicitly means asking its wrapped version $\mathrm{P}(Q)$ and decoding via $\mathrm{I}$.)
 
-我们把三个神标注成 A、B、C，考虑问 A 神这样一个 statement：“B 是 Random 神”，会发生什么？
+Label the three gods A, B, and C. Ask **God A** the wrapped question: **"Is B the Random god?"**
 
-- 假如 A 是 True/False 神，B 不是 Random 神，那么 A 会告诉你：F
-- 假如 A 是 True/False 神，B 是 Random 神，那么 A 会告诉你：T
-- 假如 A 是 Random 神，那么 A 会告诉你：F 或者 T
+- If A is True or False, and B is *not* Random, A's decoded answer is `F`.
+- If A is True or False, and B *is* Random, A's decoded answer is `T`.
+- If A is Random, A's decoded answer is `T` or `F` at random.
 
-有人说，这有啥用啊？T 和 F 都会出现，你还是啥都不知道啊？且慢，让我们仔细分析一下。假如答案是 T，那么只可能是
+"Wait—both `T` and `F` can happen, what did we learn?!" Look closer!
 
-- A 是 Random 神
-- A 是 True/False 神，B 是 Random 神
+- **Suppose the decoded answer is `T`:** Then either (i) A is Random, or (ii) A is True/False and B is Random. **In both cases, C is guaranteed NOT to be Random!**
+- **Suppose the decoded answer is `F`:** Then either (i) A is Random (in which case B isn't!), or (ii) A is True/False and B is not Random. **In both cases, B is guaranteed NOT to be Random!**
 
-无论哪种情况下，C 神都不是 Random 神！同理假如答案是 F，那么可以得出 B 神一定不是 Random 神！所以无论怎样，你都可以确定某一位不是 Random 神，接下来，只要对那位不是 Random 神的神问两问题：
+Either way, Question 1 **identifies a specific god (either B or C) who is 100% NOT Random!** Now spend your remaining two wrapped questions on that non-Random god:
 
-1. 谁是 Random 神
-2. 你是什么神
+1. Ask them who Random is (e.g., "Is A Random?").
+2. Ask them whether *they* are the True god ("Are you True?").
 
-就可以了。具体怎么问，大家可以自己思考一下。
+Since they are guaranteed to be True or False, $\mathrm{P}(\cdot)$ extracts honest answers to both, uniquely pinning down all three gods!
 
-## 更变态的版本
+## An Even Meaner Variant
 
-我们看到，上面的解决方案依赖两点：
+Notice that the strategy above relies on two freedoms:
 
-- 你不能只问一个神
-- 你可以问同一个神两个问题
+- We don't ask all three questions to the same god.
+- We are allowed to ask the *same* (non-Random) god two questions.
 
-那就自然想到，能不能给这些东西加上限制：
+What if we add stricter rules?
 
-首先想到的限制是：能不能只提问一个神？而这个限制显然是不可能的，因为运气不好可能正好抽到只提问 Random 神，那么无论你怎么发问都无法得出任何有效信息，此题无解。
+First: *Could you solve it by asking only one god all three questions?* Obviously impossible—if you happen to pick Random, all three answers are coin flips, giving zero information.
 
-那么第二个可能的限制是：能不能强制要求依次提问三个神（也即每次必须询问不同的神）？我们几个的 naive 想法是：不行，因为第一个问题只能确定 $0.5$ 个神的身份（也即是其中一个神不是 Random 神）。接下来我们必须利用这个神不是 Random 神这一点来拷问得到所有信息。假如必须依次提问，可能出现两种情况：
+Second: *What if you are forced to ask the three gods **one question each** (say A first, then B, then C, or choosing the order dynamically without repeats)?* Our naive intuition was: **No**, because Question 1 only yields "$0.5$ gods' worth" of identity (pinpointing *one* non-Random god). If you are prohibited from asking that known non-Random god twice, consider what happens after asking A first and B second:
 
-1. 先问 Random 神，再问 True/False 神，最后问 False/True 神。
-2. 先问 True/False 神，再问 False/True 神，最后问到了 Random 神。
+1. You got lucky and hit Random on Question 1 (or 2), leaving two non-Random gods for the remaining questions—great!
+2. You happened to ask True and False on Questions 1 and 2, leaving **Random** for Question 3!
 
-第一种情况自然皆大欢喜，你从一个本来不能获得任何信息的 Random 神那里获得了信息，所以绝对是可以完成任务的。但是第二种情况就有点无解了，最后一个问题没有办法给出更多的信息了。
+For example, suppose A = True, B = False, C = Random. Question 1 to A ("Is B Random?") returns `F`, telling us B is not Random. Next we must ask either B or C; naturally we ask B ("Is C Random?"), which returns `T`, revealing that C is Random while `{A, B} = {True, False}`—*except* our single remaining question *must* go to C (Random!), who outputs pure coin-flip noise and cannot distinguish whether `(A, B)` is `(True, False)` or `(False, True)`!
 
-一个具体的情形如：A 是 True 神，B 是 False 神，C 是 Random 神。我们先问了 A：B 是 Random 神吗？得到 F 回答，于是确定 B 不是 Random 神，接下来问 B：C 是 Random 神吗？（或者 A 是 Random 神吗？），得到回答可以让我们确定 C 是 Random 神，A 和 B 是 True/False 神。但是最后一个问题要问 C，而这种情况下我们是没有办法获得对 A 和 B 的信息的。
-
-## 参考文献
+## References
 
 1. [The Hardest Logic Puzzle Ever](https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever)

@@ -25,3 +25,13 @@ npm run deploy
 ```
 
 > **Tip:** Pushing the `hexo` branch to GitHub (`git push -u origin hexo`) also backs up your Markdown source and triggers `.github/workflows/deploy.yml` to automatically build and publish to `master`.
+
+## Multilingual Posts (`en`, `zh-CN`, `ja`, `fr`, ...)
+
+- **English (default `/`):** Put Markdown files directly in `source/_posts/<slug>.md` (and any images in `source/_posts/<slug>/`).
+- **Chinese (`/zh-CN/`):** Put the matching filename in `source/_posts/zh-CN/<slug>.md`. Images in `source/_posts/<slug>/` are shared automatically—no need to copy images!
+- **Adding more languages (e.g. Japanese `ja` or French `fr`):**
+  1. Add `- ja` or `- fr` under `language:` in `_config.yml`.
+  2. Put translated posts in `source/_posts/ja/<slug>.md` or `source/_posts/fr/<slug>.md`.
+  3. NexT's UI, header/footer language switchers, per-post language pills, and shared Giscus comments adapt automatically (with fallback if a post hasn't been translated into every language yet).
+

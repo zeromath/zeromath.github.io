@@ -11,6 +11,13 @@ custom_file_path:
 scheme: Muse
 darkmode: false
 
+# Disable partial caching so multilingual pages never share cached UI labels
+cache:
+  enable: false
+
+# Show language switcher in footer (and header via scripts/multilingual.js)
+language_switcher: true
+
 # Menu Settings
 menu:
   home: / || fa fa-home

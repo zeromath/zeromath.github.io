@@ -8,7 +8,9 @@ subtitle: ''
 description: ''
 keywords:
 author: ZERO
-language: en
+language:
+  - en
+  - zh-CN
 timezone: 'America/Los_Angeles'
 
 # URL
