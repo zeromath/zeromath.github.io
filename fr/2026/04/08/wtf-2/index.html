@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Recherche...","empty":"Nous n'avons trouvé aucun résultat pour la recherche : ${query}","hits_time":"${hits} resultats trouvés en ${time} ms","hits":"${hits} résultats trouvés"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Bienvenue dans le deuxième épisode de WTF (Why Transparent Functional), consacré à Haskell et plus particulièrement à son système de types. Après avoir exploré l’équivalence entre $\lambda$-calcul et">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Transparent Functional (2): Système de types et isomorphisme de Curry–Howard">
+<meta property="og:url" content="https://zeromath.github.io/fr/2026/04/08/wtf-2/index.html">
+<meta property="og:site_name" content="ZeroMath">
+<meta property="og:description" content="Bienvenue dans le deuxième épisode de WTF (Why Transparent Functional), consacré à Haskell et plus particulièrement à son système de types. Après avoir exploré l’équivalence entre $\lambda$-calcul et">
+<meta property="og:locale" content="fr_FR">
+<meta property="article:published_time" content="2026-04-08T05:02:37.000Z">
+<meta property="article:modified_time" content="2026-04-08T05:02:37.000Z">
+<meta property="article:author" content="ZERO">
+<meta property="article:tag" content="Category Theory">
+<meta property="article:tag" content="Functional Programming">
+<meta property="article:tag" content="Haskell">
+<meta property="article:tag" content="Logic">
+<meta property="article:tag" content="Type Theory">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zeromath.github.io/fr/2026/04/08/wtf-2/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"fr","comments":true,"permalink":"https://zeromath.github.io/fr/2026/04/08/wtf-2/","path":"fr/2026/04/08/wtf-2/","title":"Why Transparent Functional (2): Système de types et isomorphisme de Curry–Howard"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Why Transparent Functional (2): Système de types et isomorphisme de Curry–Howard | ZeroMath</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","display_overflow":"scroll","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js","integrity":"sha256-ihPtDDm7pTmSF9ViEsItlvsrBTsNkz0MOXMchzOwCQw="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2026/04/08/wtf-2/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2026/04/08/wtf-2/">
+      <link rel="alternate" hreflang="ja" href="https://zeromath.github.io/ja/2026/04/08/wtf-2/">
+      <link rel="alternate" hreflang="fr" href="https://zeromath.github.io/fr/2026/04/08/wtf-2/">
+  
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="Recherche" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/fr/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ZeroMath</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="Basculer la barre de navigation" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/fr/" rel="section"><i class="fa fa-home fa-fw"></i>Accueil</a></li><li class="menu-item menu-item-archives"><a href="/fr/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-categories"><a href="/fr/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Catégories</a></li><li class="menu-item menu-item-tags"><a href="/fr/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Mots clés</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Recherche
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Recherche..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2026/04/08/wtf-2/" class="">English</a><span>·</span>
+        <a href="/zh-CN/2026/04/08/wtf-2/" class="">简体中文</a><span>·</span>
+        <a href="/ja/2026/04/08/wtf-2/" class="">日本語</a><span>·</span>
+        <a href="/fr/2026/04/08/wtf-2/" class="active-lang">Français</a>
+    </div>
+  
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table Des Matières
+        </li>
+        <li class="sidebar-nav-overview">
+          Aperçu
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#L%E2%80%99isomorphisme-de-Curry%E2%80%93Howard"><span class="nav-number">1.</span> <span class="nav-text">L’isomorphisme de Curry–Howard</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Prouver-a-b-b-a-a-la-compilation"><span class="nav-number">2.</span> <span class="nav-text">Prouver $a + b &#x3D; b + a$ à la compilation !</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#La-Sainte-Trinite-Curry%E2%80%93Howard%E2%80%93Lambek"><span class="nav-number">3.</span> <span class="nav-text">La Sainte Trinité (Curry–Howard–Lambek)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Calculer-algebriquement-un-algorithme-l%E2%80%99algorithme-de-Kadane"><span class="nav-number">4.</span> <span class="nav-text">Calculer algébriquement un algorithme : l’algorithme de Kadane</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Conclusion"><span class="nav-number">5.</span> <span class="nav-text">Conclusion</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">ZERO</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/fr/archives/">
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">articles</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/fr/categories/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">catégories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/fr/tags/">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">mots clé</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="fr">
+    <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/fr/2026/04/08/wtf-2/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="ZERO">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Why Transparent Functional (2): Système de types et isomorphisme de Curry–Howard | ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Why Transparent Functional (2): Système de types et isomorphisme de Curry–Howard
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posté le</span>
+
+      <time title="Article créé le: 2026-04-07 22:02:37" itemprop="dateCreated datePublished" datetime="2026-04-07T22:02:37-07:00">2026-04-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">dans</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/fr/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2026/04/08/wtf-2/" class="">English</a><span>|</span>
+          <a href="/zh-CN/2026/04/08/wtf-2/" class="">简体中文</a><span>|</span>
+          <a href="/ja/2026/04/08/wtf-2/" class="">日本語</a><span>|</span>
+          <a href="/fr/2026/04/08/wtf-2/" class="current">Français</a>
+      </div>
+  <p>Bienvenue dans le deuxième épisode de <strong>WTF (<em>Why Transparent Functional</em>)</strong>, consacré à Haskell et plus particulièrement à son <strong>système de types</strong>.</p>
+<p>Après avoir exploré l’équivalence entre $\lambda$-calcul et machines de Turing, abordons aujourd’hui l’une des idées les plus fascinantes de toute l’informatique théorique : l’<strong>isomorphisme de Curry–Howard</strong>.</p>
+<span id="more"></span>
+
+<h3 id="L’isomorphisme-de-Curry–Howard"><a href="#L’isomorphisme-de-Curry–Howard" class="headerlink" title="L’isomorphisme de Curry–Howard"></a>L’isomorphisme de Curry–Howard</h3><p>Cet isomorphisme tient en une phrase : <strong>la logique des programmes et les démonstrations mathématiques sont une seule et même chose — un <em>programme</em> est une <em>preuve</em>, et son <em>type</em> est la <em>proposition logique</em> qu’il démontre.</strong></p>
+<p>Traduisons les connecteurs logiques en types Haskell :</p>
+<ul>
+<li>Le <strong>ET logique</strong> ($\land$) correspond au <strong>type produit &#x2F; couple</strong> :<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">And</span> a b = <span class="type">And</span> a b <span class="comment">-- ou simplement (a, b)</span></span></span><br></pre></td></tr></table></figure></li>
+<li>Le <strong>OU logique</strong> ($\lor$) correspond au <strong>type somme &#x2F; union disjointe</strong> :<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Or</span> a b = <span class="type">Left</span> a | <span class="type">Right</span> b <span class="comment">-- Either a b en Haskell</span></span></span><br></pre></td></tr></table></figure></li>
+<li>L’<strong>implication</strong> ($A \to B$) correspond au <strong>type fonction</strong> <code>a -&gt; b</code> : prouver $A \to B$, c’est construire une fonction totale transformant toute preuve de <code>a</code> en une preuve de <code>b</code>.</li>
+</ul>
+<p>Par exemple, la tautologie $P \land Q \to P$ correspond à la projection sur la première coordonnée :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">projection</span> :: (a, b) -&gt; a</span><br><span class="line"><span class="title">projection</span> (x, y) = x</span><br></pre></td></tr></table></figure>
+
+<p>À l’inverse, $P \lor Q \to P$ est fausse en général — et de fait, il est impossible d’écrire une fonction totale de type <code>Either a b -&gt; a</code> :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">wtf</span> :: <span class="type">Either</span> a b -&gt; a</span><br><span class="line"><span class="title">wtf</span> (<span class="type">Left</span> x)  = x</span><br><span class="line"><span class="title">wtf</span> (<span class="type">Right</span> y) = ??? <span class="comment">-- Impossible de fabriquer un &#x27;a&#x27; à partir d&#x27;un &#x27;b&#x27; arbitraire !</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="Prouver-a-b-b-a-a-la-compilation"><a href="#Prouver-a-b-b-a-a-la-compilation" class="headerlink" title="Prouver $a + b &#x3D; b + a$ à la compilation !"></a>Prouver $a + b &#x3D; b + a$ à la compilation !</h3><p>Sur Codewars, le kata <a target="_blank" rel="noopener" href="https://www.codewars.com/kata/59db393bc1596bd2b700007f">A+B&#x3D;B+A? Prove it!</a> propose de démontrer la commutativité de l’addition de Peano uniquement via le vérificateur de types de Haskell !</p>
+<p>À l’aide des GADTs, relevons les entiers naturels au niveau des types afin que <code>0</code>, <code>1</code>, <code>2</code> habitent des types distincts <code>Natural Z</code>, <code>Natural (S Z)</code>, <code>Natural (S (S Z))</code> :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Z</span></span></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">S</span> n</span></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Natural</span> :: * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">NumZ</span> :: <span class="type">Natural</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">NumS</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Natural</span> (<span class="type">S</span> n)</span><br></pre></td></tr></table></figure>
+
+<p>Définissons ensuite l’addition au niveau des types à l’aide d’une <em>Type Family</em> calquée sur les axiomes de Peano :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">type</span> <span class="keyword">family</span> (:+:) (<span class="title">n</span> :: *) (<span class="title">m</span> :: *) :: *</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">Z</span> :+: m = m</span></span><br><span class="line"><span class="class"><span class="keyword">type</span> instance <span class="type">S</span> n :+: m = <span class="type">S</span> (<span class="title">n</span> :+: <span class="title">m</span>)</span></span><br></pre></td></tr></table></figure>
+
+<p>Et le témoin d’égalité propositionnelle entre deux types :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Equal</span> :: * -&gt; * -&gt; * <span class="keyword">where</span></span></span><br><span class="line">    <span class="type">EqlZ</span> :: <span class="type">Equal</span> <span class="type">Z</span> <span class="type">Z</span></span><br><span class="line">    <span class="type">EqlS</span> :: <span class="type">Equal</span> n m -&gt; <span class="type">Equal</span> (<span class="type">S</span> n) (<span class="type">S</span> m)</span><br></pre></td></tr></table></figure>
+
+<p>Il ne reste plus qu’à écrire le <strong>programme (&#x3D; la démonstration par récurrence !)</strong> :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- | Réflexivité : n = n</span></span><br><span class="line"><span class="title">reflexive</span> :: <span class="type">Natural</span> n -&gt; <span class="type">Equal</span> n n</span><br><span class="line"><span class="title">reflexive</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">reflexive</span> (<span class="type">NumS</span> n) = <span class="type">EqlS</span> . reflexive $ n</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Symétrie : a = b =&gt; b = a</span></span><br><span class="line"><span class="title">symmetric</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b a</span><br><span class="line"><span class="title">symmetric</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">symmetric</span> (<span class="type">EqlS</span> x) = <span class="type">EqlS</span> . symmetric $ x</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Transitivité : a = b et b = c =&gt; a = c</span></span><br><span class="line"><span class="title">transitive</span> :: <span class="type">Equal</span> a b -&gt; <span class="type">Equal</span> b c -&gt; <span class="type">Equal</span> a c</span><br><span class="line"><span class="title">transitive</span> <span class="type">EqlZ</span> <span class="type">EqlZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">transitive</span> (<span class="type">EqlS</span> x) (<span class="type">EqlS</span> y) = <span class="type">EqlS</span> $ transitive x y</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Lemme : a + (1 + b) = 1 + (a + b)</span></span><br><span class="line"><span class="title">plusLemma</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: <span class="type">S</span> b) (<span class="type">S</span> (a :+: b))</span><br><span class="line"><span class="title">plusLemma</span> <span class="type">NumZ</span> b = <span class="type">EqlS</span> . reflexive $ b</span><br><span class="line"><span class="title">plusLemma</span> (<span class="type">NumS</span> a) b = <span class="type">EqlS</span> $ plusLemma a b</span><br><span class="line"></span><br><span class="line"><span class="comment">-- | Théorème : a + b = b + a</span></span><br><span class="line"><span class="title">plusCommutes</span> :: <span class="type">Natural</span> a -&gt; <span class="type">Natural</span> b -&gt; <span class="type">Equal</span> (a :+: b) (b :+: a)</span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> <span class="type">NumZ</span> = <span class="type">EqlZ</span></span><br><span class="line"><span class="title">plusCommutes</span> <span class="type">NumZ</span> (<span class="type">NumS</span> b) = <span class="type">EqlS</span> $ plusCommutes <span class="type">NumZ</span> b</span><br><span class="line"><span class="title">plusCommutes</span> a <span class="type">NumZ</span> = symmetric $ plusCommutes <span class="type">NumZ</span> a</span><br><span class="line"><span class="title">plusCommutes</span> a (<span class="type">NumS</span> b) = transitive (plusLemma a b) (<span class="type">EqlS</span> $ plusCommutes a b)</span><br></pre></td></tr></table></figure>
+
+<p>Dès que ce fichier compile (sans boucle infinie ni <code>undefined</code>), <strong>l’isomorphisme de Curry–Howard garantit que nous avons démontré $a + b &#x3D; b + a$ !</strong></p>
+<h2 id="La-Sainte-Trinite-Curry–Howard–Lambek"><a href="#La-Sainte-Trinite-Curry–Howard–Lambek" class="headerlink" title="La Sainte Trinité (Curry–Howard–Lambek)"></a>La Sainte Trinité (Curry–Howard–Lambek)</h2><p>La théorie des catégories vient compléter ce duo en une magnifique <strong>trinité</strong> :</p>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>Logique</strong></th>
+<th align="left"><strong>Programmation &#x2F; Théorie des types</strong></th>
+<th align="left"><strong>Théorie des catégories</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Proposition</strong></td>
+<td align="left"><strong>Type</strong></td>
+<td align="left"><strong>Objet</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Preuve</strong></td>
+<td align="left"><strong>Programme &#x2F; Terme</strong></td>
+<td align="left"><strong>Morphisme</strong></td>
+</tr>
+<tr>
+<td align="left">Implication ($A \Rightarrow B$)</td>
+<td align="left">Type fonction (<code>A -&gt; B</code>)</td>
+<td align="left">Objet exponentiel ($B^A$)</td>
+</tr>
+<tr>
+<td align="left">Conjonction ($A \wedge B$)</td>
+<td align="left">Type produit (<code>(A, B)</code>)</td>
+<td align="left">Produit ($A \times B$)</td>
+</tr>
+<tr>
+<td align="left">Disjonction ($A \vee B$)</td>
+<td align="left">Type somme (<code>Either A B</code>)</td>
+<td align="left">Coproduit ($A + B$)</td>
+</tr>
+<tr>
+<td align="left">Vrai ($\top$)</td>
+<td align="left">Type unité (<code>()</code>)</td>
+<td align="left">Objet final ($1$)</td>
+</tr>
+<tr>
+<td align="left">Faux ($\bot$)</td>
+<td align="left">Type vide (<code>Void</code>)</td>
+<td align="left">Objet initial ($0$)</td>
+</tr>
+</tbody></table>
+<p>On comprend alors immédiatement pourquoi Haskell exige des <strong>fonctions pures</strong> : pour que les programmes soient de véritables morphismes catégoriques dont la composition est associative !</p>
+<h2 id="Calculer-algebriquement-un-algorithme-l’algorithme-de-Kadane"><a href="#Calculer-algebriquement-un-algorithme-l’algorithme-de-Kadane" class="headerlink" title="Calculer algébriquement un algorithme : l’algorithme de Kadane"></a>Calculer algébriquement un algorithme : l’algorithme de Kadane</h2><p>Grâce à la pureté, on peut manipuler les programmes par égalités algébriques — par exemple <code>map f . map g = map (f . g)</code>. Partons de la spécification naïve en $O(n^3)$ de la somme maximale d’une sous-liste contiguë :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . segs</span><br><span class="line">  <span class="keyword">where</span> segs = concat . map tails . inits</span><br></pre></td></tr></table></figure>
+
+<p>Par simples réécritures algébriques :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . map sum . concat . map tails . inits</span><br><span class="line"><span class="comment">-- On fait passer map sum à travers concat :</span></span><br><span class="line">                  = maximum . concat . map (map sum) . map tails . inits</span><br><span class="line"><span class="comment">-- maximum . concat = maximum . map maximum :</span></span><br><span class="line">                  = maximum . map maximum . map (map sum) . map tails . inits</span><br><span class="line"><span class="comment">-- Fusion des map :</span></span><br><span class="line">                  = maximum . map (maximum . map sum . tails) . inits</span><br></pre></td></tr></table></figure>
+
+<p>Or <code>maximum . map sum . tails</code> (la meilleure somme suffixe) s’écrit comme un pliage à gauche <code>foldl f 0</code> (avec <code>f acc x = max 0 (acc + x)</code> en autorisant la sous-liste vide), et l’identité classique <strong><code>map (foldl f e) . inits = scanl f e</code></strong> conclut en une ligne :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">maxSubsequenceSum</span> = maximum . scanl f <span class="number">0</span> <span class="comment">-- L&#x27;algorithme de Kadane en O(n) !</span></span><br></pre></td></tr></table></figure>
+
+<div class="note info"><p>Ce cadre de dérivation formelle s’appelle le <strong>formalisme de Bird–Meertens (BMF)</strong> : transformer une spécification limpide en un algorithme optimal en $O(n)$ par pur calcul algébrique sur les fonctions !</p></div>
+<h2 id="Conclusion"><a href="#Conclusion" class="headerlink" title="Conclusion"></a>Conclusion</h2><p>Découvrir qu’« écrire un programme, c’est écrire une démonstration », puis qu’« optimiser un algorithme se ramène à un calcul algébrique », m’a grillé les neurones deux fois de suite. La programmation fonctionnelle révèle toute la puissance de l’abstraction mathématique !</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/fr/tags/Logic/" rel="tag"># Logic</a>
+              <a href="/fr/tags/Haskell/" rel="tag"># Haskell</a>
+              <a href="/fr/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
+              <a href="/fr/tags/Type-Theory/" rel="tag"># Type Theory</a>
+              <a href="/fr/tags/Category-Theory/" rel="tag"># Category Theory</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/fr/2026/03/30/wtf-1/" rel="prev" title="Why Transparent Functional (1): Le lambda-calcul">
+                  <i class="fa fa-angle-left"></i> Why Transparent Functional (1): Le lambda-calcul
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/fr/2026/04/21/wtf-3/" rel="next" title="Why Transparent Functional (3): Théorie des catégories et Monades">
+                  Why Transparent Functional (3): Théorie des catégories et Monades <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>Français</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Choisir une langue">
+      
+        <option value="en" data-href="/2026/04/08/wtf-2/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2026/04/08/wtf-2/" selected="">
+          简体中文
+        </option>
+      
+        <option value="ja" data-href="/ja/2026/04/08/wtf-2/" selected="">
+          日本語
+        </option>
+      
+        <option value="fr" data-href="/fr/2026/04/08/wtf-2/" selected="">
+          Français
+        </option>
+      
+    </select>
+  </div>
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ZERO</span>
+  </div>
+  <div class="powered-by">Propulsé par <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Revenir en haut">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2026/04/07/wtf-2/",
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : "fr",
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+    
+</body>
+</html>

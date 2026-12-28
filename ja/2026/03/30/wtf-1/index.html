@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"検索…","empty":"検索結果が見つかりませんでした: ${query}","hits_time":"${hits} の結果が ${time} ms で見つかりました","hits":"${hits} 件の結果が見つかりました"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Haskell というプログラミング言語と聞いて、皆さんは何を連想するでしょうか。私が最初に惹かれたきっかけは「圏論（カテゴリー論）と関係があるらしい」という噂でした。その後、本を何冊も読み、自分でコードも書いてみましたが、言語そのものと数学が具体的にどこでどう結びついているのかがずっと霧の中にあるようでした。「圏論から格好いい名前を借りてきただけなのか、それとも本当に本質的な働きをしているのか？">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Transparent Functional (1): ラムダ計算">
+<meta property="og:url" content="https://zeromath.github.io/ja/2026/03/30/wtf-1/index.html">
+<meta property="og:site_name" content="ZeroMath">
+<meta property="og:description" content="Haskell というプログラミング言語と聞いて、皆さんは何を連想するでしょうか。私が最初に惹かれたきっかけは「圏論（カテゴリー論）と関係があるらしい」という噂でした。その後、本を何冊も読み、自分でコードも書いてみましたが、言語そのものと数学が具体的にどこでどう結びついているのかがずっと霧の中にあるようでした。「圏論から格好いい名前を借りてきただけなのか、それとも本当に本質的な働きをしているのか？">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-03-30T05:56:16.000Z">
+<meta property="article:modified_time" content="2026-04-05T07:04:41.000Z">
+<meta property="article:author" content="ZERO">
+<meta property="article:tag" content="Functional Programming">
+<meta property="article:tag" content="Haskell">
+<meta property="article:tag" content="Lambda Calculus">
+<meta property="article:tag" content="Logic">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zeromath.github.io/ja/2026/03/30/wtf-1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"ja","comments":true,"permalink":"https://zeromath.github.io/ja/2026/03/30/wtf-1/","path":"ja/2026/03/30/wtf-1/","title":"Why Transparent Functional (1): ラムダ計算"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Why Transparent Functional (1): ラムダ計算 | ZeroMath</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","display_overflow":"scroll","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js","integrity":"sha256-ihPtDDm7pTmSF9ViEsItlvsrBTsNkz0MOXMchzOwCQw="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="ja" href="https://zeromath.github.io/ja/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="fr" href="https://zeromath.github.io/fr/2026/03/30/wtf-1/">
+  
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="検索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/ja/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ZeroMath</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="ナビゲーションバーの切り替え" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/ja/" rel="section"><i class="fa fa-home fa-fw"></i>ホーム</a></li><li class="menu-item menu-item-archives"><a href="/ja/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>アーカイブ</a></li><li class="menu-item menu-item-categories"><a href="/ja/categories/" rel="section"><i class="fa fa-th fa-fw"></i>カテゴリ</a></li><li class="menu-item menu-item-tags"><a href="/ja/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>タグ</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>検索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="検索…" spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2026/03/30/wtf-1/" class="">English</a><span>·</span>
+        <a href="/zh-CN/2026/03/30/wtf-1/" class="">简体中文</a><span>·</span>
+        <a href="/ja/2026/03/30/wtf-1/" class="active-lang">日本語</a><span>·</span>
+        <a href="/fr/2026/03/30/wtf-1/" class="">Français</a>
+    </div>
+  
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          見出し
+        </li>
+        <li class="sidebar-nav-overview">
+          概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E3%83%AB%E3%83%BC%E3%83%97%E3%81%AB%E6%94%AF%E9%85%8D%E3%81%95%E3%82%8C%E3%82%8B%E6%81%90%E6%80%96"><span class="nav-number">1.</span> <span class="nav-text">ループに支配される恐怖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#FP-What-IP-How"><span class="nav-number">2.</span> <span class="nav-text">FP &#x3D; What, IP &#x3D; How</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E7%84%B6%E6%95%B0%E3%82%92%E4%BD%9C%E3%82%8B%EF%BC%9A%E3%83%81%E3%83%A3%E3%83%BC%E3%83%81%E6%95%B0-Church-Numerals"><span class="nav-number">3.</span> <span class="nav-text">自然数を作る：チャーチ数 (Church Numerals)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E3%81%93%E3%81%93%E3%81%A7%E4%BC%9D%E3%81%88%E3%81%9F%E3%81%8B%E3%81%A3%E3%81%9F%E7%9B%B4%E8%A6%B3"><span class="nav-number">4.</span> <span class="nav-text">ここで伝えたかった直観</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%98%E9%8C%B21%EF%BC%9A%E5%86%8D%E5%B8%B0%E3%81%A8-Y-%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8D%E3%83%BC%E3%82%BF"><span class="nav-number">5.</span> <span class="nav-text">付録1：再帰と Y コンビネータ</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%98%E9%8C%B22%EF%BC%9A%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8D%E3%83%BC%E3%82%BF%E8%AB%96%E7%90%86-Combinatory-Logic"><span class="nav-number">6.</span> <span class="nav-text">付録2：コンビネータ論理 (Combinatory Logic)</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">ZERO</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/ja/archives/">
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">ポスト</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/ja/categories/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">カテゴリ</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/ja/tags/">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">タグ</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="ja">
+    <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/ja/2026/03/30/wtf-1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="ZERO">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Why Transparent Functional (1): ラムダ計算 | ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Why Transparent Functional (1): ラムダ計算
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">投稿日</span>
+
+      <time title="作成日：2026-03-29 22:56:16" itemprop="dateCreated datePublished" datetime="2026-03-29T22:56:16-07:00">2026-03-29</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">編集日</span>
+      <time title="修正日：2026-04-05 00:04:41" itemprop="dateModified" datetime="2026-04-05T00:04:41-07:00">2026-04-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">カテゴリ</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/ja/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2026/03/30/wtf-1/" class="">English</a><span>|</span>
+          <a href="/zh-CN/2026/03/30/wtf-1/" class="">简体中文</a><span>|</span>
+          <a href="/ja/2026/03/30/wtf-1/" class="current">日本語</a><span>|</span>
+          <a href="/fr/2026/03/30/wtf-1/" class="">Français</a>
+      </div>
+  <p>Haskell というプログラミング言語と聞いて、皆さんは何を連想するでしょうか。私が最初に惹かれたきっかけは「圏論（カテゴリー論）と関係があるらしい」という噂でした。その後、本を何冊も読み、自分でコードも書いてみましたが、言語そのものと数学が<strong>具体的にどこでどう結びついているのか</strong>がずっと霧の中にあるようでした。「圏論から格好いい名前を借りてきただけなのか、それとも本当に本質的な働きをしているのか？」――いろんな解説を読んでもどこか隔靴掻痒の感があったのは、たぶん私の視点が少し変わっているからでしょう。私にとっては数学側の定義は自明（trivial）であり、知りたいのは<strong>その数学がどうやって Haskell の設計を形作っているのか</strong>だったのです。</p>
+<p>道中で耳にしたキーワード――モナド（Monad）、Y コンビネータ（Y Combinator）、$\lambda$ 計算（Lambda Calculus）……それらが一体何をしていて、互いにどう関係しているのか、長いあいだ頭の中が整理できずにいました。ところが AI の時代になり、いつでも徹底的に議論できる教師が手に入ったことで、長年の疑問が一気に氷解しました。そこでこの思考の軌跡をノート代わりに書き留めておこうと思います。教科書やチュートリアルではなく、各概念がどの階層に属し、背後にどんな直観があるのかを透明に（Transparent に）見渡すための個人的なメモです。</p>
+<p><strong>WTF (<em>Why Transparent Functional</em>)</strong> シリーズ第1回は、すべての出発点である<strong>ラムダ計算</strong>から始めましょう。</p>
+<p>Code is cheap, let’s think.</p>
+<span id="more"></span>
+
+<h3 id="ループに支配される恐怖"><a href="#ループに支配される恐怖" class="headerlink" title="ループに支配される恐怖"></a>ループに支配される恐怖</h3><p>C++ や Java のような手続き型／命令型言語では、<strong>順次・分岐・ループ・ジャンプ</strong>という制御構造でコンピュータに命令を下します。しかしバグの温床になりやすいのもまさにそこで、特に添字の <code>i+1</code> や <code>i-1</code> の境界ミスに苦しめられたことがないプログラマはいないでしょう。</p>
+<p>たとえば配列の各要素に <code>10</code> を足したいとき、C++ ではこう書きます：</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">std::vector&lt;<span class="type">int</span>&gt; numbers = &#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>&#125;;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; numbers.<span class="built_in">size</span>(); ++i) &#123;</span><br><span class="line">  numbers[i] += <span class="number">10</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>やりたいことは単純なのに、変数 <code>i</code> を初期化し、毎回 <code>1</code> ずつ増やし、終了条件 <code>i &lt; size</code> を指定し……と機械に手取り足取り手順を教え込む必要があります。</p>
+<p>一方 Haskell ではたった1行です：</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">map</span> (+<span class="number">10</span>) [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]</span><br></pre></td></tr></table></figure>
+
+<p>Haskell を知らなくても一目で意味が分かります――<strong>「<code>(+10)</code> という関数を、リストのすべての要素に適用（Map）せよ」</strong>。これが「どうやって計算するか（How）」から「何を計算するか（What）」への発想の転換です。</p>
+<h3 id="FP-What-IP-How"><a href="#FP-What-IP-How" class="headerlink" title="FP &#x3D; What, IP &#x3D; How"></a>FP &#x3D; What, IP &#x3D; How</h3><p>手続き型プログラミング（IP）と関数型プログラミング（FP）の違いは、それぞれの背後にある数学モデルの違いに遡ります。</p>
+<p>手続き型言語の背後にある数学は<strong>チューリングマシン</strong>です（直感的なテープと状態のモデルなので説明は省きます）。</p>
+<p>一方、関数型言語の背後にある数学が <strong>$\lambda$ 計算（ラムダ計算）</strong> です。ギリシャ文字が入っていていかめしく見えますが、実は驚くほどシンプルです 😂――一言でいえば「<strong>すべては関数であり、関数しかない世界</strong>」です。</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Haskell のロゴ</div><p>Haskell の公式ロゴそのものが $\lambda$ の文字をモチーフにしています。</p></div>
+<p>この世界には書き換え可能な変数など存在せず、あるのは「関数」と「関数の適用」だけです。</p>
+<p>構文規則はたった<strong>3つ</strong>しかありません：</p>
+<ol>
+<li><strong>変数 (Variables):</strong> $x$ <em>（おや、変数はないと言ったばかりでは？？）</em></li>
+<li><strong>抽象 (Abstraction):</strong> $\lambda x.M$ は入力 $x$ を受け取って式 $M$ を返す無名関数の定義です。たとえば $\lambda x.x$ は恒等関数 $\mathrm{id}$ です。</li>
+<li><strong>適用 (Application):</strong> $(\lambda x.M)N$ は関数 $\lambda x.M$ を引数 $N$ に適用します。たとえば $(\lambda x.x)y$ は恒等関数を $y$ に適用し、結果は $y$ になります。</li>
+</ol>
+<p>ここでいう「変数」とは実質的には関数の仮引数（パラメータ）を書くための記号にすぎません。実はその変数すら完全に消し去ることができます（<strong>付録2：コンビネータ論理</strong>を参照）。</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">歴史トリビア</div><p>なぜアロンゾ・チャーチ（Alonzo Church）はギリシャ文字 $\lambda$ を選んだのでしょうか？20世紀初頭、ホワイトヘッドとラッセルの『数学原理』（<em>Principia Mathematica</em>）では関数抽象を表すために文字の上に山形の帽子を載せて $\hat{x}$ と書いていました。チャーチも最初は $\hat{x}.B$ と書こうとしましたが、当時の活版印刷では文字の真上に帽子を載せる組版が難しくミスも多発したため、帽子を文字の左前に下ろして $\wedge x.B$ としました。この記号 $\wedge$ が手書きや印刷の過程で自然とギリシャ文字の小文字 <strong>$\lambda$</strong> に変化したのです。</p></div>
+<p>計算規則に至ってはたった<strong>2つ</strong>です：</p>
+<ol>
+<li><strong>仮引数の名前を変えても関数は同じ（$\alpha$ 変換 &#x2F; Alpha Conversion）：</strong> 関数内部で一貫して置き換える限り、引数の記号は何でも構いません。$\lambda x.x$ も $\lambda \text{中}.\text{中}$ も $\lambda \text{똠}.\text{똠}$ も $\lambda \text{む}.\text{む}$ もすべて同じ恒等関数です。</li>
+<li><strong>関数適用とは引数の代入である（$\beta$ 簡約 &#x2F; Beta Reduction）：</strong> 関数 $\lambda x.M$ を $N$ に適用するとは、式 $M$ の中の自由な $x$ をすべて $N$ に置き換えることです。</li>
+</ol>
+<div class="note info"><p>鋭い読者は「引数が1つしか取れないのでは？多変数関数はどうするの？」と思ったはずです。Haskell 経験者ならおなじみのトリックを使います。2変数関数（たとえば足し算）に引数を1つ（たとえば <code>1</code>）だけ渡すと、残りは1変数関数（<code>(+1)</code>）になります。つまり $n$ 変数関数とは「$(n-1)$ 変数関数を返す1変数関数」として<br>$$f(x_1,\cdots,x_n)&#x3D;\lambda x_1.\lambda x_2.\cdots\lambda x_n.f(x_1,\cdots,x_n)$$<br>と表せます。Haskell の関数がすべて自動的に部分適用（Partial Application）できるのはまさにこのためで、Haskell Curry にちなんで<strong>カリー化 (currying)</strong> と呼ばれます。</p></div>
+<div class="note info"><p>さらに鋭い読者は「この定義だと関数に名前が付けられないのでは？」と気づいたでしょう。<br>その通り！あとでテストに出るのでメモしておいてください。</p></div>
+<p>驚くべきことに、無名関数と上の2つの規則だけで、チューリングマシンにできる計算は<strong>すべて</strong>実現できます。その鍵は <strong>「チューリングマシン ＝ 自然数 ＋ 再帰」</strong> という図式にあります。</p>
+<h3 id="自然数を作る：チャーチ数-Church-Numerals"><a href="#自然数を作る：チャーチ数-Church-Numerals" class="headerlink" title="自然数を作る：チャーチ数 (Church Numerals)"></a>自然数を作る：チャーチ数 (Church Numerals)</h3><p>チャーチは関数だけを使って自然数を定義できることを発見しました。関数 $f$ と初期値 $x$ を受け取り、<strong>$f$ を $x$ に $n$ 回繰り返し適用する高階関数</strong>そのものを自然数 $n$ と定義するのです：</p>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>自然数</strong></th>
+<th align="left"><strong>意味（セマンティクス）</strong></th>
+<th align="left"><strong>ラムダ式</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>0</strong></td>
+<td align="left">関数 $f$ を $x$ に <strong>0回</strong> 適用する</td>
+<td align="left">$\lambda f. \lambda x. x$</td>
+</tr>
+<tr>
+<td align="left"><strong>1</strong></td>
+<td align="left">関数 $f$ を $x$ に <strong>1回</strong> 適用する</td>
+<td align="left">$\lambda f. \lambda x. f x$</td>
+</tr>
+<tr>
+<td align="left"><strong>2</strong></td>
+<td align="left">関数 $f$ を $x$ に <strong>2回</strong> 適用する</td>
+<td align="left">$\lambda f. \lambda x. f (f x)$</td>
+</tr>
+<tr>
+<td align="left"><strong>3</strong></td>
+<td align="left">関数 $f$ を $x$ に <strong>3回</strong> 適用する</td>
+<td align="left">$\lambda f. \lambda x. f (f (f x))$</td>
+</tr>
+<tr>
+<td align="left">…</td>
+<td align="left">…</td>
+<td align="left">…</td>
+</tr>
+<tr>
+<td align="left"><strong>n</strong></td>
+<td align="left">関数 $f$ を $x$ に <strong>$n$回</strong> 適用する</td>
+<td align="left">$\lambda f. \lambda x. f^n x$</td>
+</tr>
+</tbody></table>
+<p>初めて見たとき、私の頭の中は「WTF？ $f$ って何？ $x$ って何？何回か適用することがどうして『数』なの？」と疑問符だらけでした。</p>
+<p>発想の核心は、自然数を「モノ（実体）」ではなく**「プロセス（$n$ 回繰り返すという作用そのもの）」**と見なす点にあります。具体例を代入してみましょう：</p>
+<ul>
+<li>$a &#x3D; \text{太郎}$</li>
+<li>$g &#x3D; \lambda y.(y\text{ の父})$</li>
+</ul>
+<p>すると：<br>$$
+\begin{align*}
+0ga&amp;&#x3D;(\lambda f.\lambda x.x)ga &#x3D; (\lambda x.x)a &#x3D; a &#x3D; \text{太郎} \\
+1ga&amp;&#x3D;(\lambda f.\lambda x.fx)ga &#x3D; (\lambda x.gx)a &#x3D; \text{太郎の父} \\
+2ga&amp;&#x3D;(\lambda f.\lambda x.f(fx))ga &#x3D; \text{太郎の父の父（＝太郎の祖父）}
+\end{align*}
+$$<br>自然数と太郎の家系図がきれいに対応しました！同様に記号 <code>0</code> と後者関数 <code>succ</code>（<code>succ n = n + 1</code>）に対して $a&#x3D;0,\; g&#x3D;\mathrm{succ}$ を渡せば：<br>$$
+\begin{align*}
+0ga&amp;&#x3D;0 \\
+1ga&amp;&#x3D;\mathrm{succ}(0) \\
+2ga&amp;&#x3D;\mathrm{succ}(\mathrm{succ}(0))
+\end{align*}
+$$<br>見慣れた自然数が立ち現れます！</p>
+<div class="note info"><p>小学校で習う通り（？）、これは<strong>ペアノの公理 (Peano Axioms)</strong> の関数バージョンそのものです。</p></div>
+<p>つまりチャーチは「ある起点から、同じ規則で1歩ずつ順番に進んでいく」という自然数の構造だけを抽出し、数値という実体を一切仮定せずに関数の合成構造だけで算術を生み出したのです。</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Interesting Facts</div><p>足し算と掛け算はどう書けるでしょうか？<br>$$
+\begin{align*}
+\mathrm{PLUS} &amp;&#x3D; \lambda m. \lambda n. \lambda f. \lambda x. m f (n f x)\\
+\mathrm{MULT} &amp;&#x3D; \lambda m. \lambda n. \lambda f. m (n f)
+\end{align*}
+$$<br>実際、$\alpha$ 変換で $m&#x3D;\lambda g.\lambda y.g^my$、$n&#x3D;\lambda h.\lambda z.h^nz$ と書き直して $\mathrm{PLUS}$ に代入すると：<br>$$
+\begin{align*}
+&amp;((\mathrm{PLUS})(\lambda g.\lambda y.g^my))(\lambda h.\lambda z.h^nz) \\
+&amp;&#x3D;\left(\left( \lambda m. \lambda n. \lambda f. \lambda x. m f (n f x)\right) (\lambda g.\lambda y.g^my)\right)(\lambda h.\lambda z.h^nz) \\
+&amp;&#x3D;\left( \lambda n. \lambda f. \lambda x. ( \lambda g.\lambda y.g^my ) f (n f x)\right) (\lambda h.\lambda z.h^nz) \\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda g.\lambda y.g^my ) f ((  \lambda h.\lambda z.h^nz ) f x) \\
+&amp;&#x3D; \lambda f. \lambda x. ( \lambda y.f^my ) ( f^n x ) \\
+&amp;&#x3D; \lambda f. \lambda x. f^{m+n} x
+\end{align*}
+$$<br>となり、見事に $m+n$ のチャーチ数が得られます！暇を持て余した読者は $\mathrm{MULT}$ が $mn$ を生み出すことも確かめてみてください。</p></div>
+<h3 id="ここで伝えたかった直観"><a href="#ここで伝えたかった直観" class="headerlink" title="ここで伝えたかった直観"></a>ここで伝えたかった直観</h3><p>手続き型（チューリングマシン）の世界ではメモリ上の値同士に本来何の構造的制約もありませんが、$\lambda$ 計算の世界ではデータ（自然数など）が生まれた瞬間から順序や構造を内包しています。さらに面白いことに、チャーチが定義した真偽値 <code>True</code> &#x2F; <code>False</code> を見てみましょう。<code>if-then-else</code> の2つの分岐 $p, q$ を受け取って第1引数を選ぶのが <code>True</code> $&#x3D;\lambda p.\lambda q.p$、第2引数を選ぶのが <code>False</code> $&#x3D;\lambda p.\lambda q.q$ です。ここで $p \mapsto f,\; q \mapsto x$ と $\alpha$ 変換すると、<code>False</code> は $\lambda f.\lambda x.x$ ――なんと<strong>チャーチ数の $0$ と完全に同じ式</strong>になります！<code>0</code> で <code>False</code> を表すのは太古からの必然だったのです。</p>
+<p>関数型プログラミングでバグが減りやすい理由のひとつは、このようにデータの成り立ち自体が余計な自由度を最初から縛っているからです。数学でおなじみの通り、定義や操作が**標準的（canonical）**で他にやりようがないとき、それは検証するまでもなく自動的に正しいのです（<em>I mean, what else can you do?</em>）。</p>
+<p>最後に、宿題として残っていた「再帰」と「変数消去」を付録として添えておきます。</p>
+<h3 id="付録1：再帰と-Y-コンビネータ"><a href="#付録1：再帰と-Y-コンビネータ" class="headerlink" title="付録1：再帰と Y コンビネータ"></a>付録1：再帰と Y コンビネータ</h3><p>普通の言語（たとえば Python）では関数に名前を付けて自分自身を呼び出します：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">fact</span>(<span class="params">n</span>):</span><br><span class="line">  <span class="keyword">if</span> n == <span class="number">0</span>: <span class="keyword">return</span> <span class="number">1</span></span><br><span class="line">  <span class="keyword">return</span> n * fact(n-<span class="number">1</span>)  <span class="comment"># 名前 &quot;fact&quot; を使って自分自身を呼ぶ</span></span><br></pre></td></tr></table></figure>
+
+<p>しかしラムダ計算の関数はすべて無名です。<strong>名前のない関数がどうやって自分自身を再帰呼び出しするのか？</strong> 求めているのは、任意の関数 $F$ を渡すと $Y F &#x3D; F(Y F)$ を満たす不動点コンビネータ $Y$ です。</p>
+<p>自己複製のヒントは $\Omega &#x3D; (\lambda x. x x)(\lambda x. x x)$ にあります（1回簡約すると全く同じ自分自身に戻ります）。これに $f$ を噛ませれば完成です：<br>$$Y &#x3D; \lambda f. (\lambda x. f (x x)) (\lambda x. f (x x))$$</p>
+<p>実際、$F$ に適用して1ステップ簡約すると：</p>
+<ol>
+<li>$Y F &#x3D; (\lambda x. F (x x)) (\lambda x. F (x x))$</li>
+<li>右側の括弧を左側の $x$ に代入すると $F \big( (\lambda x. F (x x)) (\lambda x. F (x x)) \big)$</li>
+<li>括弧の中身はまさに最初の $Y F$ そのもの！</li>
+<li>よって $Y F &#x3D; F(Y F)$ が成り立ち、無限に再帰を展開できます！</li>
+</ol>
+<h3 id="付録2：コンビネータ論理-Combinatory-Logic"><a href="#付録2：コンビネータ論理-Combinatory-Logic" class="headerlink" title="付録2：コンビネータ論理 (Combinatory Logic)"></a>付録2：コンビネータ論理 (Combinatory Logic)</h3><p>Haskell Curry はさらに一歩進め、たった<strong>3つ（実は2つ！）の定数コンビネータ</strong>さえ用意すれば、束縛変数 $x$ すら一切書かずにすべてのラムダ式を表現できることを証明しました。</p>
+<div class="note info"><p>Haskell には引数を書かずに関数合成だけで書く <strong>point-free スタイル</strong>（<code>add1 x = x + 1</code> を <code>add1 = (+1)</code> と書く流儀）がありますが、コンビネータ論理はその究極形です。</p></div>
+<ol>
+<li>$I x &#x3D; x$（恒等関数 Identity: $\lambda x.x$）</li>
+<li>$K x y &#x3D; x$（定数関数 Constant: 2つ受け取って1つ目を返し2つ目を捨てる）</li>
+<li>$S f g x &#x3D; f x (g x)$（分配と適用 Substitution: 3つ目の引数を前2つに配って適用する）</li>
+</ol>
+<p>驚くべきことに <strong>$S$ と $K$ の2つだけでチューリング完全</strong>になります：</p>
+<ol>
+<li>$I$ を $S$ と $K$ で表すと？ $I &#x3D; S K K$（実際 $S K K x &#x3D; K x (K x) &#x3D; x$！）</li>
+<li>無限ループ $\Omega$ は？ $\Omega &#x3D; (S I I)(S I I)$</li>
+<li>$Y$ コンビネータは？ $Y &#x3D; S (K (S I I)) (S (S (K S) K) (K (S I I)))$</li>
+</ol>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">なぜこんなものを考えるのか？</div><p>$S(K(SII))\dots$ は人間が読むためのものではありませんが、2つの重大な意味があります：</p>
+<ul>
+<li><strong>脱・変数化：</strong> 変数名とは人間の便宜上のラベルにすぎず、計算の本質は<strong>純粋な構造の組み替え</strong>であることを証明しています。</li>
+<li><strong>コンパイラ最適化：</strong> 関数型言語の処理系では、複雑な変数スコープの管理を避けて高速に実行するため、内部でラムダ式をコンビネータ（スーパーコンビネータ）へ変換する手法が実際に使われています。</li>
+</ul>
+<p>$S$ と $K$ の連なりは、関数型プログラミングの最下層を支える「論理のレゴブロック」なのです。</p></div>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/ja/tags/Logic/" rel="tag"># Logic</a>
+              <a href="/ja/tags/Haskell/" rel="tag"># Haskell</a>
+              <a href="/ja/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
+              <a href="/ja/tags/Lambda-Calculus/" rel="tag"># Lambda Calculus</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/ja/2019/03/05/bezout-theorem-and-pascal-theorem/" rel="prev" title="ベズーの定理とパスカルの定理">
+                  <i class="fa fa-angle-left"></i> ベズーの定理とパスカルの定理
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/ja/2026/04/08/wtf-2/" rel="next" title="Why Transparent Functional (2): 型システムとカリー・ハワード同型">
+                  Why Transparent Functional (2): 型システムとカリー・ハワード同型 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>日本語</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Select language">
+      
+        <option value="en" data-href="/2026/03/30/wtf-1/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2026/03/30/wtf-1/" selected="">
+          简体中文
+        </option>
+      
+        <option value="ja" data-href="/ja/2026/03/30/wtf-1/" selected="">
+          日本語
+        </option>
+      
+        <option value="fr" data-href="/fr/2026/03/30/wtf-1/" selected="">
+          Français
+        </option>
+      
+    </select>
+  </div>
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ZERO</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2026/03/29/wtf-1/",
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : "ja",
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+    
+</body>
+</html>

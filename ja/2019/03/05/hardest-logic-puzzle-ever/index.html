@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"検索…","empty":"検索結果が見つかりませんでした: ${query}","hits_time":"${hits} の結果が ${time} ms で見つかりました","hits":"${hits} 件の結果が見つかりました"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="最初に断っておくと、タイトルの「史上最も難しい」は釣りではなく、Wikipedia の項目名 (The Hardest Logic Puzzle Ever) そのものです！事の発端は、博士課程の院生仲間で宿題に追われていた夜、塵鋭案が突然このパズルを持ち出したことでした。その瞬間みんなの目が輝き、宿題は即座に放り出されました……。議論の大部分は Y. Huang と塵鋭案が進め、私は横で聞いて理解">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[4068] 史上最も難しい論理パズルについての雑談">
+<meta property="og:url" content="https://zeromath.github.io/ja/2019/03/05/hardest-logic-puzzle-ever/index.html">
+<meta property="og:site_name" content="ZeroMath">
+<meta property="og:description" content="最初に断っておくと、タイトルの「史上最も難しい」は釣りではなく、Wikipedia の項目名 (The Hardest Logic Puzzle Ever) そのものです！事の発端は、博士課程の院生仲間で宿題に追われていた夜、塵鋭案が突然このパズルを持ち出したことでした。その瞬間みんなの目が輝き、宿題は即座に放り出されました……。議論の大部分は Y. Huang と塵鋭案が進め、私は横で聞いて理解">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2019-03-05T00:11:39.000Z">
+<meta property="article:modified_time" content="2019-08-02T23:29:15.000Z">
+<meta property="article:author" content="ZERO">
+<meta property="article:tag" content="Logic">
+<meta property="article:tag" content="Math">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zeromath.github.io/ja/2019/03/05/hardest-logic-puzzle-ever/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"ja","comments":true,"permalink":"https://zeromath.github.io/ja/2019/03/05/hardest-logic-puzzle-ever/","path":"ja/2019/03/05/hardest-logic-puzzle-ever/","title":"[4068] 史上最も難しい論理パズルについての雑談"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[4068] 史上最も難しい論理パズルについての雑談 | ZeroMath</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","display_overflow":"scroll","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js","integrity":"sha256-ihPtDDm7pTmSF9ViEsItlvsrBTsNkz0MOXMchzOwCQw="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2019/03/05/hardest-logic-puzzle-ever/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2019/03/05/hardest-logic-puzzle-ever/">
+      <link rel="alternate" hreflang="ja" href="https://zeromath.github.io/ja/2019/03/05/hardest-logic-puzzle-ever/">
+      <link rel="alternate" hreflang="fr" href="https://zeromath.github.io/fr/2019/03/05/hardest-logic-puzzle-ever/">
+  
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="検索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/ja/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ZeroMath</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="ナビゲーションバーの切り替え" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/ja/" rel="section"><i class="fa fa-home fa-fw"></i>ホーム</a></li><li class="menu-item menu-item-archives"><a href="/ja/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>アーカイブ</a></li><li class="menu-item menu-item-categories"><a href="/ja/categories/" rel="section"><i class="fa fa-th fa-fw"></i>カテゴリ</a></li><li class="menu-item menu-item-tags"><a href="/ja/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>タグ</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>検索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="検索…" spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2019/03/05/hardest-logic-puzzle-ever/" class="">English</a><span>·</span>
+        <a href="/zh-CN/2019/03/05/hardest-logic-puzzle-ever/" class="">简体中文</a><span>·</span>
+        <a href="/ja/2019/03/05/hardest-logic-puzzle-ever/" class="active-lang">日本語</a><span>·</span>
+        <a href="/fr/2019/03/05/hardest-logic-puzzle-ever/" class="">Français</a>
+    </div>
+  
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          見出し
+        </li>
+        <li class="sidebar-nav-overview">
+          概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%95%8F%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">問題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E7%AD%94"><span class="nav-number">2.</span> <span class="nav-text">解答</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%81%95%E3%82%89%E3%81%AB%E6%89%8B%E5%BC%B7%E3%81%84%E6%A8%99%E6%BA%96%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3"><span class="nav-number">3.</span> <span class="nav-text">さらに手強い標準バージョン</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%94%BB%E7%95%A5%E6%B3%95"><span class="nav-number">4.</span> <span class="nav-text">攻略法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%81%95%E3%82%89%E3%81%AB%E6%84%8F%E5%9C%B0%E6%82%AA%E3%81%AA%E5%88%B6%E7%B4%84%E3%83%90%E3%83%AA%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3"><span class="nav-number">5.</span> <span class="nav-text">さらに意地悪な制約バリエーション</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE"><span class="nav-number">6.</span> <span class="nav-text">参考文献</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">ZERO</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/ja/archives/">
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">ポスト</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/ja/categories/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">カテゴリ</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/ja/tags/">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">タグ</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="ja">
+    <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/ja/2019/03/05/hardest-logic-puzzle-ever/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="ZERO">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[4068] 史上最も難しい論理パズルについての雑談 | ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [4068] 史上最も難しい論理パズルについての雑談
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">投稿日</span>
+
+      <time title="作成日：2019-03-04 16:11:39" itemprop="dateCreated datePublished" datetime="2019-03-04T16:11:39-08:00">2019-03-04</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">編集日</span>
+      <time title="修正日：2019-08-02 16:29:15" itemprop="dateModified" datetime="2019-08-02T16:29:15-07:00">2019-08-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">カテゴリ</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/ja/categories/Math/" itemprop="url" rel="index"><span itemprop="name">Math</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2019/03/05/hardest-logic-puzzle-ever/" class="">English</a><span>|</span>
+          <a href="/zh-CN/2019/03/05/hardest-logic-puzzle-ever/" class="">简体中文</a><span>|</span>
+          <a href="/ja/2019/03/05/hardest-logic-puzzle-ever/" class="current">日本語</a><span>|</span>
+          <a href="/fr/2019/03/05/hardest-logic-puzzle-ever/" class="">Français</a>
+      </div>
+  <p>最初に断っておくと、タイトルの「史上最も難しい」は釣りではなく、<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever">Wikipedia の項目名 (<em>The Hardest Logic Puzzle Ever</em>)</a> そのものです！事の発端は、博士課程の院生仲間で宿題に追われていた夜、<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/SFLiana/activities">塵鋭案</a>が突然このパズルを持ち出したことでした。その瞬間みんなの目が輝き、宿題は即座に放り出されました……。議論の大部分は <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/y-huang-97/activities">Y. Huang</a> と<a target="_blank" rel="noopener" href="https://www.zhihu.com/people/SFLiana/activities">塵鋭案</a>が進め、私は横で聞いて理解しただけなのですが、あまりにも鮮やかな解法だったので記録しておきます。</p>
+<span id="more"></span>
+
+<h2 id="問題"><a href="#問題" class="headerlink" title="問題"></a>問題</h2><p>目の前に <strong>True（真）の神</strong>、<strong>False（偽）の神</strong>、<strong>Random（気まぐれ）の神</strong> の三柱の神がいます。</p>
+<ul>
+<li><strong>True の神</strong>は常に真実を答えます。</li>
+<li><strong>False の神</strong>は常に嘘を答えます。</li>
+<li><strong>Random の神</strong>は質問を聞くたびにコインを投げ、表か裏かで真実を言うか嘘を言うかをランダムに決めます。</li>
+</ul>
+<p>どの神が誰なのかは分かりません。あなたには<strong>3回だけ</strong>質問のチャンスがあり、毎回1つの命題を述べて三柱のうち一柱に真偽（T&#x2F;F）を尋ねることができます。神々はあなたの言葉を完璧に理解してそれぞれのルール通りに答えますが、返答は神の言語である <strong><code>X</code></strong> または <strong><code>Y</code></strong> で返ってきます。一方が <code>T</code>、もう一方が <code>F</code> を意味することは分かっていますが、どちらがどちらかさえ分かりません！</p>
+<p><strong>問題：3回の質問だけで、三柱それぞれの正体を特定できるでしょうか？</strong></p>
+<h2 id="解答"><a href="#解答" class="headerlink" title="解答"></a>解答</h2><p>答えは：<strong>特定できます。</strong></p>
+<p>実は次の強力な定理が成り立ちます：</p>
+<div class="theorem">Theorem
+任意の命題 $Q$ に対して、うまく変換した命題 $\mathrm{P}(Q)$ を作ると、True の神でも False の神でも（あるいはコインを投げ終えた後の Random の神でも）、$\mathrm{P}(Q)$ に対する返答を私たちが固定した辞書で翻訳すれば、必ず $Q$ の本当の真偽値が得られる。
+</div>
+
+<p>この変換 $\mathrm{P}(Q)$ は代数的に逆算して導き出すことができます！当時 <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/y-huang-97/activities">Y. Huang</a> が「そういう命題が存在するらしい」とどこかで聞きかじっており、「私たちで」（ほぼ彼一人で）$\mathrm{P}(Q)$ を導出しました。次の合成写像を考えます：<br>$$Q\longrightarrow \mathrm{P}(Q)\overset{\text{God}}{\longrightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\longrightarrow} \{\text{T,F}\}$$<br>ここで <code>God</code> は真偽値に対する神の返答、$\mathrm{I}$ は私たちが勝手に決める神の言葉の翻訳規則です。この合成<br>$$\{\text{T,F}\}\overset{\mathrm{P}}{\longrightarrow} \{\text{T,F}\}\overset{\text{God}}{\longrightarrow} \{\text{X,Y}\}\overset{\mathrm{I}}{\longrightarrow} \{\text{T,F}\}$$<br>が恒等写像 $\mathrm{id}$ になってほしいわけです。すなわち $\mathrm{I}\circ \text{God}\circ \mathrm{P} &#x3D;\mathrm{id}$ です。<code>God</code> について唯一分かっているのは、それが**全単射（1対1対応）**であること（<code>T</code> と <code>F</code> をそれぞれ <code>X, Y</code> の別々の方に移すこと）です。形式的に解けば $\mathrm{P}&#x3D;\text{God}^{-1}\circ \mathrm{I}^{-1}$ となります。</p>
+<p>ここで2つの観察をします：</p>
+<ol>
+<li>$\mathrm{I}$ は<strong>私たちが自由に選べる解釈</strong>なので、$\mathrm{I}(\text{X})&#x3D;\text{F},\; \mathrm{I}(\text{Y})&#x3D;\text{T}$ と決めてしまいます（神が <code>Y</code> と言ったら <code>T</code>、<code>X</code> と言ったら <code>F</code> とみなす）。</li>
+<li>2元集合同士の全単射の合成なので、<code>T</code> が <code>T</code> に移りさえすれば、残りの <code>F</code> も自動的に <code>F</code> に移り恒等写像になります！</li>
+</ol>
+<p>よって $\text{God}(\mathrm{P}(\text{T}))&#x3D;\mathrm{I}^{-1}(\text{T})&#x3D;\text{Y}$ となれば十分です。ここが最大のハイライトです：</p>
+<p>$\mathrm{P}(\text{T})$ が真（$\mathrm{P}(\text{T})&#x3D;\text{T}$）であるための同値条件を変形すると（$\text{God}$ が全単射なので）：<br>$$\mathrm{P}(\text{T})\iff \mathrm{P}(\text{T})&#x3D;\text{T} \iff \text{God}(\mathrm{P}(\text{T}))&#x3D;\text{God}(\text{T}) \iff \text{God}(\text{T})&#x3D;\text{Y}$$<br>なんと！$\mathrm{P}(\text{T})$ という命題は単に $\text{God}(\text{T})&#x3D;\text{Y}$、つまり日本語に直せば**「あなたは真なる命題に対して <code>Y</code> と答えますね」**と言っているだけなのです！</p>
+<p>本当にうまくいくか、仮に神の言語で <code>X</code> ＝ <code>T</code>、<code>Y</code> ＝ <code>F</code> だったとして真理値表で確かめてみましょう：</p>
+<ul>
+<li><strong>True の神の場合：</strong> 真に対する返答は <code>X</code> なので、私たちの発言（「<code>Y</code> と答えますね」）は<em>偽</em>です。正直者の True は偽を意味する <code>Y</code> と答え、私たちの辞書 $\mathrm{I}(\text{Y})&#x3D;\text{T}$ により正しく <code>T</code> が得られます！</li>
+<li><strong>False の神の場合：</strong> 真に対して嘘をつくので、実際の返答は本当に <code>Y</code> です！つまり私たちの発言は<em>真</em>ですが、嘘つきの False は反対に偽を意味する <code>Y</code> と答えます。やはり $\mathrm{I}(\text{Y})&#x3D;\text{T}$ により <code>T</code> が得られます！</li>
+</ul>
+<p>同じように任意の命題 $Q$ に対して、$\mathrm{P}(Q)$ を**「あなたは『$Q$ である』という命題に対して <code>Y</code> と答えますね」**と定めれば、True の神に聞いても False の神に聞いても（嘘と未知の言語が二重に打ち消し合って！）必ず $Q$ の本当の真偽値が返ってきます！たとえば $Q$ ＝「あなたは True の神である」とすれば、True の神だけが <code>T</code>（返答 <code>Y</code>）を返し、False の神も（質問前に True&#x2F;False どちらかの人格を選ぶモデルの）Random の神も必ず <code>F</code>（返答 <code>X</code>）を返します。</p>
+<div class="theorem">Remark
+驚くべきことに、この質問法 $\mathrm{P}(Q)$ は相手が正直か嘘つきかを無効化するだけでなく、`X` と `Y` の意味すら知る必要がありません！極端な話、三柱の神がそれぞれ別々の `X`/`Y` の割り当てを使っていたとしても、同じ翻訳関数 $\mathrm{I}$ のままで正しい答えが取り出せます。
+</div>
+
+<h2 id="さらに手強い標準バージョン"><a href="#さらに手強い標準バージョン" class="headerlink" title="さらに手強い標準バージョン"></a>さらに手強い標準バージョン</h2><p>上の設定では Random の神が「回答する前にコインで True 人格か False 人格かを選んでから論理的に答える」としていたため、$\mathrm{P}(Q)$ の二重否定トリックで Random のランダム性まで消えてしまいました。これに不満を抱いた Random の神が本気を出します：**質問の内容とは一切無関係に、コインを投げて直接 <code>X</code> か <code>Y</code> をランダムに口走るだけ（情報量ゼロ！）**になったとしたら、それでも3回の質問で三柱すべてを特定できるでしょうか？</p>
+<h2 id="攻略法"><a href="#攻略法" class="headerlink" title="攻略法"></a>攻略法</h2><p>Random の神から情報を取り出すことは不可能になったので、<strong>まず Random でない神を1柱見つけ出し、残りの質問をその神に集中させる</strong>戦略を取ります（以下の質問はすべて $\mathrm{P}(\cdot)$ でラップして尋ねるものとします）。</p>
+<p>三柱を A, B, C と呼び、**1問目で A の神に「B は Random の神である」**と尋ねます。</p>
+<ul>
+<li>解釈後の答えが <strong><code>T</code></strong> だった場合：考えられるのは「A 自身が Random」または「A は True&#x2F;False で、実際に B が Random」のどちらかです。<strong>いずれの場合も、C は絶対に Random ではありません！</strong></li>
+<li>解釈後の答えが <strong><code>F</code></strong> だった場合：考えられるのは「A 自身が Random（よって B は Random でない）」または「A は True&#x2F;False で、実際に B は Random でない」のどちらかです。<strong>いずれの場合も、B は絶対に Random ではありません！</strong></li>
+</ul>
+<p>つまり1問目の結果がどちらに転んでも、<strong>確実に Random でない神（B または C）を1柱特定できます！</strong> あとはその確実にまともな神に向かって残り2問：</p>
+<ol>
+<li>「誰が Random の神か」（例：「A は Random の神か？」）</li>
+<li>「あなた自身は何の神か」（「あなたは True の神か？」）</li>
+</ol>
+<p>を尋ねれば、3問すべて使い切った時点で三柱すべての正体が完全に確定します！</p>
+<h2 id="さらに意地悪な制約バリエーション"><a href="#さらに意地悪な制約バリエーション" class="headerlink" title="さらに意地悪な制約バリエーション"></a>さらに意地悪な制約バリエーション</h2><p>上の解法は次の2点に依存していました：</p>
+<ul>
+<li>1柱だけに質問し続けるわけではないこと</li>
+<li><strong>同じ神（Random でないと判明した神）に2回質問できること</strong></li>
+</ul>
+<p>では追加の縛りを設けるとどうなるでしょうか？</p>
+<p>まず「1柱の神にしか質問してはいけない」としたら明らかに不可能です（運悪く Random を引き当てたら3回ともただのコイントスになるからです）。</p>
+<p>では「<strong>三柱の神に必ず1回ずつ順番に質問しなければならない</strong>」としたらどうでしょう？私たちの直感ではこれも<strong>不可能</strong>です。1問目では「ある1柱が Random でない」という情報（神0.5柱分の情報）しか確定しません。もし1問目に True、2問目に False に質問してしまうと、2問目が終わった時点で「3人目の C が Random であり、A と B が True&#x2F;False のペアである」ことまでは分かっても、肝心の最後の3問目を情報量ゼロの Random（C）に聞かなければならず、(A, B) が (True, False) なのか (False, True) なのかを区別する術が残らないからです。</p>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><ol>
+<li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever">The Hardest Logic Puzzle Ever</a></li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/ja/tags/Math/" rel="tag"># Math</a>
+              <a href="/ja/tags/Logic/" rel="tag"># Logic</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/ja/2019/03/04/topology-prime-numbers/" rel="prev" title="位相空間と素数の無限性">
+                  <i class="fa fa-angle-left"></i> 位相空間と素数の無限性
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/ja/2019/03/05/bezout-theorem-and-pascal-theorem/" rel="next" title="ベズーの定理とパスカルの定理">
+                  ベズーの定理とパスカルの定理 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>日本語</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Select language">
+      
+        <option value="en" data-href="/2019/03/05/hardest-logic-puzzle-ever/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2019/03/05/hardest-logic-puzzle-ever/" selected="">
+          简体中文
+        </option>
+      
+        <option value="ja" data-href="/ja/2019/03/05/hardest-logic-puzzle-ever/" selected="">
+          日本語
+        </option>
+      
+        <option value="fr" data-href="/fr/2019/03/05/hardest-logic-puzzle-ever/" selected="">
+          Français
+        </option>
+      
+    </select>
+  </div>
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ZERO</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2019/03/04/hardest-logic-puzzle-ever/",
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : "ja",
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+    
+</body>
+</html>

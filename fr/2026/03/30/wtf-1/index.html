@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Recherche...","empty":"Nous n'avons trouvé aucun résultat pour la recherche : ${query}","hits_time":"${hits} resultats trouvés en ${time} ms","hits":"${hits} résultats trouvés"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Je me demande ce qui vient en premier à l’esprit lorsqu’on entend parler du langage Haskell. Pour ma part, c’est sa réputation d’être « lié à la théorie des catégories » qui m’a d’abord attiré. Pourta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Transparent Functional (1): Le lambda-calcul">
+<meta property="og:url" content="https://zeromath.github.io/fr/2026/03/30/wtf-1/index.html">
+<meta property="og:site_name" content="ZeroMath">
+<meta property="og:description" content="Je me demande ce qui vient en premier à l’esprit lorsqu’on entend parler du langage Haskell. Pour ma part, c’est sa réputation d’être « lié à la théorie des catégories » qui m’a d’abord attiré. Pourta">
+<meta property="og:locale" content="fr_FR">
+<meta property="article:published_time" content="2026-03-30T05:56:16.000Z">
+<meta property="article:modified_time" content="2026-04-05T07:04:41.000Z">
+<meta property="article:author" content="ZERO">
+<meta property="article:tag" content="Functional Programming">
+<meta property="article:tag" content="Haskell">
+<meta property="article:tag" content="Lambda Calculus">
+<meta property="article:tag" content="Logic">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zeromath.github.io/fr/2026/03/30/wtf-1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"fr","comments":true,"permalink":"https://zeromath.github.io/fr/2026/03/30/wtf-1/","path":"fr/2026/03/30/wtf-1/","title":"Why Transparent Functional (1): Le lambda-calcul"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Why Transparent Functional (1): Le lambda-calcul | ZeroMath</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","display_overflow":"scroll","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js","integrity":"sha256-ihPtDDm7pTmSF9ViEsItlvsrBTsNkz0MOXMchzOwCQw="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="ja" href="https://zeromath.github.io/ja/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="fr" href="https://zeromath.github.io/fr/2026/03/30/wtf-1/">
+  
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="Recherche" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/fr/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ZeroMath</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="Basculer la barre de navigation" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/fr/" rel="section"><i class="fa fa-home fa-fw"></i>Accueil</a></li><li class="menu-item menu-item-archives"><a href="/fr/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-categories"><a href="/fr/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Catégories</a></li><li class="menu-item menu-item-tags"><a href="/fr/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Mots clés</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Recherche
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Recherche..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2026/03/30/wtf-1/" class="">English</a><span>·</span>
+        <a href="/zh-CN/2026/03/30/wtf-1/" class="">简体中文</a><span>·</span>
+        <a href="/ja/2026/03/30/wtf-1/" class="">日本語</a><span>·</span>
+        <a href="/fr/2026/03/30/wtf-1/" class="active-lang">Français</a>
+    </div>
+  
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table Des Matières
+        </li>
+        <li class="sidebar-nav-overview">
+          Aperçu
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#La-terreur-des-boucles"><span class="nav-number">1.</span> <span class="nav-text">La terreur des boucles</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#FP-What-IP-How"><span class="nav-number">2.</span> <span class="nav-text">FP &#x3D; What, IP &#x3D; How</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Construire-les-entiers-les-entiers-de-Church"><span class="nav-number">3.</span> <span class="nav-text">Construire les entiers : les entiers de Church</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Ce-que-je-veux-retenir-ici"><span class="nav-number">4.</span> <span class="nav-text">Ce que je veux retenir ici</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Annexe-1-Recursion-et-combinateur-Y"><span class="nav-number">5.</span> <span class="nav-text">Annexe 1 : Récursion et combinateur Y</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Annexe-2-Logique-combinatoire-Combinatory-Logic"><span class="nav-number">6.</span> <span class="nav-text">Annexe 2 : Logique combinatoire (Combinatory Logic)</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">ZERO</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/fr/archives/">
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">articles</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/fr/categories/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">catégories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/fr/tags/">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">mots clé</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="fr">
+    <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/fr/2026/03/30/wtf-1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="ZERO">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Why Transparent Functional (1): Le lambda-calcul | ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Why Transparent Functional (1): Le lambda-calcul
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posté le</span>
+
+      <time title="Article créé le: 2026-03-29 22:56:16" itemprop="dateCreated datePublished" datetime="2026-03-29T22:56:16-07:00">2026-03-29</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Édité le</span>
+      <time title="Mis à jour le: 2026-04-05 00:04:41" itemprop="dateModified" datetime="2026-04-05T00:04:41-07:00">2026-04-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">dans</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/fr/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2026/03/30/wtf-1/" class="">English</a><span>|</span>
+          <a href="/zh-CN/2026/03/30/wtf-1/" class="">简体中文</a><span>|</span>
+          <a href="/ja/2026/03/30/wtf-1/" class="">日本語</a><span>|</span>
+          <a href="/fr/2026/03/30/wtf-1/" class="current">Français</a>
+      </div>
+  <p>Je me demande ce qui vient en premier à l’esprit lorsqu’on entend parler du langage Haskell. Pour ma part, c’est sa réputation d’être « lié à la théorie des catégories » qui m’a d’abord attiré. Pourtant, même après avoir lu plusieurs ouvrages et écrit un peu de code, le lien précis entre le langage et les mathématiques restait flou : la théorie des catégories servait-elle simplement à donner des noms savants, ou jouait-elle un véritable rôle structurel ? Mon point de vue est sans doute un peu particulier : pour moi, le côté purement mathématique est <em>trivial</em>, alors que comprendre <strong>comment ces mathématiques façonnent concrètement Haskell</strong> était le vrai mystère.</p>
+<p>Chemin faisant, j’ai croisé toute une galerie de concepts — <strong>Monades</strong>, <strong>combinateur Y</strong>, <strong>$\lambda$-calcul</strong>… Que font-ils au juste et comment s’articulent-ils ? À l’ère de l’IA, j’ai enfin trouvé un interlocuteur infatigable avec qui débattre jusqu’à ce que tout s’éclaire. Ces billets ne sont ni un cours ni un tutoriel officiel, mais plutôt un carnet de notes personnel visant à replacer chaque idée à son juste niveau conceptuel et à en dégager l’intuition.</p>
+<p>Voici le premier épisode de la série <strong>WTF (<em>Why Transparent Functional</em>)</strong> : commençons par le $\lambda$-calcul.</p>
+<p>Code is cheap, let’s think.</p>
+<span id="more"></span>
+
+<h3 id="La-terreur-des-boucles"><a href="#La-terreur-des-boucles" class="headerlink" title="La terreur des boucles"></a>La terreur des boucles</h3><p>Dans la plupart des langages impératifs (C++, Java…), on pilote la machine à coups de structures de contrôle : <strong>séquence, branchement, boucle, saut</strong>. Et c’est précisément là que nichent les bugs les plus sournois — qui n’a jamais souffert d’un décalage d’indice <code>i+1</code> ou <code>i-1</code> ?</p>
+<p>Pour ajouter <code>10</code> à chaque élément d’un tableau en C++, on écrit :</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">std::vector&lt;<span class="type">int</span>&gt; numbers = &#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>&#125;;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; numbers.<span class="built_in">size</span>(); ++i) &#123;</span><br><span class="line">  numbers[i] += <span class="number">10</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>Il faut tout dicter pas à pas à la machine : initialiser <code>i</code>, l’incrémenter, tester <code>i &lt; size</code>… En Haskell, la même intention tient en une ligne :</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title">map</span> (+<span class="number">10</span>) [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]</span><br></pre></td></tr></table></figure>
+
+<p>Même sans connaître Haskell, le sens saute aux yeux : <strong>« Appliquer (<code>map</code>) la fonction <code>(+10)</code> à chaque élément de la liste. »</strong> C’est le passage du <strong>« Comment faire » (<em>How</em>)</strong> au <strong>« Quoi faire » (<em>What</em>)</strong>.</p>
+<h3 id="FP-What-IP-How"><a href="#FP-What-IP-How" class="headerlink" title="FP &#x3D; What, IP &#x3D; How"></a>FP &#x3D; What, IP &#x3D; How</h3><p>Ce changement de paradigme entre programmation impérative (IP) et programmation fonctionnelle (FP) remonte directement aux modèles mathématiques sous-jacents : la <strong>machine de Turing</strong> côté impératif, et le <strong>$\lambda$-calcul</strong> côté fonctionnel.</p>
+<p>Malgré son nom intimidant, le $\lambda$-calcul est d’une simplicité désarmante 😂 : <em>« Tout est fonction, et il n’y a que des fonctions. »</em></p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Le logo de Haskell</div><p>Ce n’est évidemment pas un hasard si le logo de Haskell est construit autour de la lettre $\lambda$.</p></div>
+<p>Dans cet univers sans état mutable, toute la syntaxe tient en <strong>trois règles</strong> :</p>
+<ol>
+<li><strong>Variables :</strong> $x$ <em>(Attendez — on ne venait pas de dire qu’il n’y avait pas de variables ?!)</em></li>
+<li><strong>Abstraction :</strong> $\lambda x.M$ définit la fonction anonyme qui à l’entrée $x$ associe l’expression $M$ (ainsi $\lambda x.x$ est la fonction identité $\mathrm{id}$).</li>
+<li><strong>Application :</strong> $(\lambda x.M)N$ applique la fonction $\lambda x.M$ à l’argument $N$ (ainsi $(\lambda x.x)y$ donne $y$).</li>
+</ol>
+<p>Ici, une « variable » n’est qu’un paramètre formel permettant de désigner l’argument dans le corps de la fonction — et l’on peut même s’en passer totalement (voir <strong>Annexe 2 : Logique combinatoire</strong>).</p>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Anecdote historique</div><p>Pourquoi Alonzo Church a-t-il choisi la lettre grecque $\lambda$ ? Au début du XXe siècle, Whitehead et Russell notaient l’abstraction dans les <em>Principia Mathematica</em> avec un accent circonflexe au-dessus de la variable ($\hat{x}$). Pour faciliter le travail des imprimeurs typographes, Church déplaça ce chapeau devant la variable : $\wedge x.B$, qui se transforma naturellement à l’écriture en la minuscule grecque <strong>$\lambda$</strong> !</p></div>
+<p>Les règles de calcul se résument à <strong>deux principes</strong> :</p>
+<ol>
+<li><strong>Renommer un paramètre lié ne change pas la fonction ($\alpha$-conversion) :</strong> $\lambda x.x$, $\lambda \text{中}.\text{中}$, $\lambda \text{똠}.\text{똠}$ et $\lambda \text{む}.\text{む}$ désignent tous la même fonction identité.</li>
+<li><strong>Appliquer une fonction, c’est substituer ($\beta$-réduction) :</strong> appliquer $\lambda x.M$ à $N$ remplace toutes les occurrences libres de $x$ dans $M$ par $N$.</li>
+</ol>
+<div class="note info"><p>« Mais chaque fonction $\lambda$ ne prend qu’un seul argument ! Et les fonctions à plusieurs variables ? » L’astuce est bien connue en Haskell : si l’on fournit un premier argument (<code>1</code>) à une fonction binaire (<code>+</code>), on obtient une fonction unaire (<code>(+1)</code>). Une fonction à $n$ arguments n’est autre qu’une fonction unaire renvoyant une fonction à $n-1$ arguments :<br>$$f(x_1,\cdots,x_n)&#x3D;\lambda x_1.\lambda x_2.\cdots\lambda x_n.f(x_1,\cdots,x_n).$$<br>C’est la <strong>curryfication (<em>currying</em>)</strong>, en hommage à Haskell Curry !</p></div>
+<div class="note info"><p>Autre détail crucial : dans cette définition, aucune fonction n’a de <strong>nom</strong> !<br>Notez-le dans un coin, cela va nous resservir dans un instant.</p></div>
+<p>Le miracle est qu’avec ces seules fonctions anonymes, on peut simuler n’importe quelle machine de Turing, grâce à l’équation : <strong>Machine de Turing &#x3D; Entiers naturels + Récursion</strong>.</p>
+<h3 id="Construire-les-entiers-les-entiers-de-Church"><a href="#Construire-les-entiers-les-entiers-de-Church" class="headerlink" title="Construire les entiers : les entiers de Church"></a>Construire les entiers : les entiers de Church</h3><p>Church a remarqué qu’on pouvait définir les entiers naturels <em>uniquement avec des fonctions</em> : étant donnés une fonction $f$ et un point de départ $x$, l’entier $n$ est le processus qui <strong>applique $f$ exactement $n$ fois à $x$</strong> :</p>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>Entier</strong></th>
+<th align="left"><strong>Sémantique</strong></th>
+<th align="left"><strong>Expression Lambda</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>0</strong></td>
+<td align="left">Appliquer $f$ à $x$ <strong>zéro</strong> fois</td>
+<td align="left">$\lambda f. \lambda x. x$</td>
+</tr>
+<tr>
+<td align="left"><strong>1</strong></td>
+<td align="left">Appliquer $f$ à $x$ <strong>une</strong> fois</td>
+<td align="left">$\lambda f. \lambda x. f x$</td>
+</tr>
+<tr>
+<td align="left"><strong>2</strong></td>
+<td align="left">Appliquer $f$ à $x$ <strong>deux</strong> fois</td>
+<td align="left">$\lambda f. \lambda x. f (f x)$</td>
+</tr>
+<tr>
+<td align="left"><strong>3</strong></td>
+<td align="left">Appliquer $f$ à $x$ <strong>trois</strong> fois</td>
+<td align="left">$\lambda f. \lambda x. f (f (f x))$</td>
+</tr>
+<tr>
+<td align="left">…</td>
+<td align="left">…</td>
+<td align="left">…</td>
+</tr>
+<tr>
+<td align="left"><strong>n</strong></td>
+<td align="left">Appliquer $f$ à $x$ <strong>$n$</strong> fois</td>
+<td align="left">$\lambda f. \lambda x. f^n x$</td>
+</tr>
+</tbody></table>
+<p>Au premier coup d’œil, on se dit : <em>WTF ?</em> C’est quoi $f$, c’est quoi $x$ ? L’idée profonde est qu’un entier n’est plus un objet statique, mais <strong>une itération d’ordre $n$</strong>. Par exemple, avec $a &#x3D; \text{Jean}$ et $g &#x3D; \lambda y.(\text{le père de } y)$ :<br>$$
+\begin{align*}
+0ga&amp;&#x3D;(\lambda f.\lambda x.x)ga &#x3D; \text{Jean} \\
+1ga&amp;&#x3D;(\lambda f.\lambda x.fx)ga &#x3D; \text{le père de Jean} \\
+2ga&amp;&#x3D;(\lambda f.\lambda x.f(fx))ga &#x3D; \text{le grand-père de Jean}
+\end{align*}
+$$<br>Et si l’on applique ces entiers de Church à un symbole <code>0</code> et à une fonction successeur <code>succ</code> (<code>succ n = n + 1</code>) :<br>$$0\, \mathrm{succ}\, 0 &#x3D; 0, \qquad 1\, \mathrm{succ}\, 0 &#x3D; \mathrm{succ}(0), \qquad 2\, \mathrm{succ}\, 0 &#x3D; \mathrm{succ}(\mathrm{succ}(0))$$</p>
+<div class="note info"><p>Ce n’est rien d’autre que la version fonctionnelle des <strong>axiomes de Peano</strong> !</p></div>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">Interesting Facts</div><p>Comment s’écrivent l’addition et la multiplication sur les entiers de Church ?<br>$$
+\begin{align*}
+\mathrm{PLUS} &amp;&#x3D; \lambda m. \lambda n. \lambda f. \lambda x. m f (n f x)\\
+\mathrm{MULT} &amp;&#x3D; \lambda m. \lambda n. \lambda f. m (n f)
+\end{align*}
+$$<br>En renommant par $\alpha$-conversion $m&#x3D;\lambda g.\lambda y.g^my$ et $n&#x3D;\lambda h.\lambda z.h^nz$, une suite directe de $\beta$-réductions donne :<br>$$
+((\mathrm{PLUS})\, m)\, n &#x3D; \lambda f. \lambda x. f^m (f^n x) &#x3D; \lambda f. \lambda x. f^{m+n} x.
+$$<br>Je laisse aux lecteurs désœuvrés le plaisir de vérifier que $\mathrm{MULT}$ produit bien $mn$ !</p></div>
+<h3 id="Ce-que-je-veux-retenir-ici"><a href="#Ce-que-je-veux-retenir-ici" class="headerlink" title="Ce que je veux retenir ici"></a>Ce que je veux retenir ici</h3><p>Dans le monde impératif d’une machine de Turing, les cases mémoire n’ont aucun lien structurel intrinsèque. Dans le $\lambda$-calcul, les données naissent équipées de leur propre structure d’ordre. Regardez aussi les booléens de Church : <code>if-then-else</code> choisit entre deux branches $p$ et $q$, donc <code>True</code> est $\lambda p.\lambda q.p$ et <code>False</code> est $\lambda p.\lambda q.q$. Par $\alpha$-conversion ($p\mapsto f, q\mapsto x$), <code>False</code> devient $\lambda f.\lambda x.x$ — <strong>exactement l’entier de Church $0$ !</strong> Représenter <code>False</code> par <code>0</code> est inscrit dans l’ordre cosmique !</p>
+<p>Si la programmation fonctionnelle produit moins de bugs, c’est qu’elle bride dès la racine les degrés de liberté arbitraires : et comme on le sait bien en maths, lorsqu’une construction est <strong>canonique</strong> (voire l’unique construction bien typée possible), elle est presque automatiquement juste (<em>what else could you do?</em>).</p>
+<h3 id="Annexe-1-Recursion-et-combinateur-Y"><a href="#Annexe-1-Recursion-et-combinateur-Y" class="headerlink" title="Annexe 1 : Récursion et combinateur Y"></a>Annexe 1 : Récursion et combinateur Y</h3><p>En Python, une fonction récursive s’appelle elle-même grâce à son nom :</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">fact</span>(<span class="params">n</span>):</span><br><span class="line">  <span class="keyword">if</span> n == <span class="number">0</span>: <span class="keyword">return</span> <span class="number">1</span></span><br><span class="line">  <span class="keyword">return</span> n * fact(n-<span class="number">1</span>)</span><br></pre></td></tr></table></figure>
+
+<p>Mais en $\lambda$-calcul, les fonctions sont anonymes ! Pour faire de la récursion sans nom, on cherche un opérateur de point fixe $Y$ vérifiant $YF &#x3D; F(YF)$ pour toute fonction $F$. En s’inspirant de l’auto-réplicateur $\Omega &#x3D; (\lambda x. x x)(\lambda x. x x)$, on pose :<br>$$Y &#x3D; \lambda f. (\lambda x. f (x x)) (\lambda x. f (x x))$$<br>Une seule étape de $\beta$-réduction donne aussitôt :<br>$$Y F &#x3D; (\lambda x. F (x x)) (\lambda x. F (x x)) \longrightarrow_{\beta} F\big((\lambda x. F (x x)) (\lambda x. F (x x))\big) &#x3D; F(Y F) !$$</p>
+<h3 id="Annexe-2-Logique-combinatoire-Combinatory-Logic"><a href="#Annexe-2-Logique-combinatoire-Combinatory-Logic" class="headerlink" title="Annexe 2 : Logique combinatoire (Combinatory Logic)"></a>Annexe 2 : Logique combinatoire (Combinatory Logic)</h3><p>Haskell Curry a démontré qu’on pouvait même <strong>éliminer complètement les variables</strong> à l’aide de trois (en fait deux !) combinateurs élémentaires :</p>
+<div class="note info"><p>En Haskell, écrire des fonctions par pure composition sans mentionner leurs arguments s’appelle le style <strong>point-free</strong> (<code>add1 = (+1)</code>). La logique combinatoire en est l’aboutissement ultime !</p></div>
+<ol>
+<li>$I x &#x3D; x$ (<strong>Identité</strong>)</li>
+<li>$K x y &#x3D; x$ (<strong>Constante</strong> — garde le premier argument, jette le second)</li>
+<li>$S f g x &#x3D; f x (g x)$ (<strong>Substitution</strong> — distribue $x$ aux deux premiers arguments)</li>
+</ol>
+<p>À eux seuls, <strong>$S$ et $K$ engendrent tout le $\lambda$-calcul</strong> :</p>
+<ol>
+<li>$I &#x3D; S K K$ (car $S K K x &#x3D; K x (K x) &#x3D; x$)</li>
+<li>$\Omega &#x3D; (S I I)(S I I)$</li>
+<li>$Y &#x3D; S (K (S I I)) (S (S (K S) K) (K (S I I)))$</li>
+</ol>
+<div class="note info"><div class="callout-title" style="font-weight:700;color:#428bca;margin-bottom:6px;">À quoi bon ?</div><ul>
+<li><strong>Élimination des variables :</strong> Cela prouve que les noms de variables ne sont qu’un confort pour les humains ; calculer, c’est purement <strong>recombiner des structures</strong>.</li>
+<li><strong>Compilation :</strong> Les compilateurs fonctionnels utilisent réellement la transformation en <em>supercombinateurs</em> pour exécuter du code fonctionnel sans avoir à gérer des environnements lexicaux imbriqués coûteux !</li>
+</ul></div>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/fr/tags/Logic/" rel="tag"># Logic</a>
+              <a href="/fr/tags/Haskell/" rel="tag"># Haskell</a>
+              <a href="/fr/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
+              <a href="/fr/tags/Lambda-Calculus/" rel="tag"># Lambda Calculus</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/fr/2019/03/05/bezout-theorem-and-pascal-theorem/" rel="prev" title="Le théorème de Bézout et le théorème de Pascal">
+                  <i class="fa fa-angle-left"></i> Le théorème de Bézout et le théorème de Pascal
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/fr/2026/04/08/wtf-2/" rel="next" title="Why Transparent Functional (2): Système de types et isomorphisme de Curry–Howard">
+                  Why Transparent Functional (2): Système de types et isomorphisme de Curry–Howard <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>Français</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Choisir une langue">
+      
+        <option value="en" data-href="/2026/03/30/wtf-1/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2026/03/30/wtf-1/" selected="">
+          简体中文
+        </option>
+      
+        <option value="ja" data-href="/ja/2026/03/30/wtf-1/" selected="">
+          日本語
+        </option>
+      
+        <option value="fr" data-href="/fr/2026/03/30/wtf-1/" selected="">
+          Français
+        </option>
+      
+    </select>
+  </div>
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ZERO</span>
+  </div>
+  <div class="powered-by">Propulsé par <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Revenir en haut">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2026/03/29/wtf-1/",
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : "fr",
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+    
+</body>
+</html>

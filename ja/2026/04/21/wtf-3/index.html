@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"検索…","empty":"検索結果が見つかりませんでした: ${query}","hits_time":"${hits} の結果が ${time} ms で見つかりました","hits":"${hits} 件の結果が見つかりました"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="数学に馴染みのある人にとって、Haskell の型システムはそのままひとつの圏 Hask として見ることができます：  対象 (Objects)： Haskell のデータ型（Int, String, Bool など）。 射 (Morphisms)： Haskell の純粋関数（f :: Int -&gt; Bool など）。 合成： 関数の合成 $f \circ g$ は結合律を満たし、恒等射">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Transparent Functional (3): 圏論とモナド (Monad)">
+<meta property="og:url" content="https://zeromath.github.io/ja/2026/04/21/wtf-3/index.html">
+<meta property="og:site_name" content="ZeroMath">
+<meta property="og:description" content="数学に馴染みのある人にとって、Haskell の型システムはそのままひとつの圏 Hask として見ることができます：  対象 (Objects)： Haskell のデータ型（Int, String, Bool など）。 射 (Morphisms)： Haskell の純粋関数（f :: Int -&gt; Bool など）。 合成： 関数の合成 $f \circ g$ は結合律を満たし、恒等射">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-04-21T04:45:46.000Z">
+<meta property="article:modified_time" content="2026-04-21T04:45:46.000Z">
+<meta property="article:author" content="ZERO">
+<meta property="article:tag" content="Category Theory">
+<meta property="article:tag" content="Functional Programming">
+<meta property="article:tag" content="Haskell">
+<meta property="article:tag" content="Monad">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zeromath.github.io/ja/2026/04/21/wtf-3/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"ja","comments":true,"permalink":"https://zeromath.github.io/ja/2026/04/21/wtf-3/","path":"ja/2026/04/21/wtf-3/","title":"Why Transparent Functional (3): 圏論とモナド (Monad)"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Why Transparent Functional (3): 圏論とモナド (Monad) | ZeroMath</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","display_overflow":"scroll","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js","integrity":"sha256-ihPtDDm7pTmSF9ViEsItlvsrBTsNkz0MOXMchzOwCQw="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2026/04/21/wtf-3/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2026/04/21/wtf-3/">
+      <link rel="alternate" hreflang="ja" href="https://zeromath.github.io/ja/2026/04/21/wtf-3/">
+      <link rel="alternate" hreflang="fr" href="https://zeromath.github.io/fr/2026/04/21/wtf-3/">
+  
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="検索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/ja/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ZeroMath</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="ナビゲーションバーの切り替え" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/ja/" rel="section"><i class="fa fa-home fa-fw"></i>ホーム</a></li><li class="menu-item menu-item-archives"><a href="/ja/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>アーカイブ</a></li><li class="menu-item menu-item-categories"><a href="/ja/categories/" rel="section"><i class="fa fa-th fa-fw"></i>カテゴリ</a></li><li class="menu-item menu-item-tags"><a href="/ja/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>タグ</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>検索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="検索…" spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2026/04/21/wtf-3/" class="">English</a><span>·</span>
+        <a href="/zh-CN/2026/04/21/wtf-3/" class="">简体中文</a><span>·</span>
+        <a href="/ja/2026/04/21/wtf-3/" class="active-lang">日本語</a><span>·</span>
+        <a href="/fr/2026/04/21/wtf-3/" class="">Français</a>
+    </div>
+  
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          見出し
+        </li>
+        <li class="sidebar-nav-overview">
+          概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E3%83%A2%E3%83%8A%E3%83%89%E3%81%A8%E3%81%AF%E3%80%8C%E6%A7%8B%E9%80%A0%E3%80%8D%E3%81%AE%E6%8A%BD%E8%B1%A1%E5%8C%96%E3%81%A7%E3%81%82%E3%82%8B"><span class="nav-number">1.</span> <span class="nav-text">モナドとは「構造」の抽象化である</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%82%A8%E3%83%A9%E3%83%BC%E5%87%A6%E7%90%86%E3%81%8B%E3%82%89%E5%A7%8B%E3%82%81%E3%82%88%E3%81%86"><span class="nav-number">1.1.</span> <span class="nav-text">エラー処理から始めよう</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Maybe%EF%BC%9A%E5%A4%B1%E6%95%97%E3%81%AE%E4%BB%A3%E6%95%B0%E7%9A%84%E8%A1%A8%E7%8F%BE"><span class="nav-number">1.1.1.</span> <span class="nav-text">Maybe：失敗の代数的表現</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B1%BA%E3%81%BE%E3%82%8A%E3%81%8D%E3%81%A3%E3%81%9F%E3%80%8C%E9%85%8D%E7%AE%A1%E5%B7%A5%E4%BA%8B%E3%80%8D%E3%82%92%E6%95%B0%E5%AD%A6%E3%81%A8%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%A9%E3%81%AB%E4%BB%BB%E3%81%9B%E3%82%8B"><span class="nav-number">1.2.</span> <span class="nav-text">決まりきった「配管工事」を数学とコンパイラに任せる</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%B0%E5%AD%A6%E3%81%A7%E3%81%8A%E3%81%AA%E3%81%98%E3%81%BF%E3%81%AE%E3%83%A2%E3%83%8A%E3%83%89%E3%81%AE%E5%85%B7%E4%BD%93%E4%BE%8B"><span class="nav-number">2.</span> <span class="nav-text">数学でおなじみのモナドの具体例</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-operatorname-Hom-R-%E9%96%A2%E6%89%8B%E3%81%A8%E7%92%B0%E5%A2%83%E4%BE%9D%E5%AD%98%EF%BC%88Reader-%E3%83%A2%E3%83%8A%E3%83%89%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">1. $\operatorname{Hom}(R, -)$ 関手と環境依存（Reader モナド）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-times-W-%E9%96%A2%E6%89%8B%E3%81%A8%E3%83%AD%E3%82%B0%E8%A8%98%E9%8C%B2%EF%BC%88Writer-%E3%83%A2%E3%83%8A%E3%83%89%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">2. $(-) \times W$ 関手とログ記録（Writer モナド）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E9%9A%8F%E4%BC%B4%E9%96%A2%E6%89%8B%E3%81%AE%E5%90%88%E6%88%90%E3%81%A8%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%EF%BC%88State-%E3%83%A2%E3%83%8A%E3%83%89-IO-%E3%83%A2%E3%83%8A%E3%83%89%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">3. 随伴関手の合成と状態遷移（State モナド &amp; IO モナド）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E3%81%BE%E3%81%A8%E3%82%81"><span class="nav-number">2.3.1.</span> <span class="nav-text">まとめ</span></a></li></ol></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">ZERO</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/ja/archives/">
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">ポスト</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/ja/categories/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">カテゴリ</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/ja/tags/">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">タグ</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="ja">
+    <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/ja/2026/04/21/wtf-3/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="ZERO">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Why Transparent Functional (3): 圏論とモナド (Monad) | ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Why Transparent Functional (3): 圏論とモナド (Monad)
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">投稿日</span>
+
+      <time title="作成日：2026-04-20 21:45:46" itemprop="dateCreated datePublished" datetime="2026-04-20T21:45:46-07:00">2026-04-20</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">カテゴリ</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/ja/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2026/04/21/wtf-3/" class="">English</a><span>|</span>
+          <a href="/zh-CN/2026/04/21/wtf-3/" class="">简体中文</a><span>|</span>
+          <a href="/ja/2026/04/21/wtf-3/" class="current">日本語</a><span>|</span>
+          <a href="/fr/2026/04/21/wtf-3/" class="">Français</a>
+      </div>
+  <p>数学に馴染みのある人にとって、Haskell の型システムはそのままひとつの圏 <strong><code>Hask</code></strong> として見ることができます：</p>
+<ul>
+<li><strong>対象 (Objects)：</strong> Haskell のデータ型（<code>Int</code>, <code>String</code>, <code>Bool</code> など）。</li>
+<li><strong>射 (Morphisms)：</strong> Haskell の純粋関数（<code>f :: Int -&gt; Bool</code> など）。</li>
+<li><strong>合成：</strong> 関数の合成 $f \circ g$ は結合律を満たし、恒等射 <code>id</code> が存在する。</li>
+</ul>
+<p>純粋数学の世界では写像は常に値を返す静的な対応ですが、現実のプログラミングでは**「計算が失敗するかもしれない」**という事態にしょっちゅう直面します（ファイルが存在しない、権限がない、うっかり <code>0</code> で割ろうとした……など）。</p>
+<span id="more"></span>
+
+<h1 id="モナドとは「構造」の抽象化である"><a href="#モナドとは「構造」の抽象化である" class="headerlink" title="モナドとは「構造」の抽象化である"></a>モナドとは「構造」の抽象化である</h1><h2 id="エラー処理から始めよう"><a href="#エラー処理から始めよう" class="headerlink" title="エラー処理から始めよう"></a>エラー処理から始めよう</h2><p>各ステップでエラーが起きうる処理の連鎖を考えます。Go 言語を書いたことがあれば、おなじみの <code>if err != nil</code> の呪文を思い出すでしょう：</p>
+<figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">a, err := Step1()</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">b, err := Step2(a)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br><span class="line"></span><br><span class="line">c, err := Step3(b)</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123; <span class="keyword">return</span> <span class="literal">nil</span>, err &#125;</span><br></pre></td></tr></table></figure>
+
+<p>直感的ではありますが、これでは**関数の合成可能性（composability）**が完全に壊れています。圏論の目線で見ると、本来やりたかった合成は<br>$$f: A \to B, \quad g: B \to C$$<br>なのに、現実の関数は<br>$$f: A \to B \cup \{\text{Error}\}, \quad g: B \to C \cup \{\text{Error}\}$$<br>となっているため、$g$ の定義域 $B$ と $f$ の終域 $B \cup \{\text{Error}\}$ が食い違い、そのままでは $g \circ f$ が合成できないのです！</p>
+<h3 id="Maybe：失敗の代数的表現"><a href="#Maybe：失敗の代数的表現" class="headerlink" title="Maybe：失敗の代数的表現"></a><code>Maybe</code>：失敗の代数的表現</h3><p>Haskell では「成功した値、または失敗」を <code>Maybe</code> 型で表します：</p>
+<figure class="highlight haskell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">data</span> <span class="type">Maybe</span> a = <span class="type">Just</span> a | <span class="type">Nothing</span></span></span><br></pre></td></tr></table></figure>
+
+<p>合成したい2つの関数の型は次のようになります：</p>
+<ul>
+<li><code>f :: a -&gt; Maybe b</code></li>
+<li><code>g :: b -&gt; Maybe c</code></li>
+</ul>
+<p>どうすればこの2本の矢印を合成して <code>a -&gt; Maybe c</code> を作れるでしょうか？</p>
+<ol>
+<li>まず <code>Maybe</code> は関手（Functor）なので、$g$ を持ち上げて $\mathrm{Maybe}(g) : \mathrm{Maybe}(b) \to \mathrm{Maybe}(\mathrm{Maybe}(c))$ を作ります。</li>
+<li>これで $f$ と普通に合成でき、$\mathrm{Maybe}(g) \circ f : a \to \mathrm{Maybe}(\mathrm{Maybe}(c))$ が得られます。</li>
+</ol>
+<p>あと一歩です！欲しいのは <code>Maybe c</code> なのに、手元にあるのは二重になった <code>Maybe (Maybe c)</code> です。</p>
+<p>数学的に言えば、<code>Maybe</code> を自己関手 $M: \text{Hask} \to \text{Hask}$ と見たとき（単位 $\eta: \mathrm{id} \Rightarrow M$ とともに）二重の構造を1段に潰す<strong>自然変換</strong><br>$$\mu: M \circ M \Rightarrow M$$<br>さえあれば解決します。<strong>これこそがモナド（Monad）です！</strong></p>
+<h2 id="決まりきった「配管工事」を数学とコンパイラに任せる"><a href="#決まりきった「配管工事」を数学とコンパイラに任せる" class="headerlink" title="決まりきった「配管工事」を数学とコンパイラに任せる"></a>決まりきった「配管工事」を数学とコンパイラに任せる</h2><p>プログラミングには <code>a -&gt; m b</code> という形の関数（入力 <code>a</code> から、何らかの付加構造 <code>m</code> を伴う結果 <code>b</code> を返す計算）を次々に合成したい場面が山ほどあります。</p>
+<p>Haskell の入門書ではよく Functor や Monad を「箱／コンテナ」に例えます。数学屋の感覚からすると「箱」という比喩には少し抵抗があるのですが、コードの抽象化を理解する助けとしては一理あります。要するに <code>m b</code> とは本来の値 <code>b</code> に付随する**「定型的な付加文脈」**であり、たとえば失敗（<code>Nothing</code>）が起きたときの伝播ルールは毎回完全に決まりきっている（canonical である）ため、人間が毎回 <code>if err != nil</code> と手書きする必要はなく、自然変換 $\mu$ とコンパイラに任せてしまえばよいのです。</p>
+<p>そしてこの「付加される文脈 <code>m</code>」を取り替えると、驚くほど多彩な機能が同じモナドの枠組みから飛び出してきます。</p>
+<h1 id="数学でおなじみのモナドの具体例"><a href="#数学でおなじみのモナドの具体例" class="headerlink" title="数学でおなじみのモナドの具体例"></a>数学でおなじみのモナドの具体例</h1><h2 id="1-operatorname-Hom-R-関手と環境依存（Reader-モナド）"><a href="#1-operatorname-Hom-R-関手と環境依存（Reader-モナド）" class="headerlink" title="1. $\operatorname{Hom}(R, -)$ 関手と環境依存（Reader モナド）"></a>1. $\operatorname{Hom}(R, -)$ 関手と環境依存（<code>Reader</code> モナド）</h2><p>固定した対象 $R$ に対する共変 Hom 関手 $M(A) &#x3D; \operatorname{Hom}(R, A)$（Haskell では関数型 <code>R -&gt; a</code>）を考えます。このモナドの乗法 $\mu$ は実に自然に書けます：<br>$$
+\begin{align*}
+\mu_A : \operatorname{Hom}(R, \operatorname{Hom}(R, A)) &amp;\longrightarrow \operatorname{Hom}(R, A) \\
+f &amp;\longmapsto \big(r \mapsto f(r)(r)\big)
+\end{align*}
+$$<br>圏論的にはカリー化の随伴同型<br>$$\operatorname{Hom}(R,\operatorname{Hom}(R,A)) \cong \operatorname{Hom}(R\times R,A)$$<br>に対角射 $\Delta: R \to R \times R$（$r \mapsto (r, r)$）を合成したものです。</p>
+<p>さて、この式をじっと眺めてみてください。どんなプログラミング場面に対応しているでしょうか？</p>
+<p>$R$ を<strong>読み取り専用の環境</strong>（環境変数、設定値、DB接続など）と解釈すると、関数を合成するたびにコンパイラが裏で同じ環境 $r \in R$ を自動的にコピーして次の関数へも渡してくれる仕組みそのものです！これが <strong><code>Reader</code> モナド</strong>です。</p>
+<h2 id="2-times-W-関手とログ記録（Writer-モナド）"><a href="#2-times-W-関手とログ記録（Writer-モナド）" class="headerlink" title="2. $(-) \times W$ 関手とログ記録（Writer モナド）"></a>2. $(-) \times W$ 関手とログ記録（<code>Writer</code> モナド）</h2><p>$W$ を**モノイド（Monoid）**とすると、$M(A) &#x3D; A \times W$ はモナドになります。乗法 $\mu$ はモノイドの積を使って $((a, w_1), w_2) \mapsto (a, w_1 \cdot w_2)$ と定義されます。</p>
+<p>ここで付加されているのはモノイド $W$（たとえば結合可能な文字列やログのリスト）であり、関数を合成するたびにログが自動的に連結されていきます。これが <strong><code>Writer</code> モナド</strong>です。</p>
+<h2 id="3-随伴関手の合成と状態遷移（State-モナド-IO-モナド）"><a href="#3-随伴関手の合成と状態遷移（State-モナド-IO-モナド）" class="headerlink" title="3. 随伴関手の合成と状態遷移（State モナド &amp; IO モナド）"></a>3. 随伴関手の合成と状態遷移（<code>State</code> モナド &amp; <code>IO</code> モナド）</h2><p>今度は $M(A) &#x3D; \operatorname{Hom}(S, A \times S)$ という関手を考えましょう。乗法 $\mu : \operatorname{Hom}(S, \operatorname{Hom}(S, A \times S) \times S) \to \operatorname{Hom}(S, A \times S)$ をいきなり手で書こうとすると少し目がチカチカしますが、**随伴関手（Adjoint Functors）**の視点に立つと一瞬で見通せます！</p>
+<p>$F &#x3D; (-) \times S$ と $G &#x3D; \operatorname{Hom}(S, -)$ は随伴対 $F \dashv G$ を成します。したがって余単位（counit）となる自然変換 $\mathrm{ev}: F G \Rightarrow \mathrm{id}$（ペア $(g, s)$ を受け取って関数評価 $g(s)$ を返す写像）が存在します。するとモナド $M &#x3D; G F$ の乗法 $\mu$ は、真ん中の $FG$ を $\mathrm{ev}$ で潰すだけで構成できます：<br>$$G F G F &#x3D; G(F G)F \xrightarrow{\;G(\mathrm{ev})_F\;} G F$$<br>要素で書き下せば：<br>$$
+\begin{align*}
+\mu_A: \operatorname{Hom}(S, \operatorname{Hom}(S, A \times S) \times S) &amp;\longrightarrow \operatorname{Hom}(S, A \times S) \\
+f &amp;\longmapsto \big(s \mapsto g(s&#39;) \;\text{ where }\; (g, s&#39;) &#x3D; f(s)\big)
+\end{align*}
+$$<br>初期状態 $s \in S$ を $f$ に渡すと「次の計算 $g$」と「更新された新しい状態 $s&#39;$」の組が返り、その新しい状態 $s&#39;$ を使って次の $g(s&#39;)$ を実行し、最終的な $A \times S$ を得る――まさに<strong>破壊的代入を一切使わずに状態変化を引き回す <code>State</code> モナド</strong>です！さらにこの状態 $S$ を「現実世界そのもの（<code>World</code>）」と見なした究極の特殊ケースが、Haskell の <strong><code>IO</code> モナド</strong>なのです。</p>
+<h3 id="まとめ"><a href="#まとめ" class="headerlink" title="まとめ"></a>まとめ</h3><p>モナドは「無理やり順番に実行させるための黒魔術」ではありません。純粋関数にエラー・環境・ログ・状態といった現実世界の文脈を載せたときに失われてしまう**「関数の合成可能性」を取り戻すための代数構造**です。$\mu$（<code>join</code>）がネストした文脈を綺麗に平坦化してくれるおかげで、副作用を伴う計算であっても数学の射のように美しく合成できるのです。</p>
+<p>このシリーズのタイトル <strong>“Why Transparent Functional”</strong> に込めた思いもそこにあります。現実のコードにはエラーや状態変化といった「不純」な面倒事が避けられませんが、モナドという透明なレンズを通すことで、副作用に本質を覆い隠されることなく、関数合成の見通しの良さと予測可能性を保つことができるのです。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/ja/tags/Haskell/" rel="tag"># Haskell</a>
+              <a href="/ja/tags/Functional-Programming/" rel="tag"># Functional Programming</a>
+              <a href="/ja/tags/Category-Theory/" rel="tag"># Category Theory</a>
+              <a href="/ja/tags/Monad/" rel="tag"># Monad</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/ja/2026/04/08/wtf-2/" rel="prev" title="Why Transparent Functional (2): 型システムとカリー・ハワード同型">
+                  <i class="fa fa-angle-left"></i> Why Transparent Functional (2): 型システムとカリー・ハワード同型
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>日本語</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Select language">
+      
+        <option value="en" data-href="/2026/04/21/wtf-3/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2026/04/21/wtf-3/" selected="">
+          简体中文
+        </option>
+      
+        <option value="ja" data-href="/ja/2026/04/21/wtf-3/" selected="">
+          日本語
+        </option>
+      
+        <option value="fr" data-href="/fr/2026/04/21/wtf-3/" selected="">
+          Français
+        </option>
+      
+    </select>
+  </div>
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ZERO</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2026/04/20/wtf-3/",
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : "ja",
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+    
+</body>
+</html>

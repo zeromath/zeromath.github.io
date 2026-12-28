@@ -78,6 +78,8 @@
 
       <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2026/03/30/wtf-1/">
       <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="ja" href="https://zeromath.github.io/ja/2026/03/30/wtf-1/">
+      <link rel="alternate" hreflang="fr" href="https://zeromath.github.io/fr/2026/03/30/wtf-1/">
   
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -148,7 +150,9 @@
     <div class="header-lang-bar" aria-label="Language switcher">
       <i class="fa fa-globe"></i>
         <a href="/2026/03/30/wtf-1/" class="">English</a><span>·</span>
-        <a href="/zh-CN/2026/03/30/wtf-1/" class="active-lang">简体中文</a>
+        <a href="/zh-CN/2026/03/30/wtf-1/" class="active-lang">简体中文</a><span>·</span>
+        <a href="/ja/2026/03/30/wtf-1/" class="">日本語</a><span>·</span>
+        <a href="/fr/2026/03/30/wtf-1/" class="">Français</a>
     </div>
   
 </header>
@@ -281,7 +285,9 @@
       <div class="post-lang-notice">
         <i class="fa fa-language"></i>
           <a href="/2026/03/30/wtf-1/" class="">English</a><span>|</span>
-          <a href="/zh-CN/2026/03/30/wtf-1/" class="current">简体中文</a>
+          <a href="/zh-CN/2026/03/30/wtf-1/" class="current">简体中文</a><span>|</span>
+          <a href="/ja/2026/03/30/wtf-1/" class="">日本語</a><span>|</span>
+          <a href="/fr/2026/03/30/wtf-1/" class="">Français</a>
       </div>
   <p>不知道大家看到 Haskell 这门语言的时候能想到什么。我最开始的时候，就是被“它和范畴论有关”这一点所吸引。后来虽然也看了很多书也尝试自己写一些代码，但是始终不知道这门语言和数学的具体关系究竟在哪里。总感觉能模模糊糊地看到一些数学的影子，但这背后的范畴论，只是为了起个好听的名字吗？还是有实际的作用呢？每次看别人的解释也是，总觉得有点隔靴搔痒。这也可能是因为我的视角比较特殊：对我来说，数学层面的理解是 trivial 的，但这数学是如何影响 Haskell 本身的，才是我更想要知道的。</p>
 <p>同时这一路上也听说了不少东西：单子（Monad）、Y 组合子（Y Combinator）、$\lambda$ 演算（$\lambda$ Calculus）…. 等等等等，他们到底在干啥，他们之间又是什么关系？我一度非常困惑。现在 AI 来了，一下子我有了一个可以讨论的老师。终于是把我之前没搞明白的东西搞明白了，于是就想记录一下这些思考。我也没有什么特别的目标，这也不是一个教程，更像是一个笔记，或者说是一个碎碎念的日记。硬要说的话，希望可以把一些概念归属的层次，以及它们背后的直觉说清楚。</p>
@@ -522,6 +528,14 @@ $$<br>这就是 $m+n$ 的定义。同样地，很无聊的读者可以验证 $\m
       
         <option value="zh-CN" data-href="/zh-CN/2026/03/30/wtf-1/" selected="">
           简体中文
+        </option>
+      
+        <option value="ja" data-href="/ja/2026/03/30/wtf-1/" selected="">
+          日本語
+        </option>
+      
+        <option value="fr" data-href="/fr/2026/03/30/wtf-1/" selected="">
+          Français
         </option>
       
     </select>

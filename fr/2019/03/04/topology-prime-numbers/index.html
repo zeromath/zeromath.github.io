@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zeromath.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Recherche...","empty":"Nous n'avons trouvé aucun résultat pour la recherche : ${query}","hits_time":"${hits} resultats trouvés en ${time} ms","hits":"${hits} résultats trouvés"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="L’une des grandes forces motrices des mathématiques est l’abstraction. Lorsqu’un théorème est vrai dans un cadre familier, on utilise souvent sans s’en rendre compte beaucoup plus de structure que néc">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Topologie et nombres premiers">
+<meta property="og:url" content="https://zeromath.github.io/fr/2019/03/04/topology-prime-numbers/index.html">
+<meta property="og:site_name" content="ZeroMath">
+<meta property="og:description" content="L’une des grandes forces motrices des mathématiques est l’abstraction. Lorsqu’un théorème est vrai dans un cadre familier, on utilise souvent sans s’en rendre compte beaucoup plus de structure que néc">
+<meta property="og:locale" content="fr_FR">
+<meta property="article:published_time" content="2019-03-04T06:33:41.000Z">
+<meta property="article:modified_time" content="2024-11-17T22:00:55.000Z">
+<meta property="article:author" content="ZERO">
+<meta property="article:tag" content="Math">
+<meta property="article:tag" content="Topology">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zeromath.github.io/fr/2019/03/04/topology-prime-numbers/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"fr","comments":true,"permalink":"https://zeromath.github.io/fr/2019/03/04/topology-prime-numbers/","path":"fr/2019/03/04/topology-prime-numbers/","title":"Topologie et nombres premiers"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Topologie et nombres premiers | ZeroMath</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","display_overflow":"scroll","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js","integrity":"sha256-ihPtDDm7pTmSF9ViEsItlvsrBTsNkz0MOXMchzOwCQw="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+      <link rel="alternate" hreflang="en" href="https://zeromath.github.io/2019/03/04/topology-prime-numbers/">
+      <link rel="alternate" hreflang="zh-CN" href="https://zeromath.github.io/zh-CN/2019/03/04/topology-prime-numbers/">
+      <link rel="alternate" hreflang="ja" href="https://zeromath.github.io/ja/2019/03/04/topology-prime-numbers/">
+      <link rel="alternate" hreflang="fr" href="https://zeromath.github.io/fr/2019/03/04/topology-prime-numbers/">
+  
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="Recherche" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/fr/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ZeroMath</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="Basculer la barre de navigation" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/fr/" rel="section"><i class="fa fa-home fa-fw"></i>Accueil</a></li><li class="menu-item menu-item-archives"><a href="/fr/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-categories"><a href="/fr/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Catégories</a></li><li class="menu-item menu-item-tags"><a href="/fr/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Mots clés</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Recherche
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Recherche..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+    <div class="header-lang-bar" aria-label="Language switcher">
+      <i class="fa fa-globe"></i>
+        <a href="/2019/03/04/topology-prime-numbers/" class="">English</a><span>·</span>
+        <a href="/zh-CN/2019/03/04/topology-prime-numbers/" class="">简体中文</a><span>·</span>
+        <a href="/ja/2019/03/04/topology-prime-numbers/" class="">日本語</a><span>·</span>
+        <a href="/fr/2019/03/04/topology-prime-numbers/" class="active-lang">Français</a>
+    </div>
+  
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table Des Matières
+        </li>
+        <li class="sidebar-nav-overview">
+          Aperçu
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Ouverts-et-voisinages"><span class="nav-number">1.</span> <span class="nav-text">Ouverts et voisinages</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Exemples-d%E2%80%99espaces-topologiques"><span class="nav-number">2.</span> <span class="nav-text">Exemples d’espaces topologiques</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#L%E2%80%99infinite-des-nombres-premiers"><span class="nav-number">3.</span> <span class="nav-text">L’infinité des nombres premiers</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#References"><span class="nav-number">4.</span> <span class="nav-text">Références</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">ZERO</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/fr/archives/">
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">articles</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/fr/categories/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">catégories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/fr/tags/">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">mots clé</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="fr">
+    <link itemprop="mainEntityOfPage" href="https://zeromath.github.io/fr/2019/03/04/topology-prime-numbers/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="ZERO">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Topologie et nombres premiers | ZeroMath">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Topologie et nombres premiers
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posté le</span>
+
+      <time title="Article créé le: 2019-03-03 22:33:41" itemprop="dateCreated datePublished" datetime="2019-03-03T22:33:41-08:00">2019-03-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Édité le</span>
+      <time title="Mis à jour le: 2024-11-17 14:00:55" itemprop="dateModified" datetime="2024-11-17T14:00:55-08:00">2024-11-17</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">dans</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/fr/categories/Math/" itemprop="url" rel="index"><span itemprop="name">Math</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+      <div class="post-lang-notice">
+        <i class="fa fa-language"></i>
+          <a href="/2019/03/04/topology-prime-numbers/" class="">English</a><span>|</span>
+          <a href="/zh-CN/2019/03/04/topology-prime-numbers/" class="">简体中文</a><span>|</span>
+          <a href="/ja/2019/03/04/topology-prime-numbers/" class="">日本語</a><span>|</span>
+          <a href="/fr/2019/03/04/topology-prime-numbers/" class="current">Français</a>
+      </div>
+  <p>L’une des grandes forces motrices des mathématiques est l’abstraction. Lorsqu’un théorème est vrai dans un cadre familier, on utilise souvent sans s’en rendre compte beaucoup plus de structure que nécessaire ; l’abstraction permet d’isoler exactement les hypothèses qui font fonctionner la preuve. La <strong>topologie</strong> en est un merveilleux exemple : en distillant la notion d’« ouvert », elle a donné naissance à une théorie grandiose. Dans ce billet, j’aimerais introduire les idées de base de la topologie — puis montrer comment prouver topologiquement qu’il existe une infinité de nombres premiers !</p>
+<span id="more"></span>
+
+<h2 id="Ouverts-et-voisinages"><a href="#Ouverts-et-voisinages" class="headerlink" title="Ouverts et voisinages"></a>Ouverts et voisinages</h2><p>Au lycée, on découvre les intervalles de la droite réelle $\mathbb{R}$ : les intervalles ouverts comme $(1,2)$ et les intervalles fermés comme $[1,2]$. En fait, les ouverts usuels de $\mathbb{R}$ sont exactement les réunions quelconques d’intervalles ouverts. Pour comprendre l’intérêt de cette notion, introduisons celle de <strong>voisinage</strong>.</p>
+<div class="theorem">Definition
+
+<p>On appelle <em>voisinage</em> d’un point tout ensemble ouvert qui contient ce point.</p>
+</div>
+
+<p>Par exemple, $(0,1)$ est un voisinage de $0.5$, et $(-\infty,\infty)$ est un voisinage de n’importe quel réel — même s’il n’a pas l’air très « proche », <em>dès lors qu’il satisfait la définition</em>, c’est un voisinage ! Intuitivement, les voisinages codent la proximité entre points : plus deux points $A$ et $B$ sont proches, plus ils partagent de voisinages communs, un peu comme deux amis proches partagent davantage de cercles sociaux que deux parfaits inconnus (par exemple, tout intervalle ouvert connexe contenant $0$ et $1$ contient automatiquement $0$ et $0.5$, mais pas l’inverse).</p>
+<p>Revenons à $(1,2)$ et $[1,2]$ : la différence tient aux extrémités $1$ et $2$, qui appartiennent au second mais pas au premier. Ces points s’appellent des <strong>points frontières</strong>.</p>
+<div class="theorem">Definition
+Un point est un *point frontière* d'un ensemble si et seulement si tout voisinage de ce point contient au moins un point de l'ensemble et au moins un point hors de l'ensemble.
+</div>
+
+<p>Vérifions-le pour $1$ et $[1,2]$ : tout ouvert contenant $1$ contient nécessairement un réel strictement inférieur à $1$ (donc hors de $[1,2]$), tout en contenant $1 \in [1,2]$. C’est exactement comme la ligne de démarcation tracée au milieu d’un pupitre d’écolier : sur la ligne, le moindre petit disque empiète sur les deux territoires ; strictement de votre côté, vous pouvez tracer un petit disque entièrement chez vous !</p>
+<p>Les ensembles ouverts sont précisément ceux qui ne contiennent aucun de leurs points frontières, ce qui équivaut à dire que chaque point $x \in U$ possède un voisinage entièrement contenu dans $U$ 🎉🎉🎉 :</p>
+<div class="theorem">Definition
+Un ensemble $U$ est *ouvert* si chacun de ses points possède un voisinage entièrement contenu dans $U$.
+</div>
+
+<p>Minute papillon ! N’a-t-on pas défini « voisinage » à l’aide d’« ouvert », avant de définir « ouvert » à l’aide de « voisinage » ?! C’est le paradoxe de la poule 🐔 et de l’œuf 🥚 ! Les mathématiciens tranchent la circularité avec élégance : on <strong>décrète axiomatiquement</strong> dès le départ la base de données $\mathscr{B}$ de tous les sous-ensembles qu’on appellera ouverts, en lui imposant trois axiomes naturels :</p>
+<div class="theorem">Definition
+Une *topologie* sur un ensemble $X$ est une famille $\mathscr{B}$ de parties de $X$ (appelées *ouverts*) vérifiant :
+
+<ol>
+<li>L’espace entier et l’ensemble vide sont ouverts : $X\in \mathscr{B}$ et $\emptyset\in\mathscr{B}$.</li>
+<li>Toute réunion (finie ou infinie) d’éléments de $\mathscr{B}$ appartient encore à $\mathscr{B}$.</li>
+<li>Toute intersection <em>finie</em> d’éléments de $\mathscr{B}$ appartient encore à $\mathscr{B}$.</li>
+</ol>
+<p>Un ensemble $X$ muni d’une topologie $\mathscr{B}$ s’appelle un <em>espace topologique</em>.</p>
+</div>
+
+<p>Pourquoi autoriser des réunions infinies mais seulement des intersections <em>finies</em> ? L’axiome 2 reflète le fait qu’un ouvert est réunion des voisinages de tous ses points (une réunion généralement infinie). Quant à l’axiome 3, même sur $\mathbb{R}$, une intersection infinie d’intervalles ouverts peut ne plus être ouverte : $\bigcap_{n&#x3D;1}^{\infty} (-\frac{1}{n}, 1+\frac{1}{n}) &#x3D; [0,1]$. On ne va évidemment pas exiger un axiome que notre exemple fondateur ne respecte pas !</p>
+<p>Et les <strong>fermés</strong> ? Rien de plus simple : une partie est <em>fermée</em> si son complémentaire est ouvert. Par passage au complémentaire, $X$ et $\emptyset$ sont fermés, toute intersection de fermés est fermée, et toute <strong>réunion finie de fermés est fermée</strong>.</p>
+<p><strong>Attention :</strong> « ouvert » et « fermé » ne sont <em>pas</em> des contraires ! « Fermé » ne veut pas dire « non ouvert », mais « de complémentaire ouvert ». Un ensemble peut très bien être à la fois ouvert et fermé (comme $X$ et $\emptyset$). La seule véritable <strong>contradiction</strong> est qu’un ensemble soit <strong>à la fois fermé et non fermé</strong> !</p>
+<h2 id="Exemples-d’espaces-topologiques"><a href="#Exemples-d’espaces-topologiques" class="headerlink" title="Exemples d’espaces topologiques"></a>Exemples d’espaces topologiques</h2><p>Sur $\mathbb{R}$, les réunions quelconques d’intervalles ouverts vérifient l’axiome 3 grâce à la distributivité ensembliste :</p>
+<div class="theorem">Lemma
+Pour deux familles d'ensembles $\{A_i\}$ et $\{B_j\}$, on a $(\bigcup_i A_i)\cap (\bigcup_j B_j)=\bigcup_{i,j} (A_i\cap B_j)$.
+</div>
+
+<div class="proof">Proof: Le membre de droite est clairement inclus dans celui de gauche. Réciproquement, si $x$ appartient au membre de gauche, il existe $i_0$ tel que $x\in A_{i_0}$ et $j_0$ tel que $x\in B_{j_0}$, d'où $x\in A_{i_0}\cap B_{j_0}$, qui est inclus dans le membre de droite. $\blacksquare$
+</div>
+
+<p>C’est la <strong>topologie euclidienne</strong>. À titre d’exemples extrêmes sur un ensemble quelconque $X$, $\mathscr{B}&#x3D;\{X,\emptyset\}$ donne la <strong>topologie grossière</strong>, tandis que prendre <em>toutes</em> les parties de $X$ donne la <strong>topologie discrète</strong> (où toute partie est à la fois ouverte et fermée !).</p>
+<p>Un exemple plus subtil sur $\mathbb{R}$ est la <strong>topologie cofinie</strong>, dont les ouverts sont $\emptyset$ et les parties de complémentaire fini (qui coïncide sur la droite affine avec la célèbre <strong>topologie de Zariski</strong> en géométrie algébrique). Ses fermés propres sont exactement les ensembles finis : en particulier, aucun sous-ensemble infini propre n’y est fermé !</p>
+<h2 id="L’infinite-des-nombres-premiers"><a href="#L’infinite-des-nombres-premiers" class="headerlink" title="L’infinité des nombres premiers"></a>L’infinité des nombres premiers</h2><p>Venons-en à l’infinité des nombres premiers. Tout le monde connaît la preuve d’Euclide ($N &#x3D; p_1\cdots p_n + 1$), mais en 1955, <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Hillel_Furstenberg">Hillel Furstenberg</a> (alors encore étudiant de premier cycle !) en a découvert une preuve purement topologique.</p>
+<p>Munissons $\mathbb{Z}$ d’une topologie ! Pour tout entier $a \ge 1$ et tout $b \in \mathbb{Z}$, notons<br>$$S(a,b)&#x3D;\{ a n+b \mid n\in \mathbb{Z} \}&#x3D;a\mathbb{Z} +b$$<br>la progression arithmétique bilatère de raison $a$ passant par $b$ (par exemple $S(1,100)&#x3D;\mathbb{Z}$ et $S(2,4)$ est l’ensemble des entiers pairs). Définissons $\mathscr{B}$ sur $\mathbb{Z}$ comme l’ensemble vide $\emptyset$ et toutes les réunions quelconques de progressions $S(a,b)$. Vérifions les trois axiomes :</p>
+<ol>
+<li><strong>Axiome 1 :</strong> $\emptyset \in \mathscr{B}$ par définition, et $\mathbb{Z}&#x3D;S(1,0) \in \mathscr{B}$.</li>
+<li><strong>Axiome 2 :</strong> Évident par stabilité par réunions quelconques.</li>
+<li><strong>Axiome 3 :</strong> Par récurrence et distributivité, tout se ramène à l’intersection de deux progressions :</li>
+</ol>
+<div class="theorem">Lemma
+$S(a,b)\cap S(c,d)$ est soit $\emptyset$, soit de la forme $S(e,f)$.
+</div>
+
+<div class="proof">Proof: Si l'intersection est vide, c'est terminé. Sinon, choisissons $f\in S(a,b)\cap S(c,d)$ et posons $e = \operatorname{ppcm}(a,c)$. Alors $S(a,b)\cap S(c,d)=S(e,f)$ : l'inclusion $\supseteq$ est immédiate, et réciproquement si $x\in S(a,b)\cap S(c,d)$, alors $x-f$ est divisible à la fois par $a$ et par $c$, donc par leur plus petit commun multiple $e$, soit $x\in S(e,f)$. 🎉🎉🎉 $\blacksquare$
+</div>
+
+<p>Maintenant que $\mathscr{B}$ est bien une topologie sur $\mathbb{Z}$, faisons deux observations :</p>
+<ol>
+<li><strong>Aucun ensemble fini non vide n’est ouvert (autrement dit, le complémentaire d’un ensemble fini non vide n’est jamais fermé) :</strong> tout ouvert non vide contient une progression arithmétique $S(a,b)$, donc est infini !</li>
+<li><strong>Chaque progression $S(a,b)$ est à la fois ouverte et fermée :</strong> ouverte par définition, et fermée car en partitionnant $\mathbb{Z}$ modulo $a$, on a $\mathbb{Z}&#x3D;\bigcup_{i&#x3D;0}^{a-1} S(a,b+i)$, si bien que le complémentaire de $S(a,b)$ est $\bigcup_{i&#x3D;1}^{a-1} S(a,b+i)$ — une réunion d’ouverts, donc un ouvert !</li>
+</ol>
+<p>Voici le coup de grâce (<em>Here comes the punchline!</em>) :<br>$$
+\mathbb{Z}\setminus \{\pm 1\} &#x3D; \bigcup_{p\text{ premier}} S(p,0)
+$$<br>En effet, tout entier autre que $1$ et $-1$ possède au moins un diviseur premier $p$, donc appartient à $S(p,0)&#x3D;p\mathbb{Z}$. D’après l’observation 1, le membre de gauche (complémentaire de l’ensemble fini $\{-1,1\}$) <strong>n’est certainement pas fermé</strong>. Or, <em>s’il n’y avait qu’un nombre fini de nombres premiers</em>, le membre de droite serait une <strong>réunion finie</strong> de fermés $S(p,0)$ (observation 2), donc <strong>serait fermé</strong> ! Un ensemble ne pouvant être à la fois fermé et non fermé, c’est absurde : il existe donc une infinité de nombres premiers !</p>
+<h2 id="References"><a href="#References" class="headerlink" title="Références"></a>Références</h2><ol>
+<li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Euclid%27s_theorem">Euclid’s theorem</a></li>
+<li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Furstenberg%27s_proof_of_the_infinitude_of_primes">Furstenberg’s proof of the infinitude of primes</a></li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/fr/tags/Math/" rel="tag"># Math</a>
+              <a href="/fr/tags/Topology/" rel="tag"># Topology</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+            </div>
+            <div class="post-nav-item">
+                <a href="/fr/2019/03/05/hardest-logic-puzzle-ever/" rel="next" title="[4068] Autour de l&#39;énigme logique la plus difficile du monde">
+                  [4068] Autour de l'énigme logique la plus difficile du monde <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="languages">
+    <label class="lang-select-label">
+      <i class="fa fa-language"></i>
+      <span>Français</span>
+      <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </label>
+    <select class="lang-select" data-canonical="" aria-label="Choisir une langue">
+      
+        <option value="en" data-href="/2019/03/04/topology-prime-numbers/" selected="">
+          English
+        </option>
+      
+        <option value="zh-CN" data-href="/zh-CN/2019/03/04/topology-prime-numbers/" selected="">
+          简体中文
+        </option>
+      
+        <option value="ja" data-href="/ja/2019/03/04/topology-prime-numbers/" selected="">
+          日本語
+        </option>
+      
+        <option value="fr" data-href="/fr/2019/03/04/topology-prime-numbers/" selected="">
+          Français
+        </option>
+      
+    </select>
+  </div>
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ZERO</span>
+  </div>
+  <div class="powered-by">Propulsé par <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Revenir en haut">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"zeromath/zeromath.github.io","repo_id":"MDEwOlJlcG9zaXRvcnk4NTc0NTc0Nw==","category":"Announcements","category_id":"DIC_kwDOBRxgU84DOY4C","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"light","lang":"en","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : 'specific',
+        'data-term'             : "2019/03/03/topology-prime-numbers/",
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : "fr",
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+    
+</body>
+</html>
